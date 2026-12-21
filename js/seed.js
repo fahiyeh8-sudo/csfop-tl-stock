@@ -7,17 +7,20 @@ const DEMO_USERS = [
   ['manut', 'Saïd', 'Saïd Elmi Bouh', 'manut'], ['formateur', 'Abdourahman', 'Abdourahman Houssein Ali', 'formateur'],
   ['apprenant1', 'Nasra', 'Nasra Ismaël Dirieh', 'apprenant', '1re BAC PRO Logistique A'], ['apprenant2', 'Omar', 'Omar Daoud Kamil', 'apprenant', '1re BAC PRO Logistique A'], ['apprenant3', 'Hodan', 'Hodan Youssouf Mohamed', 'apprenant', 'Tle BAC PRO Logistique']
 ];
-/* Apprenants de démonstration des classes CAP et CFP (non affichés sur l'écran de connexion) */
+/* Apprenants de démonstration des classes CAP, CFP et TIOD (non affichés sur l'écran de connexion) */
 const DEMO_CLASSES_USERS = [
   ['mag1a', 'Hibo', 'Hibo Abdillahi Omar', 'apprenant', '1re année CAP Magasinier'], ['mag1b', 'Daher', 'Daher Hassan Ali', 'apprenant', '1re année CAP Magasinier'],
   ['mag2a', 'Kadra', 'Kadra Mohamed Farah', 'apprenant', '2e année CAP Magasinier'], ['mag2b', 'Abdi', 'Abdi Moussa Robleh', 'apprenant', '2e année CAP Magasinier'],
   ['cro1a', 'Ayan', 'Ayan Houmed Ahmed', 'apprenant', '1re année CAP CRO'], ['cro1b', 'Liban', 'Liban Osman Djama', 'apprenant', '1re année CAP CRO'],
   ['cro2a', 'Roda', 'Roda Ismaël Aden', 'apprenant', '2e année CAP CRO'], ['cro2b', 'Yacin', 'Yacin Elmi Guedi', 'apprenant', '2e année CAP CRO'],
-  ['cfp1', 'Mahamoud', 'Mahamoud Ali Bouh', 'apprenant', 'CFP Cariste'], ['cfp2', 'Asma', 'Asma Daoud Waïs', 'apprenant', 'CFP Cariste']
+  ['cfp1', 'Mahamoud', 'Mahamoud Ali Bouh', 'apprenant', 'CFP Cariste'], ['cfp2', 'Asma', 'Asma Daoud Waïs', 'apprenant', 'CFP Cariste'],
+  ['tiod2a', 'Samira', 'Samira Ahmed Hersi', 'apprenant', '2nde TIOD'], ['tiod2b', 'Bilal', 'Bilal Omar Dabar', 'apprenant', '2nde TIOD'],
+  ['tiod1a', 'Nimo', 'Nimo Hassan Egueh', 'apprenant', '1re TIOD'], ['tiod1b', 'Idriss', 'Idriss Mohamed Bouh', 'apprenant', '1re TIOD'],
+  ['tiodta', 'Fardoussa', 'Fardoussa Ali Kamil', 'apprenant', 'Tle TIOD'], ['tiodtb', 'Zakaria', 'Zakaria Abdi Ismaël', 'apprenant', 'Tle TIOD']
 ];
 async function seedClasseUsers(deja = []) {
   const out = [];
-  for (const [i, [login, prenom, nom, role, groupe]] of DEMO_CLASSES_USERS.entries()) if (!deja.includes(login)) out.push(await makeUser({ id: 'u_' + login, login, prenom, nom, role, groupe, tel: '+253 77 9' + i + ' ' + String(20 + 3 * i).padStart(2, '0') + ' ' + String(40 + 2 * i).padStart(2, '0') }, DEMO_PWD));
+  for (const [i, [login, prenom, nom, role, groupe]] of DEMO_CLASSES_USERS.entries()) if (!deja.includes(login)) out.push(await makeUser({ id: 'u_' + login, login, prenom, nom, role, groupe, tel: '+253 77 ' + (60 + i) + ' ' + String(20 + 3 * i).padStart(2, '0') + ' ' + String(40 + 2 * i).padStart(2, '0') }, DEMO_PWD));
   return out;
 }
 /* Démonstration déjà installée dans ce navigateur : ajouter les apprenants des nouvelles classes s'ils manquent */

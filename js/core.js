@@ -21,7 +21,7 @@ const by = k => (a, b) => String(a[k] ?? '').localeCompare(String(b[k] ?? ''), '
 
 /* ---------- Rôles, modules et droits ---------- */
 /* Classes / groupes d'apprenants proposés dans les listes (l'administrateur peut aussi saisir une autre classe) */
-const CLASSES = ['1re année CAP Magasinier', '2e année CAP Magasinier', '1re année CAP CRO', '2e année CAP CRO', 'CFP Cariste', '1re BAC PRO Logistique A', 'Tle BAC PRO Logistique'];
+const CLASSES = ['1re année CAP Magasinier', '2e année CAP Magasinier', '1re année CAP CRO', '2e année CAP CRO', 'CFP Cariste', '2nde TIOD', '1re TIOD', 'Tle TIOD', '1re BAC PRO Logistique A', 'Tle BAC PRO Logistique'];
 const classesListe = () => [...new Set([...CLASSES, ...((typeof D !== 'undefined' && D.users) || []).map(u => u.groupe).filter(Boolean)])];
 const ROLES = { admin: 'Administrateur', resp: 'Responsable de stock', recep: 'Agent de réception', prep: 'Préparateur', exped: "Agent d'expédition", cariste: 'Cariste', manut: 'Manutentionnaire', formateur: 'Formateur', apprenant: 'Apprenant' };
 const ALL = Object.keys(ROLES);
