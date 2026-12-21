@@ -154,7 +154,7 @@ let DEMO_CHOISIE = false; // l'utilisateur a ouvert la démonstration depuis la 
 async function basculerDemo(on) {
   try { await S.flush(); } catch (e) { }
   CU = null; sess.set('uid', null);
-  if (on) { sess.set('demo', '1'); DEMO_CHOISIE = true; S.be = LocalBE(); PUBLIC_DEMO = true; await S.loadTables(T_GLOBAL); if (!D.users.length) await installDemoLocale(() => { }); }
+  if (on) { sess.set('demo', '1'); DEMO_CHOISIE = true; S.be = LocalBE(); PUBLIC_DEMO = true; await S.loadTables(T_GLOBAL); if (!D.users.length) await installDemoLocale(() => { }); try { await completerDemoClasses(); } catch (e) { console.error(e); } }
   else { sess.set('demo', null); DEMO_CHOISIE = false; S.be = DbBE(DBREF); PUBLIC_DEMO = false; await S.loadTables(T_GLOBAL); }
   loginScreen();
   toast(on ? 'Démonstration ouverte : choisissez un compte de démonstration.' : 'Retour à la base réelle du centre.');
@@ -203,6 +203,7 @@ async function installDemoLocale(msg) {
   if (DBREF && sess.get('demo')) { DEMO_CHOISIE = true; S.be = LocalBE(); await S.loadTables(T_GLOBAL); }
   PUBLIC_DEMO = S.be.name !== 'db';
   if (PUBLIC_DEMO && !D.users.length) { try { await installDemoLocale(msg); } catch (e) { console.error(e); } }
+  try { await completerDemoClasses(); } catch (e) { console.error(e); }
   $('#boot').remove();
   if (!D.users.length) return firstRun();
   const sid = sess.get('uid'); const u = sid && D.users.find(x => x.id === sid && x.actif !== false);
