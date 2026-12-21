@@ -20,6 +20,9 @@ const sum = (a, f) => a.reduce((t, x) => t + (+f(x) || 0), 0);
 const by = k => (a, b) => String(a[k] ?? '').localeCompare(String(b[k] ?? ''), 'fr', { numeric: true });
 
 /* ---------- Rôles, modules et droits ---------- */
+/* Classes / groupes d'apprenants proposés dans les listes (l'administrateur peut aussi saisir une autre classe) */
+const CLASSES = ['1re année CAP Magasinier', '2e année CAP Magasinier', '1re année CAP CRO', '2e année CAP CRO', 'CFP Cariste', '1re BAC PRO Logistique A', 'Tle BAC PRO Logistique'];
+const classesListe = () => [...new Set([...CLASSES, ...((typeof D !== 'undefined' && D.users) || []).map(u => u.groupe).filter(Boolean)])];
 const ROLES = { admin: 'Administrateur', resp: 'Responsable de stock', recep: 'Agent de réception', prep: 'Préparateur', exped: "Agent d'expédition", cariste: 'Cariste', manut: 'Manutentionnaire', formateur: 'Formateur', apprenant: 'Apprenant' };
 const ALL = Object.keys(ROLES);
 const OPS = ['admin', 'resp', 'formateur', 'apprenant'];

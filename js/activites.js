@@ -510,7 +510,7 @@ function actFiche(id) {
 }
 function actSuivi(b) {
   const L = (D.activites || []).slice().sort((x, y) => String(y.maj).localeCompare(String(x.maj)));
-  const grp = [...new Set(L.map(r => r.groupe).filter(Boolean))].sort();
+  const grp = [...new Set([...classesListe(), ...L.map(r => r.groupe).filter(Boolean)])];
   const sel = actSuivi.g || '';
   const rows = L.filter(r => !sel || r.groupe === sel);
   const fin = rows.filter(r => r.statut === 'terminée'), moy = fin.length ? (fin.reduce((t, r) => t + (+r.note || 0), 0) / fin.length) : null;

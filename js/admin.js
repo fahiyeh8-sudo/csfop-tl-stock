@@ -16,13 +16,14 @@ VIEWS.utilisateurs = () => {
   function userForm(u) {
     const v = u || { role: 'apprenant', actif: true };
     openModal(u ? 'Utilisateur ' + u.login : 'Nouvel utilisateur', `<form id="uf"><div class="f"><label>Identifiant<input name="login" value="${esc(v.login || '')}" required ${u ? 'readonly' : ''} autocomplete="off"></label><label>Prénom<input name="prenom" value="${esc(v.prenom || '')}"></label><label>Nom complet<input name="nom" value="${esc(v.nom || '')}" required></label>
-     <label>Profil<select name="role">${opts(Object.entries(ROLES), v.role, null)}</select></label><label>Groupe / classe (apprenants)<input name="groupe" value="${esc(v.groupe || '')}" placeholder="Ex. : 1re BAC PRO Logistique A"></label>
+     <label>Profil<select name="role">${opts(Object.entries(ROLES), v.role, null)}</select></label><label>Groupe / classe (apprenants)<select name="groupe">${opts([['', '— Aucune —'], ...classesListe().map(c => [c, c]), ['__autre', 'Autre classe (saisir)…']], v.groupe || '', null)}</select></label><label id="ufAutre" hidden>Nom de la nouvelle classe<input name="groupeAutre" placeholder="Ex. : 2e année CAP Magasinier B"></label>
      ${u ? '' : `<label>Mot de passe (6 caractères minimum)<input type="password" name="pwd" required minlength="6" autocomplete="new-password"></label>`}<label class="chk"><input type="checkbox" name="actif" ${v.actif !== false ? 'checked' : ''}>Compte actif</label></div>
      <div class="foot">${u && u.id !== CU.id ? `<button type="button" class="btn d" id="uDel">${ic('trash')}Supprimer</button>` : ''}${u ? `<button type="button" class="btn" id="uProv">${ic('key')}Changer le mot de passe</button>` : `<button type="button" class="btn" id="uGen">${ic('key')}Générer</button>`}<button type="button" class="btn" data-x="close">Annuler</button><button class="btn p">Enregistrer</button></div></form>`);
     const db = $('#uDel'); if (db) db.onclick = () => supprimer(u);
     const pb = $('#uProv'); if (pb) pb.onclick = () => mdpForm(find('users', u.id), { apres: async () => draw() });
+    const gs = $('#uf [name=groupe]'); gs.onchange = () => { $('#ufAutre').hidden = gs.value !== '__autre'; if (gs.value === '__autre') $('#uf [name=groupeAutre]').focus(); };
     const gb = $('#uGen'); if (gb) gb.onclick = () => { const i = $('#uf [name=pwd]'); i.value = mdpProvisoire(); i.type = 'text'; toast('Mot de passe généré : notez-le pour le remettre à la personne.'); };
-    $('#uf').onsubmit = async e => { e.preventDefault(); const x = readForm($('#uf')); x.login = x.login.toLowerCase();
+    $('#uf').onsubmit = async e => { e.preventDefault(); const x = readForm($('#uf')); x.login = x.login.toLowerCase(); if (x.groupe === '__autre') x.groupe = (x.groupeAutre || '').trim(); delete x.groupeAutre;
       if (!/^[a-z0-9._-]{3,30}$/.test(x.login)) return toast('Identifiant : 3 à 30 caractères (lettres minuscules, chiffres, . _ -).', 'e');
       if (!u && D.users.some(y => y.login === x.login)) return toast('Cet identifiant existe déjà.', 'e');
       if (u && u.id === CU.id && (x.role !== 'admin' || !x.actif)) return toast('Vous ne pouvez pas retirer vos propres droits d’administrateur.', 'e');

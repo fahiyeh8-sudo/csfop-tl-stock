@@ -535,7 +535,7 @@ function coursIA(b) {
   b.innerHTML = `<div class="card"><p class="mut" style="margin-top:0">Décrivez ce que vous voulez : l'assistant rédige le document dans l'esprit du référentiel BAC PRO Logistique, adapté au contexte de Djibouti. Relisez toujours le résultat avant de l'utiliser.</p>
    <form id="coIAf"><div class="f"><label>Je veux<select name="type">${opts(form.map(k => [k, CO_TYPES[k]]), CU.role === 'apprenant' ? 'expl' : 'cours', null)}</select></label>
    <label>Thème<select name="theme">${opts([...coursListe().map(c => [c.t, c.t]), ['Le flux complet : réception, stockage, préparation, expédition', 'Flux complet de l’entrepôt'], ['Le transport international et le port de Djibouti', 'Transport international / port de Djibouti'], ['Les incoterms', 'Les incoterms'], ['L’emballage, la palettisation et l’étiquetage', 'Emballage et palettisation'], ['La qualité et la démarche d’amélioration continue', 'Qualité et amélioration continue'], ['Le développement durable en logistique', 'Logistique durable']], COURS[0].t, null)}</select></label>
-   <label>Niveau<select name="niv">${opts(['CAP Opérateur logistique', '2nde BAC PRO Logistique', '1re BAC PRO Logistique', 'Terminale BAC PRO Logistique', 'Formation adulte (agent logistique)'], 'Terminale BAC PRO Logistique', null)}</select></label>
+   <label>Niveau<select name="niv">${opts([...CLASSES.filter(c => /CAP|CFP/.test(c)), 'CAP Opérateur logistique', '2nde BAC PRO Logistique', '1re BAC PRO Logistique', 'Terminale BAC PRO Logistique', 'Formation adulte (agent logistique)'], 'Terminale BAC PRO Logistique', null)}</select></label>
    <label>Durée<select name="duree">${opts(['30 minutes', '1 heure', '2 heures', '3 heures', '4 heures'], '1 heure', null)}</select></label></div>
    <label>Précisions (facultatif)<textarea name="plus" placeholder="Ex. : insister sur le calcul du point de commande ; 3 exercices de difficulté croissante ; ou bien : je ne comprends pas la différence entre stock physique et disponible…"></textarea></label>
    <label class="chk"><input type="checkbox" name="data" checked> Utiliser les articles, prix et emplacements de l'entrepôt ${MODE === 's' ? 'de simulation' : 'réel'}</label>
@@ -597,7 +597,7 @@ function coursBiblio(b) {
 /* ---------- 4. Documents partagés avec la classe (table globale « cours ») ---------- */
 const coursClasse = () => (D.cours || []).filter(d => !d.kind).filter(d => CU.role !== 'apprenant' || !d.groupe || d.groupe === CU.groupe).sort((a, b) => String(b.ts || '').localeCompare(String(a.ts || '')));
 function coursPartager(doc, aCorrige) {
-  const groupes = [...new Set(D.users.filter(u => u.role === 'apprenant' && u.groupe).map(u => u.groupe))].sort();
+  const groupes = classesListe();
   const voir = !['sujet', 'cas'].includes(doc.type);
   openModal('Partager avec la classe', `<form id="coShF"><p style="margin-top:0">« <b>${esc(doc.titre)}</b> » sera visible dans l'onglet <b>Documents de la classe</b> des apprenants.</p>
     <label>Destinataires<select name="groupe">${opts([['', 'Tous les apprenants'], ...groupes.map(g => [g, 'Groupe ' + g])], '', null)}</select></label>
