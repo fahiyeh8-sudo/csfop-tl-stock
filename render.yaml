@@ -1,0 +1,49 @@
+# CSFOP-TL STOCK — déploiement sur Render (site statique)
+# Fichier prêt à l'emploi : Render > New > Blueprint > choisir le dépôt GitHub.
+# Rien n'est déployé tant que vous ne créez pas le service vous-même.
+services:
+  - type: web
+    name: csfop-tl-stock
+    runtime: static
+    branch: main
+    autoDeploy: true
+    buildCommand: ""
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+      - path: /*
+        name: Strict-Transport-Security
+        value: "max-age=31536000; includeSubDomains"
+      - path: /*
+        name: X-Content-Type-Options
+        value: "nosniff"
+      - path: /*
+        name: X-Frame-Options
+        value: "DENY"
+      - path: /*
+        name: Referrer-Policy
+        value: "strict-origin-when-cross-origin"
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(self), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()"
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: "same-origin"
+      - path: /*
+        name: Cross-Origin-Resource-Policy
+        value: "same-origin"
+      - path: /lib/*
+        name: Cache-Control
+        value: "public, max-age=604800, stale-while-revalidate=86400"
+      - path: /img/*
+        name: Cache-Control
+        value: "public, max-age=604800, stale-while-revalidate=86400"
+    # Domaine personnalisé : à ajouter dans Render > Settings > Custom Domains (voir DEPLOIEMENT.md)
+    # domains:
+    #   - www.csfop-tl-entrepot.com
+    envVars:
+      - key: SITE_URL
+        value: https://www.csfop-tl-entrepot.com

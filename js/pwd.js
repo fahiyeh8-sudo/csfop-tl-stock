@@ -40,8 +40,10 @@ function oubliForm(loginPre) {
     <div class="f"><label>Identifiant<input name="login" required autocapitalize="none" autocomplete="username" value="${esc(loginPre || '')}"></label><label>Nom et classe ou service<input name="qui" placeholder="Ex. : Nasra Dirieh, 1re BAC PRO A"></label></div>
     <label>Message (facultatif)<textarea name="message" placeholder="Ex. : je suis en salle 12 jusqu’à 16 h"></textarea></label>
     <div class="foot"><button type="button" class="btn" data-x="close">Annuler</button><button class="btn p">Envoyer la demande</button></div></form>`);
+  SECU.proteger($('#obF'));
   $('#obF').onsubmit = async e => {
-    e.preventDefault(); const v = readForm($('#obF')); const login = v.login.trim().toLowerCase();
+    e.preventDefault(); const spam = SECU.controler($('#obF'), { nom: 'oubli', max: 3, fenetreMs: 15 * 60 * 1000 }); if (spam) return toast(spam, 'e');
+    const v = readForm($('#obF')); delete v.site_web; const login = v.login.trim().toLowerCase();
     if (!/^[a-z0-9._-]{2,30}$/.test(login)) return toast('Identifiant invalide.', 'e');
     if (!D.demandes.some(d => d.login === login && d.statut === 'en attente')) {
       try { await S.put('demandes', { id: uid(), login, qui: v.qui, message: v.message, date: stamp(), statut: 'en attente' }); }

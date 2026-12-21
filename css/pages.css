@@ -1,0 +1,29 @@
+/* Pages d'information de CSFOP-TL STOCK (confidentialité, CGU, 404) */
+@import url("../lib/fonts/fonts.css");
+:root{--navy:#0b2545;--navy3:#1d4e89;--or:#f28c28;--ink:#122033;--mut:#46566b;--line:#dfe6ef;--bg:#f3f6fa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--navy3)}a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:10}
+header.bar{background:var(--navy);color:#fff}
+header.bar .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:14px 20px}
+header.bar img{width:44px;height:44px;border-radius:50%;background:#fff}
+header.bar a.brand{color:#fff;text-decoration:none;font:700 19px 'Inter Tight',Inter,sans-serif}
+header.bar a.brand small{display:block;font:400 12px Inter,sans-serif;color:#c9d7ea}
+header.bar .back{margin-left:auto;color:#1b1000;background:var(--or);text-decoration:none;font-weight:600;padding:9px 14px;border-radius:8px;white-space:nowrap}
+main{max-width:900px;margin:0 auto;padding:28px 20px 40px}
+h1{font:700 clamp(26px,4vw,36px)/1.15 'Inter Tight',Inter,sans-serif;margin:0 0 6px;color:var(--navy)}
+h2{font:700 21px/1.25 'Inter Tight',Inter,sans-serif;margin:32px 0 8px;color:var(--navy)}
+h3{font-size:17px;margin:20px 0 6px}
+.maj{color:var(--mut);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
+nav.toc{background:#eef3f9;border-radius:10px;padding:12px 18px;margin:0 0 8px}
+nav.toc ol{margin:6px 0 0;padding-left:20px;columns:2;column-gap:28px}@media(max-width:640px){nav.toc ol{columns:1}}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef3f9}
+.tw{overflow-x:auto}
+.note{border-left:4px solid var(--or);background:#fff7ef;padding:10px 14px;border-radius:0 8px 8px 0}
+footer.pied{border-top:1px solid var(--line);background:#fff}
+footer.pied .in{max-width:900px;margin:0 auto;padding:18px 20px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mut)}
+footer.pied button{background:none;border:0;padding:0;font:inherit;color:var(--navy3);text-decoration:underline;cursor:pointer}

@@ -24,7 +24,7 @@ async function reloadData() { try { await S.loadAll(); lastLoad = Date.now(); } 
 
 function buildNav() {
   $('#side').innerHTML = `<div class="brand">${LOGO_SVG}<div><b>CSFOP-TL STOCK</b><small>Gestion d’entrepôt · Balbala</small></div></div>` +
-    MODULES.map(g => { const it = g.items.filter(([id]) => can(id) && !NAV_PARENT[id]); return it.length ? `<div class="grp">${esc(g.g)}</div>` + it.map(([id, t, i]) => `<a class="nav" href="#${id}" data-m="${id}">${ic(i)}<span>${esc(id === 'pedagogie' && CU.role === 'apprenant' ? 'Mes missions' : t)}</span>${id === 'pedagogie' && CU.role === 'apprenant' ? `<span class="n">${mesMissions().filter(m => (rendu(m.id, CU.login)?.statut || 'à faire') === 'à faire').length || ''}</span>` : ''}</a>`).join('') : ''; }).join('') + ``;
+    MODULES.map(g => { const it = g.items.filter(([id]) => can(id) && !NAV_PARENT[id]); return it.length ? `<div class="grp">${esc(g.g)}</div>` + it.map(([id, t, i]) => `<a class="nav" href="#${id}" data-m="${id}">${ic(i)}<span>${esc(id === 'pedagogie' && CU.role === 'apprenant' ? 'Mes missions' : t)}</span>${id === 'pedagogie' && CU.role === 'apprenant' ? `<span class="n">${mesMissions().filter(m => (rendu(m.id, CU.login)?.statut || 'à faire') === 'à faire').length || ''}</span>` : ''}</a>`).join('') : ''; }).join('') + `<p class="legal"><a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a> · <a href="cgu.html" target="_blank" rel="noopener">Conditions d’utilisation</a> · <a href="#" data-cookies>Gérer les cookies</a></p>`;
   const r = location.hash.slice(1) || 'accueil'; $$('#side .nav').forEach(a => a.classList.toggle('on', a.dataset.m === (NAV_PARENT[r] || r)));
 }
 async function setupInstall() {
@@ -40,7 +40,7 @@ async function setupInstall() {
 }
 function buildApp() {
   $('#root').innerHTML = `<div id="simbar">MODE SIMULATION PÉDAGOGIQUE — données séparées de l’entrepôt réel</div><div id="localbar">${DEMO_CHOISIE ? 'Démonstration : données fictives enregistrées dans ce navigateur, la base réelle du centre n’est pas modifiée. <a href="#" id="quitterDemo2" style="color:#fff;font-weight:700">Quitter la démonstration</a>' : PUBLIC_DEMO ? 'Version de démonstration publique : vos manipulations restent dans ce navigateur et n’affectent pas les données du CSFOP-TL.' : 'Base de données partagée indisponible dans cette vue : les données sont enregistrées dans ce navigateur uniquement.'}</div>
-  <a class="skip" href="javascript:void 0" id="skipMain">Aller au contenu</a><div id="app"><aside id="side" aria-label="Menu principal"></aside><div><header id="top">
+  <a class="skip" href="#" id="skipMain">Aller au contenu</a><div id="app"><aside id="side" aria-label="Menu principal"></aside><div><header id="top">
    <button class="btn s" id="burger" aria-label="Menu">${ic('menu')}</button><span class="t"></span>
    ${canSwitchMode() ? `<div class="mode" role="group" aria-label="Données"><button id="mR">Entrepôt réel</button><button id="mS" class="sim">Simulation</button></div>` : CU.role === 'apprenant' ? '<span class="tag w">Simulation</span>' : ''}
    ${horlogeHTML()}
@@ -100,19 +100,20 @@ function loginScreen() {
    ${CFG().demoComptes ? `<div class="demo"><b>Comptes de démonstration</b> (mot de passe <code>${DEMO_PWD}</code>) :<br>${DEMO_USERS.map(u => `<a href="#" data-demo="${u[0]}">${u[0]}</a>`).join(' · ')}${PUBLIC_DEMO ? '' : '<br><span>À désactiver dans Paramètres avant l’utilisation réelle.</span>'}</div>` : ''}
    ${DBREF && !DEMO_CHOISIE ? `<div class="demo"><b>Découvrir l’application</b><br><span>Ouvrez la démonstration : comptes d’essai (mot de passe <code>${DEMO_PWD}</code>) sur des données fictives, sans toucher à la base réelle du centre.</span><br><button type="button" class="btn s" id="ouvrirDemo" style="margin-top:6px">Ouvrir la démonstration</button></div>` : ''}
    ${DEMO_CHOISIE ? `<div class="demo"><button type="button" class="btn s" id="quitterDemo">Quitter la démonstration (base réelle)</button></div>` : ''}
-   <p class="mut sm" id="lErr" role="alert"></p></form></div></div>`;
+   <p class="mut sm" id="lErr" role="alert"></p><p class="legal"><a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a> · <a href="cgu.html" target="_blank" rel="noopener">Conditions d’utilisation</a> · <a href="#" data-cookies>Gérer les cookies</a></p></form></div></div>`;
   const f = $('#lf'); setTimeout(() => f.login.focus(), 30);
   $('#oubli').onclick = e => { e.preventDefault(); oubliForm(f.login.value); };
   if ($('#ouvrirDemo')) $('#ouvrirDemo').onclick = () => basculerDemo(true);
   if ($('#quitterDemo')) $('#quitterDemo').onclick = () => basculerDemo(false);
   $$('[data-demo]').forEach(a => a.onclick = e => { e.preventDefault(); f.login.value = a.dataset.demo; f.pwd.value = DEMO_PWD; f.requestSubmit(); });
   f.onsubmit = async e => { e.preventDefault(); const v = readForm(f); v.login = v.login.trim().toLowerCase();
-    const bad = () => { $('#lErr').textContent = PUBLIC_DEMO ? 'Identifiant ou mot de passe incorrect. Vous êtes dans la démonstration : utilisez un compte de démonstration (mot de passe ' + DEMO_PWD + ').' : 'Identifiant ou mot de passe incorrect.'; };
+    const bloque = SECU.verrou(v.login); if (bloque) { $('#lErr').textContent = `Trop de tentatives incorrectes. Pour protéger le compte, la connexion est bloquée pendant ${SECU.dureeTexte(bloque)}.`; return; }
+    const bad = () => { const b = SECU.echec(v.login); if (b) { $('#lErr').textContent = `Trop de tentatives incorrectes. Pour protéger le compte, la connexion est bloquée pendant ${SECU.dureeTexte(b)}.`; return; } $('#lErr').textContent = PUBLIC_DEMO ? 'Identifiant ou mot de passe incorrect. Vous êtes dans la démonstration : utilisez un compte de démonstration (mot de passe ' + DEMO_PWD + ').' : 'Identifiant ou mot de passe incorrect.'; };
     const ok = async () => { const x = D.users.find(y => y.login === v.login); if (!x) return null; for (const p of new Set([v.pwd, v.pwd.trim()])) if (await hashPwd(p, x.salt) === x.hash) return x; return null; };
     let u = await ok();
     // mot de passe changé entre-temps (par l'administrateur) : relire les comptes avant de refuser
     if (!u && S.be.name === 'db') { try { await S.loadTables(['users']); } catch (e) { } u = await ok(); }
-    if (!u) return bad(); if (u.actif === false) { $('#lErr').textContent = 'Ce compte est désactivé.'; return; }
+    if (!u) return bad(); SECU.reussite(v.login); if (u.actif === false) { $('#lErr').textContent = 'Ce compte est désactivé.'; return; }
     const u2 = { ...clone(u), derniere: stamp() }; CU = u2;
     try { await S.put('users', u2); MODE = u.role === 'apprenant' ? 's' : 'r'; await log('Connexion', 'Connexion', ROLES[u.role]); } catch (e) { }
     if (u2.mustChange) { u2.mustChange = false; try { await S.put('users', u2); } catch (e) { } }
@@ -190,7 +191,7 @@ async function installDemoLocale(msg) {
   msg('Chargement des données…');
   try { await S.loadTables(T_GLOBAL); } catch (e) {
     console.warn('Base partagée non accessible :', e && (e.code || e.message));
-    if (S.be.cache && erreurReseau(e)) { $('#boot').innerHTML = `<div style="max-width:460px;text-align:center;padding:20px"><h2>Pas de connexion internet</h2><p>La première ouverture de l’application sur cet appareil nécessite internet, pour copier les données du centre. Ensuite, elle fonctionne aussi sans connexion.</p><p>Sur un PC sans internet, utilisez la <b>version hors ligne</b> (module Sauvegarde, avec un compte administrateur).</p><button class="btn p" onclick="location.reload()">Réessayer</button></div>`; return; }
+    if (S.be.cache && erreurReseau(e)) { $('#boot').innerHTML = `<div style="max-width:460px;text-align:center;padding:20px"><h2>Pas de connexion internet</h2><p>La première ouverture de l’application sur cet appareil nécessite internet, pour copier les données du centre. Ensuite, elle fonctionne aussi sans connexion.</p><p>Sur un PC sans internet, utilisez la <b>version hors ligne</b> (module Sauvegarde, avec un compte administrateur).</p><button class="btn p" data-recharger="1">Réessayer</button></div>`; return; }
     if (db) { S.be = LocalBE(); await S.loadTables(T_GLOBAL); } }
   if (S.be.name === 'db' && !D.users.length) {
     // base vide : vraie première installation, ou visiteur sans droit d'accès (les règles masquent les données)

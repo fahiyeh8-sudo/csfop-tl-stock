@@ -150,7 +150,7 @@ async function fusionner(data, modes, onProg) {
 }
 
 /* ---------- Téléchargement de la version hors ligne (.zip) ---------- */
-const APP_FILES = ['index.html', 'img/logo.png', 'img/thumb.png', 'lib/jspdf.umd.min.js', 'lib/jspdf.plugin.autotable.min.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js',
+const APP_FILES = ['index.html', 'confidentialite.html', 'cgu.html', 'css/pages.css', 'manifest.webmanifest', 'favicon.ico', 'img/favicon.svg', 'img/favicon-32.png', 'img/apple-touch-icon.png', 'img/icon-192.png', 'img/icon-512.png', 'js/securite.js', 'js/consent.js', 'img/logo.png', 'img/thumb.png', 'lib/jspdf.umd.min.js', 'lib/jspdf.plugin.autotable.min.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js',
   'lib/fonts/fonts.css', 'lib/fonts/Inter-latin.woff2', 'lib/fonts/Inter-latin-ext.woff2', 'lib/fonts/InterTight-latin.woff2', 'lib/fonts/InterTight-latin-ext.woff2',
   'js/logo.js', 'js/core.js', 'js/docs.js', 'js/seed.js', 'js/ui.js', 'js/ops.js', 'js/res.js', 'js/admin.js', 'js/pedago.js', 'js/extra.js', 'js/ia.js', 'js/formation.js', 'js/pwd.js',
   'js/annuaire.js', 'js/videos.js', 'js/studio.js', 'js/horloge.js', 'js/chrono.js', 'js/agent.js', 'js/cours.js', 'js/importer.js', 'js/activites.js', 'js/horsligne.js', 'js/main.js', 'livre/CSFOP-TL_STOCK_Guide_utilisation.pdf', 'formation/CSFOP-TL_Formation_de_formateurs_3_jours.pdf', 'formation/CSFOP-TL_Formation_de_formateurs_3_jours.docx',
