@@ -164,13 +164,13 @@ async function fdfDocx(btn) {
   finally { btn.disabled = false; }
 }
 function fdfAttribuer() {
-  const aps = apprenants(); const groupes = [...new Set(aps.map(u => u.groupe).filter(Boolean))];
+  const aps = apprenants();
   openModal('Enregistrer la formation de formateurs', `<form id="fdfF"><p>Quatre missions vont être créées : <b>Jour 1</b>, <b>Jour 2</b>, <b>Jour 3</b> et le <b>QCM final</b>. Chaque stagiaire doit avoir un compte au profil Apprenant.</p>
     <div class="f"><label>Premier jour de la formation<input type="date" name="debut" value="${today()}" required></label></div>
-    <div class="row" style="margin:10px 0">${groupes.map(g => `<button type="button" class="btn s" data-g="${esc(g)}">Classe « ${esc(g)} »</button>`).join('')}</div>
+    <div class="row" style="margin:10px 0">${classesBoutons('data-g', 'Toute la classe')}</div>
     <div class="f">${aps.map(u => `<label class="chk"><input type="checkbox" name="ap_${esc(u.login)}">${esc(u.nom)} <span class="mut sm">${esc(u.groupe || '')}</span></label>`).join('') || '<p class="mut">Aucun compte apprenant : créez-en dans Gestion des utilisateurs.</p>'}</div>
     <div class="foot"><button type="button" class="btn" data-x="close">Annuler</button><button class="btn p">Créer les 4 missions</button></div></form>`, true);
-  const g = $('#fdfF'); $$('[data-g]', g).forEach(x => x.onclick = () => aps.filter(u => u.groupe === x.dataset.g).forEach(u => g['ap_' + u.login].checked = true));
+  const g = $('#fdfF'); $$('[data-g]', g).forEach(x => x.onclick = () => cocherClasse(x.dataset.g, g));
   g.onsubmit = async ev => {
     ev.preventDefault(); const x = readForm(g); const sel = aps.filter(u => x['ap_' + u.login]).map(u => u.login);
     if (!sel.length) return toast('Choisissez au moins un stagiaire.', 'e');

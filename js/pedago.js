@@ -4,6 +4,9 @@ const MTYPES = { reception: 'Exercice de réception', preparation: 'Commande cli
 const COMPS = { reception: ['Contrôler quantitativement la livraison', 'Contrôler l’état des marchandises', 'Émettre des réserves motivées', 'Renseigner les documents de réception'], preparation: ['Exploiter la liste de préparation', 'Prélever les bonnes quantités', 'Signaler les anomalies', 'Respecter les délais'], expedition: ['Préparer la commande', 'Contrôler avant expédition', 'Renseigner le bon de livraison', 'Respecter les délais'], inventaire: ['Compter avec méthode', 'Identifier les écarts', 'Justifier les écarts'], libre: ['Réaliser la tâche demandée', 'Respecter les consignes et la sécurité'] , qcm: ['Connaissances professionnelles', 'Vocabulaire logistique', 'Calculs logistiques']};
 const NIV = ['Acquis', 'En cours d’acquisition', 'Non acquis'];
 const apprenants = () => D.users.filter(u => u.role === 'apprenant' && u.actif !== false).sort(by('nom'));
+/* Boutons « Toute la classe » : un par classe connue, avec le nombre d'apprenants */
+const classesBoutons = (attr, lib) => classesListe().map(g => { const n = apprenants().filter(u => u.groupe === g).length; return `<button type="button" class="btn s" ${attr}="${esc(g)}" title="${n} apprenant${n > 1 ? 's' : ''}">${lib} « ${esc(g)} » (${n})</button>`; }).join('');
+const cocherClasse = (g, form) => { const L = apprenants().filter(u => u.groupe === g); if (!L.length) return toast(`Aucun apprenant dans la classe « ${g} » : créez d'abord les comptes dans Gestion des utilisateurs (profil Apprenant, groupe « ${g} »).`, 'e'); L.forEach(u => { if (form['ap_' + u.login]) form['ap_' + u.login].checked = true; }); toast(`${L.length} apprenant${L.length > 1 ? 's' : ''} de la classe « ${g} » sélectionné${L.length > 1 ? 's' : ''}.`); };
 const rendu = (mid, login) => D.rendus.find(r => r.id === mid + '_' + login);
 const mesMissions = () => D.missions.filter(m => (m.apprenants || []).includes(CU.login) && m.statut !== 'archivée');
 
@@ -26,15 +29,14 @@ function pedaFormateur() {
 
 function creerExercice(b) {
   if (MODE !== 's') { b.innerHTML = `<div class="card"><p>Les exercices créent des documents (bons de commande, commandes clients, anomalies de stock) dans les <b>données de simulation</b>. Passez en mode simulation pour continuer.</p><button class="btn o" id="toSim2">Passer en mode simulation</button></div>`; $('#toSim2').onclick = () => setMode('s'); return; }
-  const groupes = [...new Set(apprenants().map(u => u.groupe).filter(Boolean))];
   b.innerHTML = `<form class="card" id="xf"><div class="f"><label>Type d'exercice<select name="type">${opts(Object.entries(MTYPES), 'reception', null)}</select></label><label>Titre<input name="titre" required value="Réception de la livraison fournisseur"></label><label>Échéance<input type="date" name="echeance" value="${esc(addDays(today(), 7))}" required></label></div>
    <label>Consignes données aux apprenants<textarea name="consignes">Réceptionnez la livraison : contrôlez les quantités et l'état des colis, émettez les réserves nécessaires, rangez la marchandise puis validez la réception.</textarea></label>
    <div id="xSpec" style="margin-top:14px"></div>
-   <h3 style="margin-top:14px">Attribuer à</h3><div class="row" style="margin-bottom:8px">${groupes.map(g => `<button type="button" class="btn s" data-grp="${esc(g)}">Toute la classe « ${esc(g)} »</button>`).join('')}</div>
+   <h3 style="margin-top:14px">Attribuer à</h3><div class="row" style="margin-bottom:8px">${classesBoutons('data-grp', 'Toute la classe')}</div>
    <div class="f">${apprenants().map(u => `<label class="chk"><input type="checkbox" name="ap_${esc(u.login)}">${esc(u.nom)} <span class="mut sm">${esc(u.groupe || '')}</span></label>`).join('') || '<p class="mut">Aucun compte apprenant : créez-en dans Gestion des utilisateurs.</p>'}</div>
    <div class="foot"><button class="btn p">Créer et attribuer la mission</button></div></form>`;
   const f = $('#xf'); let L = [], anomalies = [];
-  $$('[data-grp]', f).forEach(x => x.onclick = () => apprenants().filter(u => u.groupe === x.dataset.grp).forEach(u => f['ap_' + u.login].checked = true));
+  $$('[data-grp]', f).forEach(x => x.onclick = () => cocherClasse(x.dataset.grp, f));
   const TITLES = { reception: ['Réception de la livraison fournisseur', "Réceptionnez la livraison : contrôlez les quantités et l'état des colis, émettez les réserves nécessaires, rangez la marchandise puis validez la réception."], preparation: ['Préparation d’une commande client', 'Préparez la commande client indiquée : générez la liste de préparation, prélevez les quantités, signalez les anomalies et validez la préparation.'], expedition: ['Préparation et expédition d’une commande', 'Préparez la commande puis expédiez-la : contrôle avant départ, colis et palettes, transporteur, véhicule, chauffeur et bon de livraison.'], inventaire: ['Inventaire de l’emplacement', 'Réalisez le comptage physique de l’emplacement indiqué, saisissez les quantités trouvées et justifiez chaque écart. Enregistrez votre comptage (ne validez pas) puis rendez la mission.'], libre: ['Mission', ''] };
   const spec = () => {
     const t = f.type.value; const s = $('#xSpec');

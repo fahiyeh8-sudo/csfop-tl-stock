@@ -153,12 +153,12 @@ ${contexteEntrepot()}`;
       $('#iaE').onsubmit = ev => { ev.preventDefault(); const x = readForm($('#iaE')); S1 = x.s; C1 = x.c; $('#iaTxt').innerHTML = mdHTML(S1); closeModal(); toast('Sujet modifié.'); };
     };
     $('#iaMis').onclick = () => {
-      const aps = apprenants(); const groupes = [...new Set(aps.map(u => u.groupe).filter(Boolean))];
+      const aps = apprenants();
       openModal('Attribuer le sujet comme mission', `<form id="iaM"><div class="f"><label>Titre<input name="titre" required value="${esc(titre)}"></label><label>Échéance<input type="date" name="echeance" value="${addDays(today(), 7)}" required></label></div>
-        <div class="row" style="margin:10px 0">${groupes.map(g => `<button type="button" class="btn s" data-g="${esc(g)}">Classe « ${esc(g)} »</button>`).join('')}</div>
+        <div class="row" style="margin:10px 0">${classesBoutons('data-g', 'Toute la classe')}</div>
         <div class="f">${aps.map(u => `<label class="chk"><input type="checkbox" name="ap_${esc(u.login)}">${esc(u.nom)} <span class="mut sm">${esc(u.groupe || '')}</span></label>`).join('') || '<p class="mut">Aucun compte apprenant.</p>'}</div>
         <div class="foot"><button type="button" class="btn" data-x="close">Annuler</button><button class="btn p">Créer la mission</button></div></form>`, true);
-      const g = $('#iaM'); $$('[data-g]', g).forEach(x => x.onclick = () => aps.filter(u => u.groupe === x.dataset.g).forEach(u => g['ap_' + u.login].checked = true));
+      const g = $('#iaM'); $$('[data-g]', g).forEach(x => x.onclick = () => cocherClasse(x.dataset.g, g));
       g.onsubmit = async ev => {
         ev.preventDefault(); const x = readForm(g); const sel = aps.filter(u => x['ap_' + u.login]).map(u => u.login);
         if (!sel.length) return toast('Choisissez au moins un apprenant.', 'e');
@@ -205,12 +205,12 @@ Réponds en français, en Markdown, sans emoji, 350 mots maximum, avec exactemen
 
 /* ---------- QCM générés par l'IA, corrigés automatiquement ---------- */
 function choisirApprenants(titreDef, onCreate) {
-  const aps = apprenants(); const groupes = [...new Set(aps.map(u => u.groupe).filter(Boolean))];
+  const aps = apprenants();
   openModal('Attribuer aux apprenants', `<form id="caF"><div class="f"><label>Titre<input name="titre" required value="${esc(titreDef)}"></label><label>Échéance<input type="date" name="echeance" value="${addDays(today(), 7)}" required></label></div>
-    <div class="row" style="margin:10px 0">${groupes.map(g => `<button type="button" class="btn s" data-g="${esc(g)}">Classe « ${esc(g)} »</button>`).join('')}</div>
+    <div class="row" style="margin:10px 0">${classesBoutons('data-g', 'Toute la classe')}</div>
     <div class="f">${aps.map(u => `<label class="chk"><input type="checkbox" name="ap_${esc(u.login)}">${esc(u.nom)} <span class="mut sm">${esc(u.groupe || '')}</span></label>`).join('') || '<p class="mut">Aucun compte apprenant.</p>'}</div>
     <div class="foot"><button type="button" class="btn" data-x="close">Annuler</button><button class="btn p">Créer la mission</button></div></form>`, true);
-  const g = $('#caF'); $$('[data-g]', g).forEach(x => x.onclick = () => aps.filter(u => u.groupe === x.dataset.g).forEach(u => g['ap_' + u.login].checked = true));
+  const g = $('#caF'); $$('[data-g]', g).forEach(x => x.onclick = () => cocherClasse(x.dataset.g, g));
   g.onsubmit = async ev => {
     ev.preventDefault(); const x = readForm(g); const sel = aps.filter(u => x['ap_' + u.login]).map(u => u.login);
     if (!sel.length) return toast('Choisissez au moins un apprenant.', 'e');
