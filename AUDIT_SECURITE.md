@@ -8,7 +8,7 @@
 |---|---|
 | Type d’application | Application web **100 % statique** : `index.html` + 28 scripts JavaScript (`js/`), bibliothèques locales (`lib/` : jsPDF, pdf.js, polices). Aucun serveur, aucun framework, aucune étape de compilation. |
 | Données | Couche `S` (`js/core.js`) avec trois moteurs : base partagée de l’artefact claude.ai (`window.claude.use('db')`), cache local synchronisé, ou **stockage local du navigateur** (`localStorage`). |
-| Version Vercel / Render | Sans base partagée : **chaque navigateur a ses propres données** (démonstration). Il n’y a pas de base commune au centre sur ces hébergements. |
+| Version Vercel | Sans base partagée : **chaque navigateur a ses propres données** (démonstration). Il n’y a pas de base commune au centre sur ces hébergements. |
 | Authentification | Côté navigateur : comparaison d’une empreinte SHA-256 salée (300 itérations) stockée avec le compte. |
 | Assistant IA | Via `window.claude` (disponible uniquement dans claude.ai) : **aucune clé API** dans le code. |
 | Hébergements actuels | claude.ai (artefact public), Vercel (`csfop-tl-stock-app`, déploiement automatique depuis GitHub `main`), Lovable (copie, non synchronisée). |
@@ -88,13 +88,11 @@ Tests non réalisables ici : appareils physiques Android ou iPhone (une émulati
 
 ## 5. Points qui nécessitent votre intervention
 
-1. **Autoriser la publication** des modifications (artefact claude.ai, dépôt GitHub → Vercel, et Render si vous le souhaitez). Rien n’a été publié.
-2. **Domaine** : les adresses canoniques, le sitemap et l’aperçu de partage utilisent `https://www.csfop-tl-entrepot.com`.
-   - Confirmez que vous possédez ce domaine, ou indiquez celui à utiliser.
-   - Tant que le domaine ne pointe pas vers le site, l’image d’aperçu ne s’affichera pas sur les réseaux sociaux.
+1. **Autoriser la publication** des modifications (artefact claude.ai, dépôt GitHub → Vercel). Rien n’a été publié.
+2. **Domaine** : adresse gratuite **https://csfop-tl-entrepot.vercel.app** attribuée par Vercel et utilisée partout (adresses canoniques, sitemap, aperçu de partage). Le domaine payant `csfop-tl-entrepot.com` est libre (11,90 $ par an) ; s’il est acheté plus tard, il suffira de remplacer l’adresse dans les fichiers listés dans `DEPLOIEMENT.md`.
 3. **Adresse de contact** `contact@csfop-tl.dj` dans les pages légales (valeur par défaut des Paramètres) : à confirmer ou à remplacer.
 4. **Relecture juridique** des pages Confidentialité et CGU par le centre : elles sont rédigées de bonne foi et ne constituent pas un avis juridique.
 5. **Sécurité forte des comptes** (back-end serveur, empreintes PBKDF2) : décision et accord nécessaires, car cela touche les comptes et les données existants.
 6. **Higgsfield** : le connecteur disponible dans cette session est en lecture seule et ne peut pas générer d’images. L’image d’aperçu et les icônes ont donc été créées localement. Pour des visuels générés par Higgsfield, ajoutez le connecteur complet : https://higgsfield.ai/mcp?tab=claude
-7. **Render** : la configuration est prête (`render.yaml`, voir `DEPLOIEMENT.md`). La création du service se fait depuis votre compte Render.
+7. **Render** : non utilisé, Vercel suffit. Le fichier `render.yaml` reste disponible si besoin.
 8. **Lovable** : copie non synchronisée et crédits épuisés.

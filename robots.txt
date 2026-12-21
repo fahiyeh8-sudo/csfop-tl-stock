@@ -4,4 +4,4 @@ Allow: /
 # Fichiers techniques sans intérêt pour les moteurs de recherche
 Disallow: /lib/
 Disallow: /hors-ligne/
-Sitemap: https://www.csfop-tl-entrepot.com/sitemap.xml
+Sitemap: https://csfop-tl-entrepot.vercel.app/sitemap.xml

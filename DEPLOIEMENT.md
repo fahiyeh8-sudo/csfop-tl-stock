@@ -1,35 +1,34 @@
-# Déploiement de CSFOP-TL STOCK sur Render
+# Déploiement de CSFOP-TL STOCK sur Vercel
 
-L’application est un **site statique** : pas de serveur, pas de compilation et pas de base de données à installer chez Render.
+L’application est un **site statique** : pas de serveur, pas de compilation et pas de base de données à installer chez l’hébergeur.
 
 ## Fichiers prévus pour la mise en ligne
 | Fichier | Rôle |
 |---|---|
-| `render.yaml` | Configuration Render : site statique, en-têtes de sécurité, cache, variable `SITE_URL` |
-| `vercel.json` | Même configuration pour Vercel (hébergement actuel) |
+| `render.yaml` | Configuration Render (facultative, non utilisée) : site statique, en-têtes de sécurité, cache, variable `SITE_URL` |
+| `vercel.json` | Configuration Vercel (hébergement actuel) : en-têtes de sécurité, cache |
 | `securite-entetes.json` | Source unique des en-têtes de sécurité (à recopier dans les deux fichiers ci-dessus en cas de modification) |
-| `404.html` | Page d’erreur, servie automatiquement par Render et par Vercel |
-| `robots.txt`, `sitemap.xml` | Référencement (domaine à adapter) |
+| `404.html` | Page d’erreur, servie automatiquement par Vercel |
+| `robots.txt`, `sitemap.xml` | Référencement (adresse actuelle : https://csfop-tl-entrepot.vercel.app) |
 | `.env.example` | Modèle de variables d’environnement (aucun secret actuellement) |
 
-## Étapes (à faire par vous, après validation)
-1. Pousser le projet sur le dépôt GitHub `fahiyeh8-sudo/csfop-tl-stock` (branche `main`). Le dépôt doit contenir `render.yaml` à la racine.
-2. Sur https://dashboard.render.com, choisir **New → Blueprint**, puis le dépôt. Render lit `render.yaml` et crée le service statique `csfop-tl-stock`.
-3. Render attribue une adresse `https://csfop-tl-stock.onrender.com`. Le HTTPS et la redirection http → https sont **automatiques et gratuits**.
-4. **Domaine personnalisé** (facultatif) :
-   1. dans Render, ouvrir **Settings → Custom Domains** et ajouter `www.csfop-tl-entrepot.com` ;
-   2. chez le registraire du domaine, créer l’enregistrement DNS indiqué par Render (CNAME `www` vers `csfop-tl-stock.onrender.com`) ;
-   3. Render émet alors le certificat HTTPS.
-5. Si le domaine final est différent, remplacer `https://www.csfop-tl-entrepot.com` dans :
+## Hébergement actuel : Vercel (en place)
+1. Le code est sur le dépôt GitHub `fahiyeh8-sudo/csfop-tl-stock` (branche `main`).
+2. Chaque envoi sur `main` publie automatiquement le site sur Vercel.
+3. Adresse publique gratuite : **https://csfop-tl-entrepot.vercel.app**. Le HTTPS est automatique et gratuit.
+4. En cas de nouveau domaine, remplacer `https://csfop-tl-entrepot.vercel.app` dans :
    - `index.html`, `confidentialite.html` et `cgu.html` (balises `canonical` et `og:`) ;
    - `robots.txt` et `sitemap.xml` ;
    - `render.yaml` (`SITE_URL`).
-6. Vérifier les en-têtes sur https://securityheaders.com et l’aperçu de partage sur https://developers.facebook.com/tools/debug/
+5. Vérifier les en-têtes sur https://securityheaders.com et l’aperçu de partage sur https://developers.facebook.com/tools/debug/
+
+## Render (facultatif, non utilisé)
+Render n’est pas nécessaire : Vercel suffit. Le fichier `render.yaml` reste prêt si vous voulez un jour un second hébergement ; la mise en place se fait alors depuis votre compte Render (**New → Blueprint**, puis le dépôt).
 
 ## Compatibilité front-end, back-end et base de données
 - **Front-end** : HTML, CSS et JavaScript natifs, compatibles avec tous les navigateurs récents (Chrome, Edge, Firefox, Safari iOS et macOS, Samsung Internet).
-- **Back-end** : aucun aujourd’hui. Sur Render et sur Vercel, chaque navigateur conserve ses propres données. C’est adapté à la démonstration et à la formation, pas à une base commune du centre.
-- **Base commune du centre** : elle existe aujourd’hui uniquement dans la version claude.ai. Pour une base commune sur Render :
+- **Back-end** : aucun aujourd’hui. Sur Vercel, chaque navigateur conserve ses propres données. C’est adapté à la démonstration et à la formation, pas à une base commune du centre.
+- **Base commune du centre** : elle existe aujourd’hui uniquement dans la version claude.ai. Pour une base commune sur Vercel :
   1. créer un projet Supabase et exécuter `schema.sql` ;
   2. remplacer `DbBE` (`js/core.js`) par le client Supabase et activer Supabase Auth et les règles RLS ;
   3. enregistrer `SUPABASE_URL` et la clé publique dans les variables d’environnement de l’hébergeur. La clé `service_role` reste côté serveur uniquement.

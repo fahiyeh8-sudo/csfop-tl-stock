@@ -46,4 +46,4 @@ services:
     #   - www.csfop-tl-entrepot.com
     envVars:
       - key: SITE_URL
-        value: https://www.csfop-tl-entrepot.com
+        value: https://csfop-tl-entrepot.vercel.app
