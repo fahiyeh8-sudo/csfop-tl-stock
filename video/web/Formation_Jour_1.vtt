@@ -1,0 +1,534 @@
+WEBVTT
+
+00:00.000 --> 00:04.865
+Bienvenue dans la formation de formateurs à CSFOP-TL STOCK.
+
+00:05.025 --> 00:09.843
+Voici le guide vidéo du jour 1 : pratiquer le circuit logistique complet.
+
+00:10.367 --> 00:15.684
+À la fin de la matinée, vous saurez vous connecter, naviguer et choisir le bon
+mode de travail.
+
+00:16.200 --> 00:21.587
+Vous saurez lire et créer les fiches de base : les articles et les adresses de
+stockage.
+
+00:22.100 --> 00:28.903
+Et vous aurez réalisé tout le circuit : commande, réception, rangement,
+préparation, expédition et inventaire.
+
+00:29.400 --> 00:34.009
+La matinée va de 8 heures à midi, avec six séquences et une pause à 10 heures.
+
+00:34.169 --> 00:40.102
+Regardez une séquence, mettez la vidéo en pause, puis refaites les gestes sur
+votre poste.
+
+00:40.600 --> 00:42.121
+Séquence 1.1.
+
+00:42.281 --> 00:44.986
+Connexion, profils et navigation.
+
+00:45.146 --> 00:50.893
+Le but : se repérer dans l’application et comprendre qu’un profil ne voit que
+les modules de son métier.
+
+00:51.400 --> 00:52.886
+Ouvrez l’application.
+
+00:53.046 --> 00:58.770
+Sur la page de connexion, saisissez l’identifiant admin et le mot de passe de
+démonstration.
+
+00:59.367 --> 01:01.317
+Puis cliquez sur Se connecter.
+
+01:01.933 --> 01:03.547
+Repérez trois zones.
+
+01:03.707 --> 01:05.483
+À gauche, le menu.
+
+01:05.643 --> 01:10.613
+En haut, la barre avec le mode de travail, l’horloge, les alertes et le
+profil.
+
+01:10.773 --> 01:13.187
+Au centre, la zone de travail.
+
+01:13.800 --> 01:16.099
+Cliquez maintenant sur Simulation.
+
+01:16.259 --> 01:20.496
+Une bande orange apparaît : vous travaillez sur des données d’exercice.
+
+01:20.656 --> 01:23.048
+L’entrepôt réel n’est pas touché.
+
+01:23.667 --> 01:25.234
+Comparons les profils.
+
+01:25.394 --> 01:28.807
+Cliquez sur Quitter, puis choisissez le compte reception.
+
+01:29.433 --> 01:33.915
+Le menu est plus court : l’agent de réception ne voit que les modules utiles à
+son métier.
+
+01:34.533 --> 01:40.338
+Remarquez aussi que le bouton Simulation a disparu : les comptes métiers
+travaillent toujours dans l’entrepôt réel.
+
+01:40.498 --> 01:43.668
+Ici, on observe seulement, on ne valide rien.
+
+01:44.267 --> 01:47.262
+Faites la même observation avec le compte preparateur.
+
+01:48.000 --> 01:53.724
+Et avec le compte apprenant1 : lui est toujours en simulation, et son menu
+contient la page Mes missions.
+
+01:54.333 --> 01:57.944
+Revenez sur le compte admin, et repassez en Simulation.
+
+01:58.104 --> 02:00.368
+Gardez ce réglage pour toute la suite.
+
+02:00.967 --> 02:04.159
+Vérifiez : je sais passer d’un compte à l’autre,
+
+02:04.667 --> 02:09.009
+je sais expliquer la différence entre entrepôt réel et simulation,
+
+02:09.533 --> 02:12.285
+et je peux citer les modules d’un agent de réception.
+
+02:12.800 --> 02:17.432
+Conseil d’animation : avec vos apprenants, faites toujours travailler en
+Simulation.
+
+02:17.592 --> 02:20.100
+Leurs erreurs ne touchent pas l’entrepôt réel.
+
+02:20.600 --> 02:21.993
+Séquence 1.2.
+
+02:22.153 --> 02:24.603
+Ressources et adresses de stockage.
+
+02:24.763 --> 02:28.037
+Ce sont les fiches de base que toutes les opérations réutilisent.
+
+02:28.533 --> 02:31.505
+Dans le menu, ouvrez Articles et références.
+
+02:32.100 --> 02:39.194
+Chaque article a un code, une désignation, un emplacement, un stock et des
+seuils minimum et maximum.
+
+02:39.354 --> 02:41.931
+Cliquez sur le riz basmati pour lire sa fiche.
+
+02:42.533 --> 02:47.607
+Vous retrouvez l’unité, les seuils, l’adresse habituelle et le fournisseur.
+
+02:47.767 --> 02:49.009
+Fermez la fiche.
+
+02:49.633 --> 02:52.304
+Ouvrez ensuite Emplacements de stockage.
+
+02:52.900 --> 02:54.920
+Une adresse se lit de gauche à droite.
+
+02:55.080 --> 03:04.229
+STK-A-02-1-01 signifie : zone stockage, allée A, travée 02, niveau 1,
+emplacement 01.
+
+03:04.833 --> 03:06.308
+Créons un emplacement.
+
+03:06.468 --> 03:07.849
+Cliquez sur Ajouter.
+
+03:08.467 --> 03:13.958
+Choisissez la zone Stockage, l’allée D, la travée 1, le niveau 0 et
+l’emplacement 1.
+
+03:14.567 --> 03:21.486
+L’adresse STK-D-01-0-01 se compose toute seule. Enregistrez.
+
+03:22.100 --> 03:24.840
+Le nouvel emplacement apparaît dans la liste.
+
+03:25.433 --> 03:30.008
+Cliquez enfin sur Étiquettes : l’application fabrique une planche à imprimer.
+
+03:30.633 --> 03:36.566
+Voici la planche : une étiquette par emplacement, avec son adresse en clair, à
+coller sur les racks.
+
+03:37.067 --> 03:40.921
+Vérifiez : je sais lire et écrire une adresse complète,
+
+03:41.433 --> 03:43.326
+et j’ai créé un emplacement.
+
+03:43.833 --> 03:47.409
+Conseil : faites lire trois adresses à voix haute avant de ranger.
+
+03:47.569 --> 03:51.180
+L’erreur d’adresse est l’erreur de rangement la plus fréquente.
+
+03:51.700 --> 03:53.128
+Séquence 1.3.
+
+03:53.288 --> 03:55.331
+Commande fournisseur et réception.
+
+03:55.491 --> 03:59.741
+Vous allez commander, puis réceptionner une livraison qui contient des
+anomalies.
+
+04:00.267 --> 04:02.240
+Vous êtes le responsable de stock.
+
+04:02.400 --> 04:06.255
+Ouvrez Bons de commande, puis cliquez sur Nouveau bon de commande.
+
+04:06.867 --> 04:10.512
+Choisissez le fournisseur : Ethio-Djib Agro Trading.
+
+04:11.133 --> 04:14.291
+Première ligne : le riz basmati, 20 sacs.
+
+04:14.900 --> 04:18.000
+Ajoutez une ligne pour le sucre : 20 sacs aussi.
+
+04:18.160 --> 04:21.248
+Le montant total se calcule en francs Djibouti.
+
+04:21.867 --> 04:25.895
+Cliquez sur Émettre : le bon de commande part vers le fournisseur.
+
+04:26.500 --> 04:31.550
+Lisez le document : son numéro, la date, les deux parties et le total.
+
+04:31.710 --> 04:35.170
+Notez le numéro dans votre carnet de bord, puis fermez.
+
+04:35.767 --> 04:37.288
+Le camion arrive.
+
+04:37.448 --> 04:40.849
+Vous devenez l’agent de réception, toujours en Simulation.
+
+04:41.009 --> 04:44.713
+Ouvrez Réception des marchandises, onglet À réceptionner.
+
+04:45.333 --> 04:48.979
+En face de votre bon de commande, cliquez sur Réceptionner.
+
+04:49.600 --> 04:54.151
+Indiquez le transporteur, le véhicule, le chauffeur et le cariste.
+
+04:54.767 --> 04:55.870
+Comptez les sacs.
+
+04:56.030 --> 04:59.594
+Pour le riz, le camion n’en livre que 18 sur 20.
+
+04:59.754 --> 05:03.481
+L’écart de moins 2 s’affiche en rouge : choisissez l’état Manquant.
+
+05:04.100 --> 05:08.082
+Pour le sucre, 20 sacs sont livrés, mais 2 sont déchirés.
+
+05:08.242 --> 05:11.307
+Acceptez 18 sacs et choisissez l’état Endommagé.
+
+05:11.933 --> 05:20.548
+Attention à la destination : choisissez le quai de réception, REC-Q-01-0-01,
+sur les deux lignes.
+
+05:20.708 --> 05:23.204
+Nous rangerons les sacs à la séquence suivante.
+
+05:23.800 --> 05:28.351
+Faites le contrôle : quantités vérifiées, étiquetage et documents conformes.
+
+05:28.511 --> 05:33.538
+L’emballage et la conformité globale ne sont pas bons : ne les cochez pas.
+
+05:34.133 --> 05:40.809
+Rédigez une réserve précise : 2 sacs de riz manquants, 2 sacs de sucre
+déchirés au déchargement.
+
+05:41.433 --> 05:44.754
+Cliquez sur Valider la réception, puis confirmez.
+
+05:45.367 --> 05:50.684
+Le bon de réception est créé, avec les quantités commandées, livrées et
+acceptées.
+
+05:50.844 --> 05:52.678
+Le stock est à jour.
+
+05:53.300 --> 05:59.430
+Fermez-le, puis ouvrez Fiches de réserves : l’application a créé et numéroté
+une fiche par anomalie.
+
+06:00.033 --> 06:04.573
+Vérifiez : mon bon de commande est enregistré et je retrouve son document,
+
+06:05.067 --> 06:08.538
+la quantité acceptée est égale au livré moins l’endommagé,
+
+06:09.033 --> 06:12.145
+et une réserve a été émise et numérotée.
+
+06:12.667 --> 06:15.871
+Conseil : reliez chaque document à son émetteur.
+
+06:16.031 --> 06:22.266
+Le responsable commande, le fournisseur livre, l’agent de réception contrôle
+et signe les réserves.
+
+06:22.767 --> 06:24.369
+Séquence 1.4.
+
+06:24.529 --> 06:26.201
+Stockage et transferts.
+
+06:26.361 --> 06:30.935
+Il faut ranger la marchandise du quai vers son adresse, et garder la trace du
+mouvement.
+
+06:31.433 --> 06:33.523
+Ouvrez Stockage des marchandises.
+
+06:33.683 --> 06:40.846
+Sur le plan, le quai REC-Q-01-0-01 contient les sacs que vous venez de
+recevoir.
+
+06:41.467 --> 06:43.301
+Cliquez sur Nouveau transfert.
+
+06:43.900 --> 06:47.627
+Choisissez le riz basmati. Départ : le quai.
+
+06:47.787 --> 06:54.149
+Arrivée : son adresse habituelle, STK-C-01-0-01.
+
+06:54.767 --> 06:57.878
+Saisissez 18 sacs et le nom du cariste.
+
+06:58.500 --> 07:03.980
+Lisez le message : le transfert ne modifie pas le stock global. Validez.
+
+07:04.600 --> 07:11.427
+Faites de même pour les 18 sacs de sucre, vers STK-C-01-0-02.
+
+07:12.933 --> 07:18.030
+Regardez le plan : le quai est vide, et les emplacements de stockage se sont
+remplis.
+
+07:18.633 --> 07:25.576
+Dans l’onglet Historique des mouvements, retrouvez vos transferts : la date,
+les adresses, la quantité et le cariste.
+
+07:26.200 --> 07:31.076
+Vérifiez : le stock total n’a pas changé, seul l’emplacement a changé,
+
+07:31.600 --> 07:34.502
+et je sais retrouver qui a déplacé quoi, et quand.
+
+07:35.000 --> 07:37.937
+Conseil : montrez le chronomètre des opérations.
+
+07:38.097 --> 07:42.091
+Il permet de parler de productivité, sans oublier la sécurité.
+
+07:42.600 --> 07:44.272
+Séquence 1.5.
+
+07:44.432 --> 07:47.276
+Commande client, préparation et expédition.
+
+07:47.436 --> 07:50.768
+Vous allez transformer une commande client en colis expédié.
+
+07:51.267 --> 07:53.043
+Un client passe commande.
+
+07:53.203 --> 07:57.325
+Ouvrez Préparation de commandes et cliquez sur Nouvelle commande client.
+
+07:57.933 --> 08:01.556
+Choisissez le client : la supérette Al-Nour de Balbala.
+
+08:02.167 --> 08:07.031
+Saisissez trois lignes : 10 sacs de riz, 6 bidons d’huile et 12 packs d’eau.
+
+08:11.667 --> 08:15.370
+La colonne Disponible est verte : le stock suffit.
+
+08:15.530 --> 08:17.225
+Enregistrez la commande.
+
+08:17.833 --> 08:19.981
+Vous jouez maintenant le préparateur.
+
+08:20.141 --> 08:24.507
+Cochez la commande, puis cliquez sur le bouton pour lancer sa préparation.
+
+08:25.100 --> 08:27.747
+Méthode : préparation par commande.
+
+08:27.907 --> 08:33.828
+Indiquez le préparateur et le quai de dépôt EXP-Q-01-0-01.
+
+08:34.433 --> 08:36.581
+Générez la liste de préparation.
+
+08:36.741 --> 08:40.410
+Les lignes sont triées par adresse, pour réduire les déplacements.
+
+08:41.033 --> 08:43.460
+Prélevez et saisissez les quantités.
+
+08:43.620 --> 08:48.055
+Sur l’eau, il manque un pack : saisissez 11 au lieu de 12.
+
+08:48.667 --> 08:50.420
+Le contrôle affiche moins 1.
+
+08:50.580 --> 08:53.355
+Signalez l’anomalie : quantité manquante.
+
+08:53.967 --> 08:57.206
+Cliquez sur Contrôler et valider, et confirmez.
+
+08:57.800 --> 09:01.689
+Le bon de préparation garde la trace de l’anomalie. Fermez-le.
+
+09:02.300 --> 09:04.959
+Dernier rôle : l’agent d’expédition.
+
+09:05.119 --> 09:10.889
+Ouvrez Expédition des marchandises, cochez la commande préparée et cliquez sur
+Expédier la sélection.
+
+09:11.500 --> 09:18.234
+Avant le départ, contrôlez cinq points : marchandises, nombre de colis,
+étiquettes, arrimage et documents.
+
+09:18.833 --> 09:24.720
+Indiquez 27 colis sur 1 palette, puis le transporteur, le véhicule et le
+chauffeur.
+
+09:25.333 --> 09:27.040
+Confirmez l’expédition.
+
+09:27.667 --> 09:29.489
+Voici le bon de livraison.
+
+09:29.649 --> 09:34.537
+Il accompagne la marchandise, et il est signé par le chauffeur, puis par le
+client.
+
+09:35.133 --> 09:35.946
+Fermez.
+
+09:36.106 --> 09:39.206
+Dans l’onglet Expéditions, votre envoi est validé.
+
+09:39.800 --> 09:43.446
+Vérifiez : l’anomalie apparaît dans le bon de préparation,
+
+09:43.967 --> 09:46.927
+et la commande est passée au statut « expédiée ».
+
+09:47.433 --> 09:49.976
+Conseil : faites jouer la scène.
+
+09:50.136 --> 09:53.723
+Un apprenant est le chauffeur, un autre l’agent d’expédition.
+
+09:53.883 --> 09:57.297
+Le bon de livraison se signe avant le départ du camion.
+
+09:57.800 --> 10:00.447
+Séquence 1.6. Inventaire.
+
+10:00.607 --> 10:06.400
+On compte, on compare au stock théorique, puis on justifie et on régularise
+l’écart.
+
+10:06.900 --> 10:10.604
+Ouvrez Inventaire des stocks et cliquez sur Nouvel inventaire.
+
+10:11.200 --> 10:17.713
+Choisissez Inventaire par emplacement, puis l’adresse STK-A-03-2-01.
+
+10:18.333 --> 10:22.919
+Laissez cochée la case Comptage à l’aveugle, et générez la feuille de
+comptage.
+
+10:23.533 --> 10:28.201
+Pour les compteurs, masquez le stock théorique : ils comptent sans être
+influencés.
+
+10:28.800 --> 10:30.472
+Saisissez le comptage.
+
+10:30.632 --> 10:34.150
+Pour les gants, inventons un écart : il manque 3 paires.
+
+10:34.767 --> 10:39.573
+Réaffichez le théorique : l’écart est chiffré en quantité et en valeur.
+
+10:40.167 --> 10:42.651
+Justifiez-le : erreur de rangement.
+
+10:42.811 --> 10:46.526
+Puis cliquez sur Valider et régulariser, et confirmez.
+
+10:47.133 --> 10:49.966
+Le rapport d’inventaire donne la fiabilité du stock.
+
+10:50.126 --> 10:53.481
+Le stock est corrigé, et le mouvement est tracé.
+
+10:54.100 --> 10:58.152
+Vérifiez : l’écart est chiffré en quantité et en valeur,
+
+10:58.667 --> 11:02.184
+et un mouvement de régularisation apparaît dans l’historique.
+
+11:02.700 --> 11:06.183
+Conseil : ne montrez jamais le stock théorique aux compteurs.
+
+11:06.343 --> 11:08.514
+C’est la règle du comptage à l’aveugle.
+
+11:09.033 --> 11:16.232
+À la fin de la matinée, rendez les numéros de votre bon de commande, de la
+réception, du bon de livraison et de l’inventaire.
+
+11:16.733 --> 11:23.328
+Rendez aussi votre carnet de bord : les menus de trois profils, trois adresses
+expliquées et la réserve rédigée.
+
+11:23.833 --> 11:24.762
+Bravo !
+
+11:24.922 --> 11:27.558
+Vous avez réalisé tout le circuit logistique.
+
+11:27.718 --> 11:32.768
+Rendez-vous au jour 2, pour piloter l’entrepôt et former vos apprenants avec
+l’application.

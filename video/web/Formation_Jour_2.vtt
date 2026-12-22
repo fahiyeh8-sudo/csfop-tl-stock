@@ -1,0 +1,478 @@
+WEBVTT
+
+00:00.000 --> 00:02.879
+Bienvenue au jour 2 de la formation de formateurs.
+
+00:03.039 --> 00:05.431
+Hier, vous avez pratiqué le circuit.
+
+00:05.591 --> 00:10.038
+Aujourd’hui, vous allez piloter et utiliser l’application pour former.
+
+00:10.533 --> 00:15.073
+Vous saurez lire les indicateurs et retrouver tous les documents d’une
+marchandise.
+
+00:15.567 --> 00:20.756
+Vous saurez préparer l’environnement, créer des missions, les attribuer et les
+évaluer.
+
+00:21.267 --> 00:24.726
+Et vous animerez une courte séance avec l’application.
+
+00:25.233 --> 00:32.606
+La matinée va de 8 heures à midi : six séquences, une pause à 9 heures 40,
+puis le QCM final.
+
+00:32.766 --> 00:37.108
+Comme hier, mettez la vidéo en pause pour refaire chaque geste.
+
+00:37.633 --> 00:39.143
+Séquence 2.1.
+
+00:39.303 --> 00:41.694
+Pilotage et traçabilité.
+
+00:41.854 --> 00:47.799
+Le but : lire les indicateurs, suivre l’activité et retrouver n’importe quel
+document.
+
+00:48.300 --> 00:51.272
+Connectez-vous avec le compte admin et passez en Simulation.
+
+00:51.867 --> 00:53.910
+Ouvrez le Tableau de bord logistique.
+
+00:54.070 --> 01:00.049
+Lisez d’abord la valeur du stock, puis les ruptures et les articles sous le
+stock minimum.
+
+01:00.667 --> 01:03.732
+Plus bas, l’analyse ABC classe les articles.
+
+01:03.892 --> 01:11.543
+La classe A regroupe une minorité d’articles, mais environ 80 pour cent de la
+valeur des sorties : ce sont les plus surveillés.
+
+01:12.167 --> 01:18.831
+Cliquez sur la cloche : elle liste les alertes à traiter, comme une réception
+en attente ou une commande non préparée.
+
+01:18.991 --> 01:20.872
+Lisez-les, puis fermez.
+
+01:21.467 --> 01:25.577
+Ouvrez Gestion des utilisateurs, onglet Opérations chronométrées.
+
+01:25.737 --> 01:30.868
+Choisissez la période : chaque opération y est, avec son auteur et sa durée.
+
+01:31.467 --> 01:34.659
+L’onglet Temps moyens compare les durées par type d’opération.
+
+01:35.267 --> 01:37.623
+Ouvrez maintenant l’Historique des documents.
+
+01:37.783 --> 01:40.291
+Filtrez par type : bon de livraison.
+
+01:40.900 --> 01:46.008
+Ouvrez le premier : à partir de ce numéro, on remonte la commande, puis la
+préparation.
+
+01:46.633 --> 01:51.730
+Même méthode avec le bon de réception, qui rappelle le bon de commande
+d’origine.
+
+01:51.890 --> 01:53.539
+La chaîne est complète.
+
+01:54.133 --> 01:59.811
+Dernier geste : dans Articles et références, le bouton Excel exporte l’état
+des stocks.
+
+02:00.433 --> 02:03.870
+Vérifiez : je sais expliquer les classes A, B et C,
+
+02:04.367 --> 02:08.778
+et je sais reconstituer le parcours d’une marchandise à partir de ses
+documents.
+
+02:09.300 --> 02:12.783
+Conseil : la traçabilité est une compétence d’examen.
+
+02:12.943 --> 02:16.693
+Donnez un seul numéro, et faites retrouver toute la chaîne.
+
+02:17.200 --> 02:18.663
+Séquence 2.2.
+
+02:18.823 --> 02:22.677
+Préparer la simulation, les comptes et la sauvegarde.
+
+02:22.837 --> 02:26.239
+Il faut un environnement propre avant d’accueillir une classe.
+
+02:26.733 --> 02:29.160
+Ouvrez Sauvegarde et restauration.
+
+02:29.320 --> 02:34.591
+Avant toute séance, téléchargez la sauvegarde : ce fichier contient toutes vos
+données.
+
+02:35.200 --> 02:38.126
+Repérez Recharger la démo, simulation.
+
+02:38.286 --> 02:44.462
+Ce bouton remet l’entrepôt d’exercice à neuf : utilisez-le avant un examen,
+pas pendant une séance.
+
+02:45.067 --> 02:50.024
+Et plus bas, Télécharger la version hors ligne, pour travailler sans internet.
+
+02:50.633 --> 02:52.189
+Créons un compte apprenant.
+
+02:52.349 --> 02:56.262
+Dans Gestion des utilisateurs, cliquez sur Nouvel utilisateur.
+
+02:56.867 --> 03:00.152
+Saisissez l’identifiant, le prénom et le nom.
+
+03:00.312 --> 03:02.054
+Le profil est Apprenant.
+
+03:02.214 --> 03:04.234
+Choisissez ensuite la classe.
+
+03:04.833 --> 03:10.011
+Cliquez sur Générer : l’application propose un mot de passe. Enregistrez.
+
+03:10.633 --> 03:13.919
+Notez-le tout de suite, car il ne sera plus affiché.
+
+03:14.079 --> 03:17.376
+Ensuite, seul l’administrateur peut le changer.
+
+03:18.000 --> 03:21.518
+Vérifiez : j’ai créé un compte apprenant avec une classe,
+
+03:22.033 --> 03:25.319
+et je sais faire une sauvegarde avant une séance d’examen.
+
+03:25.833 --> 03:30.234
+Conseil : créez les comptes avant la séance et imprimez les identifiants.
+
+03:30.394 --> 03:32.657
+Vous gagnerez vingt minutes au démarrage.
+
+03:33.167 --> 03:34.711
+Séquence 2.3.
+
+03:34.871 --> 03:37.228
+Concevoir et attribuer une mission.
+
+03:37.388 --> 03:41.660
+L’application fabrique elle-même les données et les pièges de vos exercices.
+
+03:42.167 --> 03:46.346
+Connectez-vous maintenant avec le compte formateur, et passez en Simulation.
+
+03:46.967 --> 03:50.403
+Ouvrez Mode pédagogique, onglet Créer un exercice.
+
+03:50.563 --> 03:53.083
+Le type proposé est l’exercice de réception.
+
+03:53.700 --> 03:55.325
+Relisez les consignes.
+
+03:55.485 --> 03:59.143
+Écrivez-les pour l’apprenant, et annoncez le critère de réussite.
+
+03:59.767 --> 04:02.867
+Choisissez le fournisseur et le transporteur.
+
+04:03.467 --> 04:05.382
+Première ligne : le riz.
+
+04:05.542 --> 04:08.828
+20 sacs commandés, mais seulement 18 réellement livrés.
+
+04:08.988 --> 04:10.660
+Voilà le premier piège.
+
+04:11.267 --> 04:13.542
+Deuxième ligne : le sucre.
+
+04:13.702 --> 04:17.290
+20 commandés, 20 livrés, dont 2 endommagés.
+
+04:17.900 --> 04:19.374
+Attribuez la mission.
+
+04:19.534 --> 04:22.182
+Le bouton Toute la classe coche tout un groupe.
+
+04:22.342 --> 04:25.093
+Ici, cochez seulement votre stagiaire.
+
+04:25.700 --> 04:28.475
+Cliquez sur Créer et attribuer la mission.
+
+04:29.100 --> 04:31.828
+Deuxième exercice : l’inventaire.
+
+04:31.988 --> 04:36.075
+Choisissez l’adresse STK-A-01-1-01.
+
+04:36.700 --> 04:39.626
+Faussez le stock théorique de 5 unités.
+
+04:39.786 --> 04:43.095
+L’apprenant devra découvrir cet écart en comptant.
+
+04:43.700 --> 04:46.208
+Attribuez, puis créez la mission.
+
+04:46.833 --> 04:50.235
+Dans l’onglet Missions, ouvrez l’exercice de réception.
+
+04:50.395 --> 04:55.155
+Vous voyez le corrigé : ce qui est commandé, livré et abîmé.
+
+04:55.315 --> 04:58.438
+L’apprenant, lui, ne voit pas les quantités commandées.
+
+04:59.033 --> 05:04.026
+Vérifiez : chaque exercice a créé son bon de commande ou son anomalie,
+
+05:04.533 --> 05:08.539
+et je sais expliquer ce que la vérification automatique contrôlera.
+
+05:09.033 --> 05:14.188
+Conseil : écrivez « Vous réceptionnez », et annoncez toujours le critère de
+réussite.
+
+05:14.700 --> 05:16.395
+Séquence 2.4.
+
+05:16.555 --> 05:19.249
+Réaliser, rendre et évaluer.
+
+05:19.409 --> 05:24.215
+Vous vivez la mission côté apprenant, puis vous l’évaluez côté formateur.
+
+05:24.733 --> 05:28.808
+Déconnectez-vous, puis entrez avec le compte de votre stagiaire.
+
+05:29.633 --> 05:30.876
+Ouvrez Mes missions.
+
+05:31.036 --> 05:35.378
+L’apprenant lit la consigne, le numéro de son bon et le constat du
+déchargement.
+
+05:36.000 --> 05:40.156
+Il clique sur Aller au module, puis sur Réceptionner en face de son bon.
+
+05:40.767 --> 05:43.843
+Il saisit 18 sacs de riz livrés, état Manquant.
+
+05:44.467 --> 05:49.238
+Pour le sucre, il accepte 18 sacs sur 20, état Endommagé.
+
+05:49.833 --> 05:53.781
+Il coche le contrôle, rédige sa réserve et valide.
+
+05:55.900 --> 05:59.220
+Retour dans Mes missions : il clique sur Rendre la mission.
+
+05:59.380 --> 06:02.538
+Le score automatique s’affiche. Il confirme.
+
+06:03.133 --> 06:07.406
+Redevenez formateur, en Simulation, et ouvrez la mission rendue.
+
+06:10.333 --> 06:13.201
+En face du stagiaire, cliquez sur Évaluer.
+
+06:13.361 --> 06:16.960
+La vérification automatique détaille chaque point contrôlé.
+
+06:17.567 --> 06:22.048
+Positionnez chaque compétence : acquis, en cours d’acquisition ou non acquis.
+
+06:22.667 --> 06:26.579
+Donnez une note sur 20 et une appréciation, puis enregistrez.
+
+06:27.200 --> 06:32.564
+Fermez, et ouvrez l’onglet Résultats : la moyenne de chaque apprenant et les
+compétences de la classe.
+
+06:33.167 --> 06:36.766
+Vérifiez : l’apprenant voit son évaluation dans ses missions,
+
+06:37.267 --> 06:41.110
+et je distingue le score automatique de la note du formateur.
+
+06:41.633 --> 06:45.302
+Conseil : la vérification automatique est une aide.
+
+06:45.462 --> 06:49.851
+Votre appréciation reste la référence, surtout pour les réserves rédigées.
+
+06:50.367 --> 06:51.888
+Séquence 2.5.
+
+06:52.048 --> 06:54.323
+Cours, activités guidées et vidéos.
+
+06:54.483 --> 06:58.047
+Repérez les ressources prêtes à l’emploi, et ajoutez la vôtre.
+
+06:58.567 --> 07:03.872
+Ouvrez Cours et exercices, puis la première leçon : la réception des
+marchandises.
+
+07:04.467 --> 07:11.317
+Pour ajouter votre propre cours, ouvrez l’onglet Ajouter, supprimer, puis
+cliquez sur Importer depuis mon ordinateur.
+
+07:11.933 --> 07:14.383
+Choisissez un fichier Word ou PDF.
+
+07:15.000 --> 07:16.823
+Le texte devient un cours.
+
+07:16.983 --> 07:19.502
+Relisez-le, puis enregistrez.
+
+07:20.100 --> 07:23.664
+Il rejoint la liste des cours, visible par vos apprenants.
+
+07:24.267 --> 07:28.086
+Onglet Activités guidées, démarrez une activité du niveau 1.
+
+07:28.700 --> 07:33.890
+Lisez la fiche activité : la situation, les objectifs et le déroulement.
+
+07:34.050 --> 07:36.198
+Puis cliquez sur Démarrer l’activité.
+
+07:36.800 --> 07:39.377
+Un panneau de guidage accompagne l’apprenant.
+
+07:39.537 --> 07:44.367
+Il ouvre le bon module, donne la consigne et vérifie l’étape automatiquement.
+
+07:44.967 --> 07:48.183
+L’étape est réussie : cliquez sur Étape suivante.
+
+07:48.343 --> 07:51.280
+Un indice est disponible si l’apprenant est bloqué.
+
+07:51.900 --> 07:56.753
+Enfin, Vidéos pédagogiques : des capsules courtes pour ouvrir une séance.
+
+07:57.367 --> 08:00.629
+Vérifiez : j’ai ajouté une ressource pour la classe,
+
+08:01.133 --> 08:04.999
+et je sais choisir entre cours, activité guidée et mission.
+
+08:05.500 --> 08:07.834
+Conseil : suivez cet ordre.
+
+08:07.994 --> 08:14.797
+Une vidéo de 5 minutes, puis une activité guidée pour découvrir, puis une
+mission évaluée pour appliquer.
+
+08:15.300 --> 08:16.937
+Séquence 2.6.
+
+08:17.097 --> 08:18.386
+Micro-enseignement.
+
+08:18.546 --> 08:23.666
+À vous d’animer : une séquence de 8 minutes, avec l’application, devant vos
+pairs.
+
+08:24.167 --> 08:33.269
+Formez des groupes de trois et tirez un thème au sort : réception avec
+réserve, rangement, préparation, expédition, inventaire ou tableau de bord.
+
+08:33.767 --> 08:40.953
+Préparez en 10 minutes : un objectif, un déroulé, une manipulation à faire
+faire et un critère de réussite.
+
+08:41.467 --> 08:43.359
+Animez pendant 8 minutes.
+
+08:43.519 --> 08:47.432
+Les deux autres jouent les apprenants et remplissent la grille d’observation.
+
+08:47.933 --> 08:50.371
+Terminez par 3 minutes de débriefing.
+
+08:50.867 --> 08:52.864
+Retenez la règle des trois temps.
+
+08:53.024 --> 08:55.090
+Je montre, 2 minutes.
+
+08:55.600 --> 08:57.504
+Ils font, 5 minutes.
+
+08:58.000 --> 09:00.728
+On vérifie ensemble, 1 minute.
+
+09:01.233 --> 09:04.914
+Vérifiez : mon objectif était observable dans l’application,
+
+09:05.433 --> 09:08.138
+et j’ai fait manipuler plus que je n’ai parlé.
+
+09:08.633 --> 09:11.362
+Conseil : gardez un œil sur l’horloge.
+
+09:11.522 --> 09:13.658
+Les 8 minutes passent très vite.
+
+09:14.167 --> 09:15.746
+Où trouver tout cela ?
+
+09:15.906 --> 09:23.023
+Dans Mode pédagogique, onglet Formation de formateurs : le fascicule, le
+programme et les consignes de chaque jour.
+
+09:23.633 --> 09:31.157
+Le bouton Enregistrer les missions crée les missions du jour 1, du jour 2 et
+le QCM final pour les stagiaires choisis.
+
+09:31.767 --> 09:35.668
+Le stagiaire retrouve alors le QCM de 15 questions dans Mes missions.
+
+09:35.828 --> 09:38.777
+Il répond, rend, et la note s’affiche aussitôt.
+
+09:39.400 --> 09:42.779
+À la fin de la formation, rendez la mission que vous avez conçue,
+
+09:43.300 --> 09:46.179
+l’évaluation complète d’un travail d’apprenant,
+
+09:46.700 --> 09:49.498
+la fiche de préparation de votre micro-enseignement,
+
+09:50.000 --> 09:52.659
+et le QCM final dans l’application.
+
+09:53.167 --> 09:54.467
+Félicitations !
+
+09:54.627 --> 09:59.561
+Vous savez utiliser CSFOP-TL STOCK et former avec.
+
+09:59.721 --> 10:01.741
+À vous de jouer avec vos apprenants.
