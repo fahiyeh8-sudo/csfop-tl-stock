@@ -1,0 +1,64 @@
+WEBVTT
+
+00:01.300 --> 00:05.969
+Le préparateur transforme une commande client en colis prêt à partir.
+
+00:07.645 --> 00:09.772
+Il reçoit la commande client.
+
+00:09.848 --> 00:11.917
+Il prélève les articles.
+
+00:11.993 --> 00:15.234
+Il produit et utilise le bon de préparation.
+
+00:16.910 --> 00:20.523
+Il sélectionne la commande et lance la préparation.
+
+00:20.599 --> 00:25.199
+Il choisit la méthode : par commande, unitaire, ou par lots.
+
+00:26.875 --> 00:31.939
+Le bon de préparation est trié par emplacement : c'est le chemin le plus court dans l'entrepôt.
+
+00:33.615 --> 00:39.166
+Il prélève, vérifie la référence avec le code-barres et contrôle chaque quantité.
+
+00:40.842 --> 00:45.825
+Il peut chronométrer son travail, ligne par ligne, avec le bouton Tour.
+
+00:47.501 --> 00:52.693
+Il saisit les quantités réellement prélevées, signale les anomalies, puis valide.
+
+00:52.769 --> 00:57.369
+Les quantités sont réservées : elles ne sont plus disponibles pour un autre client.
+
+00:59.044 --> 01:01.462
+La commande passe au statut préparée.
+
+01:01.538 --> 01:04.013
+Elle apparaît chez l'agent d'expédition.
+
+01:05.689 --> 01:06.805
+Pause.
+
+01:06.881 --> 01:10.355
+Le préparateur trouve 36 sacs au lieu de 40.
+
+01:10.431 --> 01:13.092
+Que doit-il saisir, et pourquoi ?
+
+01:20.768 --> 01:22.174
+À retenir.
+
+01:22.250 --> 01:25.422
+Le bon de préparation est trié par emplacement.
+
+01:25.498 --> 01:27.776
+On vérifie chaque référence.
+
+01:27.852 --> 01:30.257
+On saisit ce qui est réellement prélevé.
+
+01:30.333 --> 01:32.832
+La validation réserve le stock.

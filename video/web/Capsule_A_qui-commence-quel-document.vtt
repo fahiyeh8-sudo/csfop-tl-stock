@@ -1,0 +1,199 @@
+WEBVTT
+
+00:01.300 --> 00:05.157
+Vous êtes administrateur de CSFOP-TL STOCK.
+
+00:05.233 --> 00:07.801
+Cette vidéo répond à deux questions.
+
+00:07.877 --> 00:10.572
+Qui commence le travail dans l'application ?
+
+00:10.648 --> 00:14.180
+Et quel document chaque partie prenante utilise-t-elle ?
+
+00:15.856 --> 00:18.261
+Le travail suit une chaîne.
+
+00:18.337 --> 00:21.625
+Le premier maillon, c'est vous : l'administrateur.
+
+00:21.701 --> 00:25.534
+Tant que l'application n'est pas préparée, personne ne peut travailler.
+
+00:27.210 --> 00:29.836
+Premier geste : les paramètres.
+
+00:29.912 --> 00:35.685
+Le nom du centre, l'adresse, le téléphone et le responsable de stock signataire.
+
+00:35.761 --> 00:39.153
+Ces informations sont reprises en en-tête de tous les documents.
+
+00:40.829 --> 00:43.733
+Deuxième geste : créer les comptes.
+
+00:43.809 --> 00:47.986
+Un compte par personne, avec son profil : responsable de stock,
+
+00:47.986 --> 00:53.924
+agent de réception, cariste, préparateur, agent d'expédition, formateur ou apprenant.
+
+00:55.600 --> 00:58.911
+Troisième geste : vérifier les droits d'accès.
+
+00:58.987 --> 01:02.159
+Chaque profil ne voit que les modules de son métier.
+
+01:02.235 --> 01:05.743
+Vous pouvez ouvrir ou fermer un module pour un profil.
+
+01:07.419 --> 01:11.716
+Ensuite, avec le responsable de stock, on saisit les données de base :
+
+01:11.716 --> 01:17.115
+les articles, les emplacements, les fournisseurs, les clients et les transporteurs.
+
+01:17.191 --> 01:20.258
+Sans fournisseur, pas de bon de commande.
+
+01:20.334 --> 01:23.239
+Sans client, pas de commande client.
+
+01:24.915 --> 01:26.032
+Pause.
+
+01:26.108 --> 01:28.861
+Un nouvel agent de réception arrive demain.
+
+01:28.937 --> 01:31.529
+Que devez-vous faire avant qu'il puisse travailler ?
+
+01:39.205 --> 01:43.050
+Le travail logistique commence chez le responsable de stock.
+
+01:43.126 --> 01:49.235
+Il voit l'alerte de stock minimum et émet le bon de commande, le BC, pour le fournisseur.
+
+01:49.311 --> 01:52.157
+Le BC n'a aucun effet sur le stock.
+
+01:53.833 --> 01:55.821
+Le fournisseur livre.
+
+01:55.897 --> 01:58.941
+L'agent de réception contrôle en partant du BC.
+
+01:59.017 --> 02:02.754
+Il produit trois documents : le bon de réception, BR ;
+
+02:02.754 --> 02:08.318
+la fiche de contrôle, FC ; et, en cas de problème, la fiche de réserves, FR.
+
+02:08.394 --> 02:10.115
+Le stock augmente.
+
+02:11.791 --> 02:15.078
+Le cariste range et déplace les palettes.
+
+02:15.154 --> 02:19.975
+Il enregistre un mouvement de stock : un transfert d'un emplacement à un autre.
+
+02:20.051 --> 02:22.526
+Le stock global ne change pas.
+
+02:24.202 --> 02:28.070
+Le client commande : c'est la commande client, CC.
+
+02:28.146 --> 02:34.185
+Le préparateur lance la préparation avec le bon de préparation, BP, trié par emplacement.
+
+02:34.261 --> 02:36.644
+Les quantités sont réservées.
+
+02:38.319 --> 02:45.206
+L'agent d'expédition contrôle le colis, choisit le transporteur et édite le bon de livraison, BL.
+
+02:45.282 --> 02:50.323
+Le chauffeur le signe, puis le client à l'arrivée. Le stock diminue.
+
+02:51.999 --> 02:56.332
+Enfin, le responsable de stock organise l'inventaire.
+
+02:56.408 --> 03:03.271
+Le rapport d'inventaire, INV, compare le stock théorique et le stock compté, et corrige les écarts.
+
+03:04.947 --> 03:11.138
+Chaque document porte un numéro unique : le sigle, l'année, puis un numéro d'ordre.
+
+03:11.214 --> 03:16.359
+Par exemple, BC-2026-0008.
+
+03:16.435 --> 03:20.083
+En mode simulation, la lettre S est ajoutée avant l'année.
+
+03:21.759 --> 03:25.929
+Votre rôle d'administrateur continue pendant tout le circuit.
+
+03:26.005 --> 03:30.941
+Dans l'historique des documents, vous retrouvez et réimprimez n'importe quel document.
+
+03:31.017 --> 03:37.869
+Un document n'est jamais supprimé : on l'annule avec un motif, et il reste consultable avec la mention annulé.
+
+03:39.545 --> 03:44.435
+L'historique des opérations indique qui a fait quoi, et quand, à la seconde près.
+
+03:46.111 --> 03:48.992
+Dernier geste : la sauvegarde.
+
+03:49.068 --> 03:51.822
+Elle protège le travail de toute l'équipe.
+
+03:51.898 --> 03:55.581
+Faites-la régulièrement, et toujours avant une restauration.
+
+03:57.257 --> 03:58.756
+Récapitulons.
+
+03:58.832 --> 04:01.876
+L'administrateur prépare l'application.
+
+04:01.952 --> 04:04.602
+Le responsable de stock commande.
+
+04:04.678 --> 04:09.788
+L'agent de réception contrôle et fait entrer le stock. Le cariste range.
+
+04:09.864 --> 04:11.956
+Le préparateur réserve.
+
+04:12.032 --> 04:14.751
+L'agent d'expédition fait sortir le stock.
+
+04:14.827 --> 04:17.198
+Et l'inventaire vérifie le tout.
+
+04:18.873 --> 04:19.990
+Pause.
+
+04:20.066 --> 04:23.958
+Un client affirme qu'il manque un colis dans sa livraison.
+
+04:24.034 --> 04:28.378
+Quel document l'administrateur doit-il retrouver, et dans quel module ?
+
+04:36.054 --> 04:37.461
+À retenir.
+
+04:37.537 --> 04:41.719
+L'administrateur est le premier maillon : paramètres, comptes, droits.
+
+04:41.795 --> 04:44.630
+Chaque partie prenante produit son document.
+
+04:44.706 --> 04:48.736
+Chaque document a un numéro unique et ne se supprime jamais.
+
+04:48.812 --> 04:53.226
+L'administrateur contrôle les historiques et sauvegarde.

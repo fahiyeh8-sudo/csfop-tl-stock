@@ -1,0 +1,73 @@
+WEBVTT
+
+00:01.300 --> 00:03.195
+La livraison arrive.
+
+00:03.271 --> 00:06.338
+Zahra, agent de réception, prend le relais.
+
+00:06.414 --> 00:09.458
+Avant de signer quoi que ce soit, elle contrôle.
+
+00:11.134 --> 00:14.979
+Elle ouvre la réception et retrouve le bon de commande attendu.
+
+00:16.655 --> 00:20.337
+Premier contrôle : les quantités. Elle compte.
+
+00:20.413 --> 00:25.942
+262 sacs commandés. 255 livrés. Il en manque 7.
+
+00:27.618 --> 00:30.325
+Deuxième contrôle : la qualité.
+
+00:30.401 --> 00:33.677
+Quatre sacs sont déchirés. Elle les refuse.
+
+00:35.353 --> 00:41.288
+Dans l'application, elle saisit : livré 255, accepté 251.
+
+00:41.364 --> 00:44.187
+Elle choisit l'emplacement de destination.
+
+00:45.863 --> 00:52.297
+Elle coche les contrôles réalisés : quantités, qualité, emballages, étiquetage, documents.
+
+00:53.973 --> 00:58.317
+Elle émet des réserves : 7 sacs manquants, 4 endommagés.
+
+00:58.393 --> 01:03.725
+Et surtout, elle les écrit aussi sur le document du transporteur, avant son départ.
+
+01:05.400 --> 01:06.865
+Elle valide.
+
+01:06.941 --> 01:10.380
+Le stock augmente de 251 sacs.
+
+01:10.456 --> 01:16.263
+Le bon de réception, la fiche de contrôle et la fiche de réserves sont créés automatiquement.
+
+01:17.939 --> 01:21.622
+Les 7 sacs manquants restent attendus : c'est le reliquat.
+
+01:23.298 --> 01:24.414
+Pause.
+
+01:24.490 --> 01:29.322
+Pourquoi ne faut-il jamais saisir une quantité acceptée supérieure à celle comptée ?
+
+01:36.998 --> 01:38.405
+À retenir.
+
+01:38.481 --> 01:40.504
+On contrôle avant de signer.
+
+01:40.580 --> 01:43.217
+Quantité acceptée = livrée − refusée.
+
+01:43.293 --> 01:47.289
+Les réserves s'écrivent aussi sur le document du transporteur.
+
+01:47.365 --> 01:49.724
+La validation augmente le stock.

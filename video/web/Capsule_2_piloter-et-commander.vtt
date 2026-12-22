@@ -1,0 +1,82 @@
+WEBVTT
+
+00:01.300 --> 00:04.263
+Le responsable de stock pilote l'entrepôt.
+
+00:04.339 --> 00:07.232
+Son outil : le tableau de bord.
+
+00:08.908 --> 00:14.506
+Il y lit la valeur du stock en francs Djibouti, les commandes en cours et les alertes.
+
+00:16.182 --> 00:18.262
+Attention à trois mots.
+
+00:18.338 --> 00:21.405
+Le stock physique, c'est ce qui est dans les racks.
+
+00:21.481 --> 00:25.373
+Le stock réservé, ce qui est déjà promis à un client.
+
+00:25.449 --> 00:28.713
+Le stock disponible, c'est la différence.
+
+00:30.389 --> 00:33.155
+L'analyse ABC classe les articles.
+
+00:33.231 --> 00:38.713
+Les articles A représentent la plus grande part de la valeur des sorties : ils méritent le plus d'attention.
+
+00:40.389 --> 00:41.923
+Revenons au riz.
+
+00:41.999 --> 00:45.310
+Il reste 38 sacs disponibles.
+
+00:45.386 --> 00:47.792
+Le minimum est de 40.
+
+00:47.868 --> 00:50.308
+Il faut commander. Combien ?
+
+00:50.384 --> 00:55.738
+On remonte au stock maximum : 300 moins 38, soit 262 sacs.
+
+00:57.414 --> 01:04.858
+Il crée le bon de commande : le fournisseur, la date de livraison prévue, l'article, la quantité et le prix.
+
+01:04.934 --> 01:07.107
+Le montant se calcule seul.
+
+01:08.783 --> 01:10.202
+Il émet le bon.
+
+01:10.278 --> 01:14.460
+Il reçoit un numéro, et le PDF part chez le fournisseur.
+
+01:16.136 --> 01:21.745
+De son côté, l'administrateur crée les comptes, règle les droits et sauvegarde les données.
+
+01:21.821 --> 01:25.109
+Sans lui, personne ne travaille en sécurité.
+
+01:26.785 --> 01:27.902
+Pause.
+
+01:27.978 --> 01:30.012
+Le bon de commande est émis.
+
+01:30.088 --> 01:32.377
+Le stock de riz a-t-il augmenté ?
+
+01:40.053 --> 01:41.460
+À retenir.
+
+01:41.536 --> 01:44.023
+Disponible = physique − réservé.
+
+01:44.099 --> 01:47.340
+On commande quand le disponible atteint le minimum.
+
+01:47.416 --> 01:49.845
+Le bon de commande ne change pas le stock.

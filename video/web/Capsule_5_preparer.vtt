@@ -1,0 +1,67 @@
+WEBVTT
+
+00:01.300 --> 00:06.596
+La Supérette Al-Nour de Balbala commande 40 sacs de riz et 20 bidons d'huile.
+
+00:06.672 --> 00:11.075
+La commande est enregistrée avec un numéro et le statut « à préparer ».
+
+00:12.751 --> 00:16.700
+Ibrahim, préparateur, lance la préparation.
+
+00:16.776 --> 00:22.862
+Il choisit la méthode : par commande, unitaire, ou par lots pour regrouper plusieurs commandes.
+
+00:24.538 --> 00:27.373
+L'application crée le bon de préparation.
+
+00:27.449 --> 00:31.874
+Les lignes sont triées par emplacement, pour faire le moins de chemin possible.
+
+00:33.550 --> 00:38.986
+Il prélève, vérifie la référence avec le code-barres, et contrôle les quantités.
+
+00:40.662 --> 00:42.835
+Il peut chronométrer son travail.
+
+00:42.911 --> 00:46.199
+Un appui sur « Tour » à chaque ligne prélevée.
+
+00:47.875 --> 00:53.067
+Il saisit les quantités réellement prélevées, signale les anomalies, puis valide.
+
+00:54.743 --> 00:58.332
+La préparation validée réserve les quantités.
+
+00:58.408 --> 01:03.658
+Les sacs sont toujours dans l'entrepôt, mais ils ne sont plus disponibles pour un autre client.
+
+01:05.334 --> 01:07.728
+Calculons sa productivité.
+
+01:07.804 --> 01:10.732
+18 lignes préparées en 40 minutes.
+
+01:10.808 --> 01:16.301
+18 divisé par 40, multiplié par 60 : 27 lignes par heure.
+
+01:17.977 --> 01:19.094
+Pause.
+
+01:19.170 --> 01:23.305
+Pourquoi trier les lignes par emplacement plutôt que dans l'ordre de la commande ?
+
+01:30.981 --> 01:32.388
+À retenir.
+
+01:32.464 --> 01:35.636
+Le bon de préparation est trié par emplacement.
+
+01:35.712 --> 01:38.094
+On contrôle chaque référence.
+
+01:38.170 --> 01:40.668
+La validation réserve le stock.
+
+01:40.744 --> 01:43.393
+Productivité = lignes ÷ temps.

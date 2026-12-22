@@ -1,0 +1,64 @@
+WEBVTT
+
+00:01.300 --> 00:04.541
+Les sacs acceptés doivent être rangés.
+
+00:04.617 --> 00:06.651
+C'est le travail du cariste.
+
+00:06.727 --> 00:11.083
+Pour conduire un chariot, il faut une autorisation de conduite et le CACES.
+
+00:12.759 --> 00:18.810
+Le manutentionnaire l'aide : il décharge, vérifie que la palette est stable et filmée.
+
+00:20.486 --> 00:25.039
+Dans l'application, l'entrepôt est découpé en zones et en emplacements.
+
+00:25.115 --> 00:28.821
+Chaque emplacement a une adresse, comme une maison dans une rue.
+
+00:30.497 --> 00:33.390
+Le riz est rangé en C01.
+
+00:33.466 --> 00:35.802
+On voit tout de suite ce qu'il contient.
+
+00:37.478 --> 00:41.590
+La règle : la marchandise va là où l'application dit qu'elle est.
+
+00:41.666 --> 00:43.978
+Sinon, on ne la retrouve plus.
+
+00:45.654 --> 00:50.827
+Quand il déplace des sacs, par exemple pour approvisionner la zone de préparation,
+
+00:50.827 --> 00:56.430
+il enregistre un transfert : l'article, le départ, l'arrivée, la quantité, le motif.
+
+00:58.106 --> 01:04.784
+Un transfert ne change pas le stock global : les sacs quittent un emplacement et arrivent dans un autre.
+
+01:04.860 --> 01:06.929
+Chaque mouvement est tracé.
+
+01:08.605 --> 01:09.722
+Pause.
+
+01:09.798 --> 01:13.735
+Un cariste déplace une palette sans enregistrer le transfert.
+
+01:13.811 --> 01:16.287
+Quelles conséquences pour le préparateur ?
+
+01:23.962 --> 01:25.369
+À retenir.
+
+01:25.445 --> 01:27.793
+Chaque emplacement a une adresse.
+
+01:27.869 --> 01:30.541
+Tout déplacement s'enregistre en transfert.
+
+01:30.617 --> 01:33.719
+La sécurité passe avant la vitesse.

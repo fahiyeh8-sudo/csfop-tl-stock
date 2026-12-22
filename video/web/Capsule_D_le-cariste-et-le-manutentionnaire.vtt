@@ -1,0 +1,76 @@
+WEBVTT
+
+00:01.300 --> 00:05.029
+Le cariste range, déplace et approvisionne.
+
+00:05.105 --> 00:09.101
+Le manutentionnaire l'aide à décharger et à préparer les palettes.
+
+00:10.777 --> 00:15.051
+Ils reçoivent la marchandise acceptée à la réception. Ils la rangent.
+
+00:15.127 --> 00:18.473
+Ils produisent un document : le mouvement de stock.
+
+00:20.149 --> 00:25.167
+Pour conduire un chariot, il faut le CACES et une autorisation de conduite.
+
+00:25.243 --> 00:30.295
+Gilet, chaussures de sécurité : la sécurité passe avant la vitesse.
+
+00:31.971 --> 00:34.319
+Chaque emplacement a une adresse.
+
+00:34.395 --> 00:37.381
+Le riz basmati est rangé en C01.
+
+00:37.457 --> 00:41.151
+Dans l'application, on voit tout de suite ce qu'il contient.
+
+00:42.827 --> 00:48.583
+Pour déplacer des sacs, par exemple vers la zone de préparation, il enregistre un transfert :
+
+00:48.583 --> 00:54.149
+l'article, l'emplacement de départ, l'emplacement d'arrivée, la quantité et le motif.
+
+00:55.824 --> 01:01.968
+Le transfert ne change pas le stock global : les sacs quittent un emplacement et arrivent dans un autre.
+
+01:02.044 --> 01:05.402
+Chaque mouvement est tracé, avec son auteur.
+
+01:07.078 --> 01:11.886
+Pendant l'inventaire, le cariste et le manutentionnaire deviennent compteurs.
+
+01:11.962 --> 01:15.331
+Ils comptent ce qu'ils voient, sans connaître la quantité attendue.
+
+01:17.007 --> 01:21.549
+La règle d'or : la marchandise est là où l'application dit qu'elle est.
+
+01:21.625 --> 01:24.623
+Sinon, le préparateur ne la trouvera pas.
+
+01:26.298 --> 01:27.415
+Pause.
+
+01:27.491 --> 01:31.429
+Un cariste déplace une palette sans enregistrer le transfert.
+
+01:31.505 --> 01:34.108
+Que va-t-il se passer pour le préparateur ?
+
+01:41.784 --> 01:43.191
+À retenir.
+
+01:43.267 --> 01:46.369
+La sécurité passe avant la vitesse.
+
+01:46.445 --> 01:49.117
+Tout déplacement s'enregistre en transfert.
+
+01:49.193 --> 01:52.469
+Un transfert ne change pas le stock global.
+
+01:52.545 --> 01:54.568
+Physique = informatique.

@@ -1,0 +1,79 @@
+WEBVTT
+
+00:01.300 --> 00:05.621
+Bienvenue dans l'entrepôt du CSFOP-TL, à Balbala.
+
+00:05.697 --> 00:11.644
+Ici, chaque jour, des marchandises arrivent, sont rangées, puis repartent chez les clients.
+
+00:13.319 --> 00:15.922
+Ce trajet s'appelle le circuit logistique.
+
+00:15.998 --> 00:18.090
+Ce qui entre est le flux entrant.
+
+00:18.166 --> 00:20.363
+Ce qui sort est le flux sortant.
+
+00:22.039 --> 00:23.922
+Il compte six étapes.
+
+00:23.998 --> 00:25.939
+Commander au fournisseur.
+
+00:26.015 --> 00:29.117
+Réceptionner la livraison. Stocker.
+
+00:29.193 --> 00:32.573
+Préparer la commande du client. Expédier.
+
+00:32.649 --> 00:35.229
+Et, régulièrement, inventorier.
+
+00:36.905 --> 00:39.542
+À chaque étape correspond un document.
+
+00:39.618 --> 00:41.408
+Le bon de commande.
+
+00:41.484 --> 00:43.332
+Le bon de réception.
+
+00:43.408 --> 00:45.048
+Le mouvement de stock.
+
+00:45.124 --> 00:47.065
+Le bon de préparation.
+
+00:47.141 --> 00:48.942
+Le bon de livraison.
+
+00:49.018 --> 00:50.843
+Le rapport d'inventaire.
+
+00:52.519 --> 01:00.207
+Pour suivre tout cela, l'entrepôt utilise un logiciel de gestion d'entrepôt, un WMS : CSFOP-TL STOCK.
+
+01:00.283 --> 01:04.848
+Il enregistre chaque opération, met le stock à jour et produit les documents.
+
+01:06.524 --> 01:08.175
+Faites une pause.
+
+01:08.251 --> 01:12.177
+Selon vous, que se passe-t-il si une réception n'est pas enregistrée ?
+
+01:19.853 --> 01:25.393
+Retenez-le : pas d'opération sans document, et pas de document sans enregistrement.
+
+01:27.069 --> 01:28.476
+À retenir.
+
+01:28.552 --> 01:30.470
+Le circuit a 6 étapes.
+
+01:30.546 --> 01:32.847
+Chaque étape produit un document.
+
+01:32.923 --> 01:37.395
+Le WMS garde le stock à jour en temps réel.

@@ -1,0 +1,85 @@
+WEBVTT
+
+00:01.300 --> 00:05.041
+L'agent d'expédition est le dernier contrôle avant le client.
+
+00:06.717 --> 00:08.878
+Il reçoit les commandes préparées.
+
+00:08.954 --> 00:11.975
+Il contrôle et organise le départ.
+
+00:12.051 --> 00:18.021
+Il produit le bon de livraison, une fiche de contrôle et, en cas d'anomalie, une fiche de réserves.
+
+00:19.696 --> 00:22.299
+Il sélectionne les commandes à expédier.
+
+00:22.375 --> 00:26.441
+Une expédition ne regroupe que les commandes d'un même client.
+
+00:28.117 --> 00:33.994
+Il vérifie la conformité, les colis, l'étiquetage, l'arrimage et les documents.
+
+00:34.070 --> 00:37.381
+Il note le nombre de colis, de palettes et le poids.
+
+00:39.057 --> 00:43.436
+Il choisit le transporteur et saisit l'immatriculation et le chauffeur.
+
+00:43.512 --> 00:46.834
+Sans eux, l'application refuse l'expédition.
+
+00:48.510 --> 00:50.068
+Il confirme.
+
+00:50.144 --> 00:52.631
+Le bon de livraison est créé.
+
+00:52.707 --> 00:56.703
+Le chauffeur le signe au départ, le client à l'arrivée.
+
+00:58.379 --> 01:04.255
+L'expédition fait sortir la marchandise : le stock physique diminue et la réservation est levée.
+
+01:04.331 --> 01:06.226
+Le circuit est bouclé.
+
+01:07.902 --> 01:14.220
+Si le départ a lieu après la date souhaitée par le client, l'application marque l'expédition en retard.
+
+01:14.296 --> 01:17.514
+L'objectif : à l'heure, et sans erreur.
+
+01:19.190 --> 01:20.307
+Pause.
+
+01:20.383 --> 01:23.276
+Au chargement, un carton est écrasé.
+
+01:23.352 --> 01:25.316
+Que fait l'agent d'expédition ?
+
+01:32.992 --> 01:34.492
+Récapitulons.
+
+01:34.568 --> 01:40.584
+Chaque métier reçoit un document, fait son travail, produit le sien et le transmet au suivant.
+
+01:40.660 --> 01:44.041
+C'est cette chaîne de documents qui garde le stock juste.
+
+01:45.716 --> 01:47.123
+À retenir.
+
+01:47.199 --> 01:49.384
+Un client par expédition.
+
+01:49.460 --> 01:51.517
+On contrôle avant de charger.
+
+01:51.593 --> 01:55.810
+Transporteur, véhicule et chauffeur sont obligatoires.
+
+01:55.886 --> 01:59.684
+Le BL signé prouve la livraison et le stock diminue.
