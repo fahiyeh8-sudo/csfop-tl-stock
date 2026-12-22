@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>CSFOP-TL STOCK — Guide d'utilisation</title>
+<style>
+@page{size:A4;margin:18mm 17mm 20mm 17mm}
+*{box-sizing:border-box}
+body{font-family:"Inter","Segoe UI",Arial,sans-serif;color:#1c2633;font-size:10.4pt;line-height:1.5;margin:0}
+h1,h2,h3{color:#0c2340;line-height:1.2}
+h1.ch{font-size:25pt;margin:0 0 4mm;break-before:page;padding-top:2mm}
+h1.ch .n{display:block;font-size:11pt;color:#e8822a;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2mm}
+.intro{font-size:11.5pt;color:#45536a;border-left:4px solid #e8822a;padding-left:4mm;margin:0 0 6mm}
+h2{font-size:14.5pt;margin:7mm 0 2.5mm;padding-bottom:1.5mm;border-bottom:1px solid #d8dee8;break-after:avoid}
+h3{font-size:11.5pt;margin:4.5mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2.6mm}
+ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1mm}
+figure{margin:3mm 0 5mm;break-inside:avoid;text-align:center}
+figure img{max-width:100%;border:1px solid #cfd6e1;border-radius:2mm;box-shadow:0 1mm 3mm rgba(12,35,64,.12)}
+figure.half img{max-width:72%}figure.mob img{max-height:150mm}
+figcaption{font-size:8.6pt;color:#5d6b80;margin-top:1.5mm;font-style:italic}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9.4pt;break-inside:auto}
+th{background:#0c2340;color:#fff;text-align:left;padding:1.6mm 2mm;font-weight:600}
+td{border-bottom:1px solid #dfe4ec;padding:1.4mm 2mm;vertical-align:top}
+tr{break-inside:avoid}tr:nth-child(even) td{background:#f5f7fa}
+.box{border-radius:2mm;padding:3mm 4mm;margin:3mm 0 4mm;break-inside:avoid;font-size:9.8pt}
+.box b.t{display:block;margin-bottom:1mm}
+.info{background:#eaf2fb;border-left:4px solid #2a6fb5}.info b.t{color:#1d5793}
+.tip{background:#eaf6ef;border-left:4px solid #2a9d63}.tip b.t{color:#1f7a4c}
+.warn{background:#fff3e5;border-left:4px solid #e8822a}.warn b.t{color:#b65d12}
+.rule{background:#f3effa;border-left:4px solid #6c4bb5}.rule b.t{color:#553796}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:9mm;margin-bottom:2mm}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.2mm;width:6mm;height:6mm;border-radius:50%;background:#e8822a;color:#fff;font-weight:700;font-size:8.8pt;text-align:center;line-height:6mm}
+.k{display:inline-block;border:1px solid #b9c3d2;border-radius:1.2mm;padding:0 1.6mm;background:#f5f7fa;font-size:9pt;font-weight:600;white-space:nowrap}
+code{background:#eef1f5;padding:0 1.2mm;border-radius:1mm;font-size:9.2pt}
+.cols{display:flex;gap:5mm}.cols>div{flex:1}
+.memo{border:1px solid #cfd6e1;border-radius:2mm;padding:3mm 4mm;margin-bottom:4mm;break-inside:avoid}
+.memo h3{margin-top:0;display:flex;align-items:center;gap:2mm}
+.memo h3 span{background:#0c2340;color:#fff;font-size:8pt;padding:.4mm 2mm;border-radius:1mm}
+/* sommaire */
+.toc h1{font-size:22pt;margin:0 0 4mm}
+.toc .l{display:flex;align-items:baseline;gap:2mm;padding:1.1mm 0 .4mm;border-bottom:1px dotted #c3ccd8;font-size:11pt}
+.toc .l b{color:#e8822a;width:9mm}.toc .l span.t{flex:1}.toc .l span.p{font-weight:700;color:#0c2340}
+.toc .s{padding:0 0 .8mm 11mm;font-size:8.6pt;color:#5d6b80}
+/* couverture */
+.cover{height:257mm;display:flex;flex-direction:column;justify-content:space-between;background:#0c2340;color:#fff;margin:-18mm -17mm 0;padding:22mm 20mm;height:297mm}
+.cover .top{display:flex;align-items:center;gap:5mm}.cover .top img{width:30mm;height:30mm;background:#fff;border-radius:50%;padding:1mm}
+.cover .top div{font-size:10pt;color:#b9c8dc;line-height:1.4}
+.cover h1{color:#fff;font-size:44pt;margin:0;letter-spacing:-.01em}
+.cover .sub{font-size:24pt;color:#e8822a;font-weight:700;margin:2mm 0 6mm}
+.cover .slogan{font-size:13pt;color:#d7e1ee;max-width:150mm}
+.cover .flux{display:flex;gap:3mm;margin-top:12mm}
+.cover .flux div{flex:1;border-radius:2mm;padding:4mm 3mm;text-align:center;font-weight:700;font-size:10.5pt}
+.cover .bot{border-top:1px solid #33507a;padding-top:5mm;display:flex;justify-content:space-between;font-size:10pt;color:#b9c8dc}
+.cover .bot b{color:#fff}
+.back{break-before:page;text-align:center;padding-top:80mm;color:#45536a}
+.back img{width:34mm}
+</style></head><body>
+
+<!-- ============ COUVERTURE ============ -->
+<section class="cover" id="cover">
+ <div class="top"><img src="../img/logo.png" alt=""><div>Centre sectoriel de formation professionnelle<br>aux métiers du transport et de la logistique<br><b style="color:#fff">CSFOP-TL — Balbala, Djibouti</b></div></div>
+ <div>
+  <h1>CSFOP-TL STOCK</h1>
+  <div class="sub">Guide d’utilisation</div>
+  <p class="slogan">La gestion intelligente des stocks, au service de la formation professionnelle.</p>
+  <div class="flux"><div style="background:#3e6a9e">Réception</div><div style="background:#2a5287">Stockage</div><div style="background:#2a9d8a">Préparation</div><div style="background:#e8822a">Expédition</div></div>
+  <p style="margin-top:10mm;color:#d7e1ee;font-size:11pt">Pour l’administrateur, le responsable de stock, les agents de réception, de préparation et d’expédition, les caristes, les manutentionnaires, les formateurs et les apprenants du BAC PRO Logistique.</p>
+ </div>
+ <div class="bot"><span>CSFOP-TL — Balbala, Djibouti</span><span>Version 2.0 — édition décembre 2026</span></div>
+</section>
+
+<!-- ============ SOMMAIRE ============ -->
+<section class="toc" id="toc"><h1>Sommaire</h1><div id="tocList"></div>
+<div class="box info" style="margin-top:5mm"><b class="t">Comment lire ce guide</b>Les chapitres 1 et 2 sont à lire par tous. Les chapitres 3 à 7 décrivent le travail en entrepôt. Le chapitre 8 s’adresse aux formateurs et aux apprenants, le chapitre 9 à l’administrateur. Le chapitre 11 regroupe des <b>fiches mémo</b> d’une page par profil, à photocopier et afficher au poste de travail.</div>
+<div class="cols" style="margin-top:2mm;font-size:8.8pt">
+ <div class="box tip"><b class="t">Astuce</b>Un conseil pour gagner du temps.</div>
+ <div class="box warn"><b class="t">Attention</b>Un point à respecter pour éviter une erreur.</div>
+ <div class="box rule"><b class="t">Règle de gestion</b>Ce que l’application fait automatiquement.</div>
+</div>
+</section>
+
+<!-- ============ 1 ============ -->
+<h1 class="ch" data-toc="1" data-sub="L’application;Les neuf profils;Données réelles et simulation"><span class="n">Chapitre 1</span>Présentation de CSFOP-TL STOCK</h1>
+<p class="intro">CSFOP-TL STOCK est le logiciel de gestion d’entrepôt (WMS) du CSFOP-TL. Il sert à la fois à gérer l’entrepôt pédagogique réel du centre et à entraîner les apprenants du BAC PRO Logistique sur des situations professionnelles.</p>
+<h2>L’application</h2>
+<p>CSFOP-TL STOCK suit une marchandise de son arrivée à son départ : commande au fournisseur, réception et contrôle, rangement, préparation des commandes clients, expédition et inventaire. Chaque opération met le stock à jour, produit son document officiel en PDF et reste tracée dans l’historique.</p>
+<p>Ce guide décrit la <b>version 2.0</b> de l’application. Son interface reprend l’identité visuelle du CSFOP-TL : menu bleu marine, actions principales en bleu, états en vert, orange ou rouge. Le numéro de version est rappelé en bas de chaque page, et l’onglet du navigateur porte le nom de la page ouverte.</p>
+<table><tr><th style="width:34%">Fonction</th><th>Ce que fait l’application</th></tr>
+<tr><td>Gestion des stocks</td><td>Stock physique, réservé et disponible par article et par emplacement, en francs Djibouti (FDJ).</td></tr>
+<tr><td>Circuit logistique complet</td><td>Bons de commande, réception, stockage et transferts, préparation, expédition, inventaire.</td></tr>
+<tr><td>Documents automatiques</td><td>Bon de commande, bon de réception, fiche de contrôle, fiche de réserves, bon de préparation, bon de livraison, rapport d’inventaire, étiquettes code-barres.</td></tr>
+<tr><td>Pilotage</td><td>Tableau de bord, alertes automatiques, analyse ABC, rotation et couverture, exports Excel.</td></tr>
+<tr><td>Photos et coordonnées</td><td>Photo et coordonnées (téléphones, e-mail) des caristes, manutentionnaires, transporteurs, fournisseurs et clients, directement dans leur fiche ; appel, WhatsApp et courriel en un geste.</td></tr>
+<tr><td>Formation</td><td>Mode simulation séparé, exercices, missions, évaluation par compétences, sujets BAC PRO et QCM générés par l’assistant IA. Studio vidéo : l’agent IA écrit le script d’une vidéo pédagogique et la fabrique.</td></tr>
+<tr><td>Sécurité</td><td>Un compte par personne, mots de passe chiffrés, droits par profil, journal de toutes les actions, sauvegardes.</td></tr></table>
+
+<h2>Les neuf profils</h2>
+<p>Chaque personne a un profil. Le menu n’affiche que les modules autorisés pour ce profil.</p>
+<table><tr><th style="width:27%">Profil</th><th>Rôle dans l’application</th></tr>
+<tr><td><b>Administrateur</b></td><td>Crée les comptes, règle les droits et les paramètres, gère les sauvegardes. Accès à tout.</td></tr>
+<tr><td><b>Responsable de stock</b></td><td>Pilote l’entrepôt : tous les modules opérationnels, validation des inventaires, annulations.</td></tr>
+<tr><td><b>Agent de réception</b></td><td>Réceptionne et contrôle les livraisons fournisseurs, émet les réserves.</td></tr>
+<tr><td><b>Préparateur</b></td><td>Prélève les articles des commandes clients et les dépose au quai.</td></tr>
+<tr><td><b>Agent d’expédition</b></td><td>Contrôle les colis, affecte le transporteur, confirme le départ.</td></tr>
+<tr><td><b>Cariste</b></td><td>Range et transfère les palettes, participe aux inventaires.</td></tr>
+<tr><td><b>Manutentionnaire</b></td><td>Aide à la réception, à la préparation et aux inventaires.</td></tr>
+<tr><td><b>Formateur</b></td><td>Prépare les exercices, attribue les missions, évalue les apprenants.</td></tr>
+<tr><td><b>Apprenant</b></td><td>Réalise ses missions sur les données de simulation et rend son travail.</td></tr></table>
+
+<h2>Données réelles et simulation</h2>
+<p>L’application contient <b>deux entrepôts séparés</b> :</p>
+<ul><li><b>Entrepôt réel</b> : le vrai stock du centre.</li>
+<li><b>Simulation pédagogique</b> : une copie d’entraînement. Les apprenants travaillent uniquement ici. Une bande orange « MODE SIMULATION PÉDAGOGIQUE » est affichée en haut de l’écran et les documents portent la mention « SIMULATION ».</li></ul>
+<p>L’administrateur, le responsable de stock et le formateur passent de l’un à l’autre avec le sélecteur <span class="k">Entrepôt réel</span> / <span class="k">Simulation</span> en haut de l’écran.</p>
+<div class="box warn"><b class="t">Attention</b>Avant une saisie, vérifiez toujours sur quel entrepôt vous travaillez. Une erreur en simulation est sans conséquence ; une erreur dans l’entrepôt réel modifie le vrai stock.</div>
+
+<!-- ============ 2 ============ -->
+<h1 class="ch" data-toc="2" data-sub="Se connecter;Ouvrir la démonstration;Mot de passe oublié;L’écran principal;L’horloge et le chronomètre;L’agent IA de suivi;Sur téléphone et tablette"><span class="n">Chapitre 2</span>Premiers pas</h1>
+<p class="intro">Ce chapitre explique comment se connecter, se repérer dans l’écran et retrouver l’accès en cas d’oubli du mot de passe.</p>
+<h2>Se connecter</h2>
+<ol class="steps"><li>Ouvrez le lien de l’application dans votre navigateur (ou l’application de bureau, si elle est installée).</li>
+<li>Saisissez votre <b>identifiant</b> et votre <b>mot de passe</b>, puis cliquez sur <span class="k">Se connecter</span>.</li>
+<li>Votre mot de passe vous est remis <b>en main propre par l’administrateur</b>. Il est valable tout de suite.</li></ol>
+<figure><img src="img/01-connexion.jpg"><figcaption>Figure 1 — La page de connexion</figcaption></figure>
+<p><b>Seul l’administrateur peut changer un mot de passe.</b> Les autres utilisateurs n’ont pas de bouton pour modifier le leur : s’il faut le changer (oubli, mot de passe connu d’un camarade), demandez-le à l’administrateur. L’administrateur, lui, change son propre mot de passe avec l’icône clé <span class="k">🔑</span> en haut de l’écran. Pour quitter, cliquez sur <span class="k">Quitter</span>.</p>
+
+<h2>Ouvrir la démonstration</h2>
+<p>Pour découvrir l’application ou former un nouvel utilisateur sans risque, cliquez sur <span class="k">Ouvrir la démonstration</span> sur la page de connexion. Les comptes de démonstration apparaissent ; cliquez sur un nom pour entrer directement (mot de passe <code>csfop2026</code>).</p>
+<table><tr><th>Identifiant</th><th>Profil</th><th>Identifiant</th><th>Profil</th></tr>
+<tr><td>admin</td><td>Administrateur</td><td>cariste</td><td>Cariste</td></tr>
+<tr><td>resp</td><td>Responsable de stock</td><td>manut</td><td>Manutentionnaire</td></tr>
+<tr><td>reception</td><td>Agent de réception</td><td>formateur</td><td>Formateur</td></tr>
+<tr><td>preparateur</td><td>Préparateur</td><td>apprenant1, 2, 3</td><td>Apprenants</td></tr>
+<tr><td>expedition</td><td>Agent d’expédition</td><td></td><td></td></tr></table>
+<div class="box rule"><b class="t">Règle de gestion</b>La démonstration utilise des données fictives enregistrées dans votre navigateur : la base réelle du centre n’est jamais modifiée. Un bandeau le rappelle en haut de l’écran. Cliquez sur <b>Quitter la démonstration</b> pour revenir à la base réelle.</div>
+
+<h2>Mot de passe oublié</h2>
+<ol class="steps"><li>Sur la page de connexion, cliquez sur <span class="k">Mot de passe oublié ?</span></li>
+<li>Indiquez votre identifiant, votre nom ou votre classe, et un message si besoin, puis <span class="k">Envoyer la demande</span>.</li>
+<li>L’administrateur reçoit une alerte. Après avoir vérifié votre identité, il vous remet en main propre un <b>nouveau mot de passe</b>.</li>
+<li>Connectez-vous avec ce nouveau mot de passe : il remplace l’ancien, qui ne fonctionne plus.</li></ol>
+<figure class="half"><img src="img/02-oubli.jpg"><figcaption>Figure 2 — La demande de mot de passe oublié</figcaption></figure>
+
+<h2>L’écran principal</h2>
+<figure><img src="img/03-accueil.jpg"><figcaption>Figure 3 — L’accueil de l’administrateur</figcaption></figure>
+<table><tr><th style="width:30%">Zone</th><th>Utilité</th></tr>
+<tr><td>Menu de gauche</td><td>Les modules autorisés pour votre profil, regroupés en quatre parties : A. Opérations logistiques, B. Ressources, C. Documents, D. Administration.</td></tr>
+<tr><td>Accueil</td><td>Raccourcis vers les opérations les plus fréquentes de votre profil et chiffres clés : nombre de références, valeur du stock, commandes à préparer, commandes à expédier.</td></tr>
+<tr><td><span class="k">🕒</span> Horloge</td><td>L’heure de Djibouti en temps réel, à la seconde, avec la date du jour. Un clic ouvre l’horloge complète et le chronomètre.</td></tr>
+<tr><td>Réel / Simulation</td><td>Choix de l’entrepôt de travail (profils autorisés).</td></tr>
+<tr><td>● Voyant de connexion</td><td><b>En ligne</b> (vert), <b>Hors ligne</b> (rouge, avec le nombre de saisies en attente) ou <b>Hors ligne (PC)</b> (bleu). Voir le chapitre 9, « Avec ou sans internet ».</td></tr>
+<tr><td><span class="k">⟳</span> Actualiser</td><td>Recharge les dernières données saisies par les collègues.</td></tr>
+<tr><td><span class="k">🔔</span> Cloche</td><td>Les alertes automatiques, avec leur nombre.</td></tr></table>
+<h3>Les alertes automatiques</h3>
+<figure class="half"><img src="img/04-alertes.jpg"><figcaption>Figure 4 — La fenêtre des alertes</figcaption></figure>
+<table><tr><th style="width:36%">Alerte</th><th>Déclenchement</th></tr>
+<tr><td>Stock minimum atteint</td><td>Le stock d’un article est descendu au niveau du stock minimum.</td></tr>
+<tr><td>Rupture de stock</td><td>Le stock disponible d’un article est à zéro.</td></tr>
+<tr><td>Réception en attente</td><td>Un bon de commande a dépassé sa date de livraison prévue.</td></tr>
+<tr><td>Réception non validée</td><td>Une réception a été enregistrée mais pas encore validée.</td></tr>
+<tr><td>Commande non préparée</td><td>Une commande client attend depuis plus longtemps que le délai fixé dans les Paramètres.</td></tr>
+<tr><td>Expédition en retard</td><td>Une commande préparée a dépassé sa date de livraison souhaitée.</td></tr>
+<tr><td>Écart d’inventaire</td><td>Un inventaire a révélé des écarts entre le stock théorique et le stock compté.</td></tr>
+<tr><td>Mot de passe oublié</td><td>Une demande attend l’administrateur.</td></tr></table>
+<p>Le lien <b>Ouvrir</b> de chaque alerte mène directement au bon module.</p>
+
+<h2>L’horloge et le chronomètre</h2>
+<p>En haut de chaque page, l’horloge affiche l’<b>heure de Djibouti</b> (UTC+3) à la seconde près, avec la date du jour. Elle reste juste même si l’ordinateur est réglé sur un autre fuseau. Cliquez dessus pour ouvrir la fenêtre <b>Horloge</b>.</p>
+<figure><img src="img/07-horloge.jpg"><figcaption>Figure 5 — La fenêtre Horloge : heure, date, durée de connexion et chronomètre</figcaption></figure>
+<table><tr><th style="width:30%">Élément</th><th>Utilité</th></tr>
+<tr><td>Cadran et heure</td><td>Horloge à aiguilles et heure en grands chiffres, date complète et moment de la journée (Matin, Midi, Après-midi, Soir).</td></tr>
+<tr><td>Connecté depuis</td><td>Durée écoulée depuis votre connexion.</td></tr>
+<tr><td>Chronomètre</td><td><span class="k">Démarrer</span>, <span class="k">Pause</span>, <span class="k">Reprendre</span> et <span class="k">Remettre à zéro</span>, au centième de seconde.</td></tr>
+<tr><td><span class="k">Tour</span></td><td>Enregistre une étape : la durée de l’étape et le temps total depuis le départ.</td></tr></table>
+<p>Le chronomètre continue de tourner quand la fenêtre est fermée : un badge orange affiche alors le temps écoulé à côté de l’horloge.</p>
+<p>Ce chronomètre est manuel. Les opérations logistiques sont en plus <b>chronométrées automatiquement</b> : l’administrateur consulte ces mesures dans <b>Gestion des utilisateurs</b> (voir « Chronométrage et point actif » au chapitre 9).</p>
+<div class="box tip"><b class="t">En formation</b>Chronométrez une préparation de commande en appuyant sur <span class="k">Tour</span> à chaque ligne prélevée. Les apprenants comparent ensuite leurs temps par ligne et calculent une productivité (lignes par heure). La même méthode sert pour une réception ou un inventaire tournant.</div>
+
+<h2>L’agent IA de suivi</h2>
+<p>Le bouton <span class="k">Agent IA</span>, en bas à droite de chaque page, ouvre un assistant qui <b>suit en direct les opérations</b> que vous enregistrez : réceptions, rangements et transferts, commandes, préparations, expéditions, inventaires et annulations. Une pastille orange indique le nombre de nouvelles opérations suivies.</p>
+<figure><img src="img/08-agent.jpg"><figcaption>Figure 6 — L’agent IA suit les opérations d’un préparateur</figcaption></figure>
+<h3>L’onglet « Suivi des opérations »</h3>
+<p>Pour chaque opération, l’agent affiche :</p>
+<ul><li>l’heure (heure de Djibouti) et le délai écoulé depuis l’opération précédente ;</li>
+<li>le temps du chronomètre, s’il est lancé ;</li>
+<li>les <b>alertes nouvelles ou résolues</b> provoquées par l’opération (stock minimum, rupture…) ;</li>
+<li>l’<b>étape suivante conseillée</b> dans le circuit logistique ;</li>
+<li>un <b>commentaire de l’IA</b> de deux phrases : il valide l’opération ou signale ce qu’il faut surveiller.</li></ul>
+<p>La case <b>Commentaire IA après chaque opération</b> active ou coupe ces commentaires. Le bouton <span class="k">Bilan de la séance</span> demande un résumé : opérations réalisées, durées, points forts, erreurs ou oublis, travail restant.</p>
+<div class="cols"><div style="flex:1.3"><h3>L’onglet « Discuter »</h3>
+<p>Posez une question à l’agent dans le champ du bas, ou cliquez sur une question proposée : <i>Quelle est la prochaine étape ?</i>, <i>Ai-je fait des erreurs ?</i>, <i>Que dois-je surveiller aujourd’hui ?</i>, <i>Explique-moi cette page</i>.</p>
+<p>L’agent connaît vos opérations de la séance, les alertes, l’état du stock, la page ouverte, l’heure et le chronomètre. Il cite les numéros de documents et les codes articles.</p>
+<div class="box rule"><b class="t">Règle de gestion</b>Pour un <b>apprenant</b>, l’agent tutoie, guide étape par étape <b>sans faire le travail à sa place</b> et pose une question de réflexion après chaque opération.</div>
+<div class="box warn"><b class="t">Attention</b>Le suivi, les alertes et l’étape suivante fonctionnent toujours. Les commentaires et les réponses de l’IA demandent que l’application soit ouverte dans Claude avec un compte connecté ; sinon l’agent indique « Suivi local (IA indisponible dans cette vue) ». Les réponses de l’IA sont des conseils : vérifiez-les avant d’agir.</div></div>
+<div><figure class="mob"><img src="img/09-agent-chat.jpg"><figcaption>Figure 7 — Une question posée à l’agent</figcaption></figure></div></div>
+
+<h2>Sur téléphone et tablette</h2>
+<div class="cols"><div style="flex:1.4"><p>L’application s’adapte aux petits écrans : le menu se replie derrière le bouton <span class="k">☰</span>. C’est pratique pour le cariste ou le préparateur qui saisit au pied du rack.</p>
+<p>Depuis l’application Claude pour ordinateur, le bouton <span class="k">Installer</span> en haut de l’écran installe CSFOP-TL STOCK comme une application de bureau, avec sa fenêtre et son icône.</p>
+<div class="box tip"><b class="t">Astuce</b>Une douchette code-barres USB ou Bluetooth fonctionne comme un clavier : placez le curseur dans le champ de recherche, puis scannez l’étiquette.</div></div>
+<div><figure class="mob"><img src="img/06-mobile.jpg"><figcaption>Figure 8 — Sur un téléphone</figcaption></figure></div></div>
+
+<!-- ============ 3 ============ -->
+<h1 class="ch" data-toc="3" data-sub="Les indicateurs;Les filtres;Analyse ABC, rotation et couverture;Analyse IA"><span class="n">Chapitre 3</span>Le tableau de bord logistique</h1>
+<p class="intro">Le tableau de bord donne en un coup d’œil la situation de l’entrepôt : stocks, réceptions, préparations, expéditions et inventaires.</p>
+<figure><img src="img/m-tableau-de-bord.jpg"><figcaption>Figure 9 — Le tableau de bord logistique</figcaption></figure>
+<h2>Les indicateurs</h2>
+<table><tr><th style="width:22%">Bloc</th><th>Indicateurs</th></tr>
+<tr><td>Stock</td><td>Quantité totale, nombre de références, valeur du stock (FDJ), ruptures, articles sous le stock minimum, taux de disponibilité.</td></tr>
+<tr><td>Réception</td><td>Réceptions validées, quantités reçues, taux de conformité, réserves enregistrées.</td></tr>
+<tr><td>Préparation</td><td>Commandes à préparer, commandes préparées, commandes en attente d’expédition, taux de préparation conforme.</td></tr>
+<tr><td>Expédition</td><td>Expéditions réalisées, colis et palettes, retards.</td></tr>
+<tr><td>Inventaire</td><td>Inventaires réalisés, taux de fiabilité, valeur des écarts.</td></tr></table>
+<p>Des graphiques complètent les chiffres : courbe des entrées et sorties, histogrammes par catégorie et diagrammes circulaires.</p>
+<h2>Les filtres</h2>
+<p>En haut du tableau de bord, choisissez la <b>période</b> (7, 30, 90 jours, année…), la <b>catégorie</b>, l’<b>article</b> ou l’<b>opérateur</b>. Tous les indicateurs se recalculent.</p>
+<h2>Analyse ABC, rotation et couverture</h2>
+<figure><img src="img/m-tableau-abc.jpg"><figcaption>Figure 10 — L’analyse ABC en bas du tableau de bord</figcaption></figure>
+<p>En bas du tableau de bord, les articles sont classés selon la valeur de leurs sorties sur la période :</p>
+<ul><li><b>Classe A</b> : les articles qui font 80 % de la valeur sortie. À suivre de très près.</li>
+<li><b>Classe B</b> : les 15 % suivants.</li>
+<li><b>Classe C</b> : les 5 % restants.</li></ul>
+<table><tr><th style="width:30%">Indicateur</th><th>Calcul</th></tr>
+<tr><td>Rotation</td><td>Sorties de la période ÷ stock moyen.</td></tr>
+<tr><td>Couverture (jours)</td><td>Stock actuel ÷ consommation moyenne par jour.</td></tr>
+<tr><td>Point de commande</td><td>Consommation par jour × délai d’approvisionnement + stock minimum.</td></tr></table>
+<p>Les articles dont le stock est sous le point de commande sont signalés « à commander ». Le bouton <span class="k">Excel</span> exporte le tableau. Le délai d’approvisionnement se règle dans les Paramètres (5 jours par défaut).</p>
+<div class="box tip"><b class="t">Exploitation pédagogique</b>L’analyse ABC est un excellent support pour les épreuves du BAC PRO : demandez aux apprenants de retrouver les classes à la main, puis de comparer avec le résultat de l’application.</div>
+<h2>Analyse IA</h2>
+<p>Le bouton <span class="k">Analyse IA</span> (sauf profil apprenant) demande à l’assistant une synthèse de la situation : points d’alerte, quantités à réapprovisionner et une idée d’exercice. Relisez toujours la proposition avant de l’utiliser.</p>
+
+
+<!-- ============ 4 ============ -->
+<h1 class="ch" data-toc="4" data-sub="Vue d’ensemble du circuit;Commander au fournisseur;Réceptionner une livraison;Ranger et transférer"><span class="n">Chapitre 4</span>Commander, réceptionner, stocker</h1>
+<p class="intro">Ce chapitre suit l’arrivée de la marchandise : du bon de commande fournisseur au rangement dans les racks.</p>
+<h2>Vue d’ensemble du circuit</h2>
+<table><tr><th>Étape</th><th>Module</th><th>Document produit</th><th>Effet sur le stock</th></tr>
+<tr><td>1. Commande fournisseur</td><td>Bons de commande</td><td>Bon de commande (BC)</td><td>Aucun</td></tr>
+<tr><td>2. Réception</td><td>Réception</td><td>Bon de réception (BR), fiche de contrôle (FC), fiche de réserves (FR)</td><td>Augmente</td></tr>
+<tr><td>3. Stockage</td><td>Stockage</td><td>Mouvement de transfert</td><td>Inchangé (change d’emplacement)</td></tr>
+<tr><td>4. Commande client</td><td>Préparation</td><td>Commande client (CC)</td><td>Aucun</td></tr>
+<tr><td>5. Préparation</td><td>Préparation</td><td>Bon de préparation (BP)</td><td>Réserve les quantités</td></tr>
+<tr><td>6. Expédition</td><td>Expédition</td><td>Bon de livraison (BL)</td><td>Diminue</td></tr>
+<tr><td>7. Inventaire</td><td>Inventaire</td><td>Rapport d’inventaire (INV)</td><td>Régularise les écarts</td></tr></table>
+
+<h2>Commander au fournisseur</h2>
+<ol class="steps"><li>Ouvrez <b>C. Documents → Bons de commande</b>, puis <span class="k">+ Nouveau bon de commande</span>.</li>
+<li>Choisissez le fournisseur et la date de livraison prévue.</li>
+<li>Ajoutez les articles, les quantités et les prix unitaires. Le montant total se calcule seul.</li>
+<li>Cliquez sur <span class="k">Émettre</span>. Le bon prend un numéro (par exemple <code>BC-2026-0009</code>) et passe au statut « Envoyé ».</li>
+<li>Téléchargez le PDF avec <span class="k">PDF</span> pour l’envoyer au fournisseur.</li></ol>
+<figure><img src="img/m-bons-commande.jpg"><figcaption>Figure 11 — La liste des bons de commande</figcaption></figure>
+
+<h2>Réceptionner une livraison</h2>
+<figure><img src="img/m-reception.jpg"><figcaption>Figure 12 — Le module Réception, onglet « À réceptionner »</figcaption></figure>
+<ol class="steps"><li>Ouvrez <b>Réception des marchandises</b>. L’onglet <b>À réceptionner</b> liste les bons de commande attendus.</li>
+<li>Cliquez sur <span class="k">Réceptionner</span> en face du bon livré. Le formulaire reprend le bon de commande et le fournisseur ; indiquez la date et l’heure, le transporteur, l’immatriculation, le chauffeur et le cariste chargé de la mise en stock.</li>
+<li>Pour chaque ligne, saisissez la <b>quantité livrée</b>, la <b>quantité acceptée</b>, l’<b>état</b> (conforme, endommagé, manquant, non conforme, excédent) et l’<b>emplacement de destination</b>.</li>
+<li>Dans <b>Contrôle à réception</b>, cochez les contrôles réalisés : quantités vérifiées, qualité des produits, emballages en bon état, étiquetage / identification, documents conformes (BL fournisseur), conformité globale.</li>
+<li>En cas de problème, ajoutez une <b>réserve</b> (motif, quantité, photo si possible).</li>
+<li>Cliquez sur <span class="k">Valider</span>. Si la livraison doit être entièrement refusée, cliquez sur <span class="k">Refuser</span> et indiquez le motif.</li></ol>
+<figure><img src="img/r-form.jpg"><figcaption>Figure 13 — Le formulaire de réception : comparaison commandé / livré / accepté et contrôles</figcaption></figure>
+<div class="box rule"><b class="t">Règle de gestion</b>La validation augmente le stock de la quantité acceptée à l’emplacement choisi. Elle génère automatiquement le <b>bon de réception</b>, la <b>fiche de contrôle</b> et, s’il y a des réserves, la <b>fiche de réserves</b>. Le bon de commande passe à « Soldé » ou reste ouvert pour le reliquat.</div>
+<div class="box warn"><b class="t">Attention</b>Ne saisissez jamais une quantité acceptée supérieure à la quantité réellement comptée. Les réserves doivent aussi être écrites sur le document du transporteur avant son départ.</div>
+<p>Une livraison sans bon de commande se saisit avec <span class="k">+ Nouvelle réception</span>.</p>
+
+<h2>Ranger et transférer</h2>
+<figure><img src="img/m-stockage.jpg"><figcaption>Figure 14 — Le plan de l’entrepôt dans le module Stockage</figcaption></figure>
+<p>Le module <b>Stockage des marchandises</b> a trois onglets :</p>
+<ul><li><b>Plan de l’entrepôt</b> : chaque zone (réception, stockage, préparation, expédition) et chaque emplacement avec son nombre de références et sa quantité.</li>
+<li><b>Stock par emplacement</b> : le détail article par article, exportable en Excel.</li>
+<li><b>Historique des mouvements</b> : toutes les entrées, sorties, transferts et régularisations.</li></ul>
+<h3>Faire un transfert</h3>
+<ol class="steps"><li>Cliquez sur <span class="k">+ Nouveau transfert</span>.</li>
+<li>Choisissez l’article, l’emplacement de départ, l’emplacement d’arrivée et la quantité.</li>
+<li>Désignez le cariste, choisissez le motif (rangement après réception, réapprovisionnement de la zone de préparation, regroupement de palettes…), puis validez.</li></ol>
+<div class="box rule"><b class="t">Règle de gestion</b>Un transfert ne change pas le stock global : la quantité quitte un emplacement et arrive dans l’autre. L’application refuse un transfert supérieur à la quantité présente.</div>
+
+<!-- ============ 5 ============ -->
+<h1 class="ch" data-toc="5" data-sub="Enregistrer une commande client;Lancer une préparation;Prélever et valider;Expédier"><span class="n">Chapitre 5</span>Préparer et expédier</h1>
+<p class="intro">Ce chapitre suit le départ de la marchandise : de la commande du client jusqu’au camion.</p>
+<figure><img src="img/m-preparation.jpg"><figcaption>Figure 15 — Le module Préparation de commandes</figcaption></figure>
+<h2>Enregistrer une commande client</h2>
+<ol class="steps"><li>Dans <b>Préparation de commandes</b>, cliquez sur <span class="k">+ Nouvelle commande client</span>.</li>
+<li>Choisissez le client, la date de livraison souhaitée, puis les articles et les quantités.</li>
+<li>Enregistrez : la commande reçoit un numéro <code>CC-2026-…</code> et le statut « à préparer ». La colonne <b>Disponible</b> indique si le stock suffit.</li></ol>
+<h2>Lancer une préparation</h2>
+<ol class="steps"><li>Cochez une ou plusieurs commandes, puis <span class="k">Lancer une préparation</span>.</li>
+<li>Choisissez la méthode :
+ <ul><li><b>par commande</b> : une commande à la fois ;</li><li><b>unitaire</b> : article par article ;</li><li><b>par lots</b> : plusieurs commandes regroupées, puis éclatées au quai.</li></ul></li>
+<li>Désignez le préparateur et le quai de dépôt.</li>
+<li>L’application crée le <b>bon de préparation</b>, avec la liste des prélèvements triée par emplacement pour limiter les déplacements.</li></ol>
+<figure><img src="img/05-document.jpg"><figcaption>Figure 16 — Un bon de préparation généré automatiquement</figcaption></figure>
+<h2>Prélever et valider</h2>
+<ol class="steps"><li>Le préparateur imprime ou consulte le bon, prélève les articles et saisit les quantités réellement prélevées.</li>
+<li>Il signale les anomalies : rupture, erreur d’article, casse, quantité manquante, emplacement vide.</li>
+<li>Il clique sur <span class="k">Contrôler et valider</span>.</li></ol>
+<div class="box rule"><b class="t">Règle de gestion</b>Une préparation validée <b>réserve</b> les quantités : elles restent dans le stock physique mais sortent du stock disponible (disponible = physique − réservé). Elles ne peuvent plus être promises à un autre client.</div>
+
+<h2>Expédier</h2>
+<figure><img src="img/m-expedition.jpg"><figcaption>Figure 17 — Le module Expédition</figcaption></figure>
+<ol class="steps"><li>Dans <b>Expédition des marchandises</b>, onglet <b>Commandes préparées</b>, cochez les commandes d’un même client.</li>
+<li>Cliquez sur <span class="k">Expédier la sélection</span>.</li>
+<li>Cochez les contrôles (quantités, étiquetage, emballage, documents), saisissez le nombre de colis et de palettes et le poids.</li>
+<li>Choisissez le transporteur, l’immatriculation du véhicule, le nom du chauffeur et l’heure de départ.</li>
+<li>Confirmez : le <b>bon de livraison</b> (<code>BL-2026-…</code>) est généré, prêt à signer par le chauffeur et le client.</li></ol>
+<div class="box rule"><b class="t">Règle de gestion</b>L’expédition diminue le stock physique et lève la réservation. Elle est refusée si le stock est insuffisant. Les commandes d’une même expédition doivent concerner le même client.</div>
+
+<!-- ============ 6 ============ -->
+<h1 class="ch" data-toc="6" data-sub="Les types d’inventaire;Réaliser un inventaire;Justifier et valider"><span class="n">Chapitre 6</span>L’inventaire des stocks</h1>
+<p class="intro">L’inventaire compare le stock enregistré dans l’application (théorique) au stock réellement compté dans les racks (physique), puis corrige les écarts.</p>
+<figure><img src="img/m-inventaire.jpg"><figcaption>Figure 18 — La liste des inventaires</figcaption></figure>
+<h2>Les types d’inventaire</h2>
+<table><tr><th style="width:28%">Type</th><th>Usage</th></tr>
+<tr><td>Général</td><td>Tous les articles de l’entrepôt. En général une fois par an, entrepôt fermé.</td></tr>
+<tr><td>Tournant</td><td>Quelques articles à la fois, tout au long de l’année, sans arrêter l’activité.</td></tr>
+<tr><td>Par emplacement</td><td>Une allée ou un rack précis.</td></tr>
+<tr><td>Par catégorie</td><td>Une famille d’articles (alimentaire, hygiène, pièces détachées…).</td></tr></table>
+<p>L’option <b>à l’aveugle</b> cache le stock théorique au compteur : il compte sans être influencé.</p>
+<h2>Réaliser un inventaire</h2>
+<ol class="steps"><li>Cliquez sur <span class="k">+ Nouvel inventaire</span>, choisissez le type, le périmètre et les compteurs.</li>
+<li>Cliquez sur <span class="k">Générer la feuille de comptage</span> ; imprimez-la ou saisissez directement sur tablette.</li>
+<li>Saisissez la quantité physique comptée pour chaque ligne. L’écart et sa valeur en FDJ s’affichent.</li></ol>
+<h2>Justifier et valider</h2>
+<ol class="steps"><li>Pour chaque écart, choisissez une justification : erreur de saisie, erreur de rangement, casse / détérioration, perte / vol, erreur de prélèvement, réception non enregistrée, non expliqué.</li>
+<li>Le responsable de stock valide l’inventaire.</li></ol>
+<div class="box rule"><b class="t">Règle de gestion</b>La validation remplace le stock théorique par le stock compté. Chaque régularisation est enregistrée avec l’utilisateur, la date et le motif. Le rapport d’inventaire (<code>INV-2026-…</code>) indique le nombre d’écarts, le taux de fiabilité et la valeur des écarts.</div>
+
+<!-- ============ 7 ============ -->
+<h1 class="ch" data-toc="7" data-sub="Articles et références;Emplacements et adresses de stockage;Partenaires et personnel;Photo et coordonnées;Étiquettes et exports Excel;Les documents"><span class="n">Chapitre 7</span>Ressources et documents</h1>
+<p class="intro">Les ressources sont les fiches de base de l’entrepôt. Elles sont saisies une fois et réutilisées dans toutes les opérations.</p>
+<h2>Articles et références</h2>
+<figure><img src="img/m-articles.jpg"><figcaption>Figure 19 — La liste des articles</figcaption></figure>
+<p>Chaque article a un code (<code>ART-001</code>…), une désignation, une catégorie, une unité, un code-barres EAN, un emplacement habituel, un stock minimum et maximum, un prix unitaire en FDJ et un fournisseur habituel. Les colonnes <b>Stock</b>, <b>Disponible</b> et <b>Min / Max</b> se mettent à jour à chaque opération.</p>
+<p>Pour créer un article : <span class="k">+ Ajouter</span>. Pour le modifier : cliquez sur sa ligne. La barre de recherche filtre par code, désignation ou code-barres.</p>
+<h2>Emplacements et adresses de stockage</h2>
+<figure><img src="img/m-emplacements.jpg"><figcaption>Figure 20 — Les emplacements de stockage et leur adresse</figcaption></figure>
+<p>Chaque emplacement porte une <b>adresse de stockage</b> en cinq parties, du plus grand au plus petit : <b>Zone – Allée – Travée – Niveau – Emplacement</b>. Exemple : <code>STK-A-02-1-01</code> se lit « zone stockage, allée A, travée 02, niveau 1, emplacement 01 ».</p>
+<table><tr><th style="width:22%">Partie</th><th>Codage</th><th style="width:16%">Exemple</th></tr>
+<tr><td>Zone</td><td><code>REC</code> réception, <code>STK</code> stockage, <code>PRE</code> préparation, <code>EXP</code> expédition</td><td>STK</td></tr>
+<tr><td>Allée</td><td>Une lettre (A, B, C… ; Q pour les quais, P pour le picking)</td><td>A</td></tr>
+<tr><td>Travée</td><td>La colonne du rack, sur deux chiffres</td><td>02</td></tr>
+<tr><td>Niveau</td><td>La hauteur : 0 = sol, 1 = premier niveau, 2 = deuxième…</td><td>1</td></tr>
+<tr><td>Emplacement</td><td>L’alvéole dans la travée, sur deux chiffres</td><td>01</td></tr></table>
+<p>Dans l’entrepôt de démonstration : quais de réception <code>REC-Q-01-0-01</code> et <code>REC-Q-01-0-02</code> ; racks <code>STK-A-…</code> et <code>STK-B-…</code> sur deux niveaux ; stockage de masse au sol <code>STK-C-01-0-01</code> à <code>STK-C-01-0-04</code> ; picking <code>PRE-P-01-1-01</code> à <code>PRE-P-01-2-02</code> ; quais d’expédition <code>EXP-Q-01-0-01</code> et <code>EXP-Q-01-0-02</code>. La liste montre une colonne par partie de l’adresse, le type, la capacité et l’<b>Occupation</b>.</p>
+<h3>Créer un emplacement</h3>
+<figure><img src="img/m-emplacement-form.jpg"><figcaption>Figure 21 — L’adresse se compose automatiquement</figcaption></figure>
+<ol class="steps"><li>Cliquez sur <span class="k">+ Ajouter</span>.</li>
+<li>Choisissez la <b>zone</b>, puis saisissez l’<b>allée</b> (lettre), la <b>travée</b>, le <b>niveau</b> (0 pour le sol) et l’<b>emplacement</b> (numéro d’alvéole).</li>
+<li>Le champ <b>Adresse composée</b> se remplit tout seul (ici <code>STK-D-02-1-03</code>) : il ne se saisit pas à la main.</li>
+<li>Complétez le type, la capacité et la description, puis <span class="k">Enregistrer</span>. Une adresse déjà utilisée est refusée.</li></ol>
+<figure><img src="img/m-emplacement-fiche.jpg"><figcaption>Figure 22 — La fiche d’un emplacement : adresse décomposée, contenu et mouvements</figcaption></figure>
+<p>Un clic sur une ligne ouvre la fiche : l’adresse, sa décomposition en toutes lettres, le contenu (articles et supports) et l’historique des mouvements.</p>
+<div class="box info"><b class="t">Anciennes données</b>Les emplacements créés avec l’ancien codage (<code>A01</code>, <code>QR-01</code>, <code>P01</code>…) sont convertis automatiquement à l’ouverture de l’application : aucun stock n’est perdu et la fiche rappelle l’« ancien code ».</div>
+<h2>Partenaires et personnel</h2>
+<table><tr><th style="width:28%">Module</th><th>Contenu</th></tr>
+<tr><td>Fournisseurs</td><td>Photo ou logo, coordonnées, contact et historique des commandes.</td></tr>
+<tr><td>Clients</td><td>Photo ou logo, coordonnées, adresse de livraison et historique des commandes.</td></tr>
+<tr><td>Transporteurs</td><td>Photo ou logo, coordonnées, personne de contact, véhicules et historique des expéditions.</td></tr>
+<tr><td>Caristes</td><td>Photo, téléphones, e-mail, habilitation (CACES ou équivalent), date de validité, engins conduits.</td></tr>
+<tr><td>Manutentionnaires</td><td>Photo, téléphones, e-mail, équipe, poste et activité.</td></tr></table>
+<p>Dans chacune de ces listes, la photo (ou les initiales en couleur) apparaît à côté du nom, et la fiche détaillée s’ouvre sur un <b>cadre photo</b> suivi des coordonnées.</p>
+<h2>Photo et coordonnées</h2>
+<p>Les fiches des caristes, manutentionnaires, transporteurs, fournisseurs et clients ont un <b>cadre photo</b> et des coordonnées complètes (téléphone, autre téléphone, adresse électronique).</p>
+<figure><img src="img/m-photo-form.jpg"><figcaption>Figure 23 — Le cadre photo dans le formulaire d’un cariste</figcaption></figure>
+<ol class="steps"><li>Ouvrez le module (par exemple <b>Caristes</b>), cliquez sur la ligne de la personne puis sur <span class="k">Modifier</span>.</li>
+<li>Cliquez sur <span class="k">Importer une photo</span> et choisissez une image (JPG ou PNG) sur l’ordinateur ou le téléphone. Sur téléphone, vous pouvez aussi prendre la photo directement.</li>
+<li>La photo est recadrée en carré et allégée automatiquement. <span class="k">Retirer</span> l’enlève.</li>
+<li>Complétez les téléphones et l’adresse électronique, puis <span class="k">Enregistrer</span>.</li></ol>
+<figure><img src="img/m-photo-fiche.jpg"><figcaption>Figure 24 — La fiche : cadre photo, coordonnées et boutons Appeler, WhatsApp, Écrire</figcaption></figure>
+<p>La fiche s’ouvre sur la photo, la fonction, les coordonnées et les boutons <span class="k">Appeler</span>, <span class="k">WhatsApp</span> (l’indicatif +253 est ajouté aux numéros à 8 chiffres) et <span class="k">Écrire</span>. Dans les listes, la photo (ou les initiales en couleur) apparaît à côté du nom.</p>
+<div class="box warn"><b class="t">Attention</b>Ne publiez une photo qu’avec l’accord de la personne. Seuls les profils autorisés à modifier la ressource voient le bouton « Modifier ».</div>
+<h2>Étiquettes et exports Excel</h2>
+<ul><li><b>Articles → Étiquettes</b> : une planche A4 de 24 étiquettes (code, désignation, emplacement, code-barres) à coller sur les cartons ou les bacs. Faites d’abord une recherche pour n’imprimer que certains articles.</li>
+<li><b>Emplacements → Étiquettes</b> : grandes étiquettes de rack, colorées selon la zone, avec l’adresse complète, sa décomposition (allée, travée, niveau, emplacement) et le code-barres.</li>
+<li><b>Articles → Excel</b> : l’état complet des stocks (physique, réservé, disponible, valeur, situation).</li>
+<li><b>Stockage → Excel</b> : le stock par emplacement, ou l’historique des mouvements.</li></ul>
+<figure><img src="img/m-etiquettes-emp.jpg" style="max-width:70%"><figcaption>Figure 25 — Étiquettes de rack au nouveau format d’adresse</figcaption></figure>
+<h2>Les documents</h2>
+<figure><img src="img/m-documents.jpg"><figcaption>Figure 26 — L’historique des documents</figcaption></figure>
+<p>Tous les documents sont générés automatiquement et numérotés par année :</p>
+<table><tr><th>Préfixe</th><th>Document</th><th>Préfixe</th><th>Document</th></tr>
+<tr><td><code>BC</code></td><td>Bon de commande</td><td><code>CC</code></td><td>Commande client</td></tr>
+<tr><td><code>BR</code></td><td>Bon de réception</td><td><code>BP</code></td><td>Bon de préparation</td></tr>
+<tr><td><code>FC</code></td><td>Fiche de contrôle</td><td><code>BL</code></td><td>Bon de livraison</td></tr>
+<tr><td><code>FR</code></td><td>Fiche de réserves</td><td><code>INV</code></td><td>Rapport d’inventaire</td></tr></table>
+<p>Chaque document porte le logo et l’adresse du centre, son numéro, sa date, les parties, le tableau des articles, les observations, les cadres de signature et l’espace pour le cachet. <span class="k">Voir</span> l’affiche à l’écran ; <span class="k">PDF</span> le télécharge pour l’imprimer ou l’envoyer.</p>
+<div class="box rule"><b class="t">Règle de gestion</b>Un document validé n’est jamais supprimé. En cas d’erreur, il est <b>annulé</b> avec un motif obligatoire, et l’annulation reste visible dans l’historique.</div>
+
+<!-- ============ 8 ============ -->
+<h1 class="ch" data-toc="8" data-sub="Préparer la simulation;Créer un exercice;Sujet BAC PRO et QCM avec l’IA;Évaluer;Côté apprenant;Former des formateurs (2 jours);Cours et exercices;Les activités guidées;Les vidéos pédagogiques;Créer une vidéo avec l’agent IA"><span class="n">Chapitre 8</span>Le mode pédagogique</h1>
+<p class="intro">Le mode pédagogique transforme l’entrepôt en salle de travaux pratiques : le formateur crée des situations, les apprenants les réalisent dans la simulation, l’application aide à évaluer.</p>
+<figure><img src="img/p-missions.jpg"><figcaption>Figure 27 — Le mode pédagogique du formateur : la liste des missions</figcaption></figure>
+<h2>Préparer la simulation</h2>
+<ol class="steps"><li>Cliquez sur <span class="k">Passer en mode simulation</span> : la bande orange apparaît.</li>
+<li>Pour repartir d’une situation propre, allez dans <b>Sauvegarde et restauration</b> : <span class="k">Recharger la démo (simulation)</span> ou <span class="k">Copier l’entrepôt réel vers la simulation</span>.</li></ol>
+<h2>Créer un exercice</h2>
+<p>Onglet <b>Créer un exercice</b>, choisissez un type :</p>
+<table><tr><th style="width:30%">Type</th><th>Ce que l’application prépare</th><th style="width:30%">Vérification automatique</th></tr>
+<tr><td>Réception</td><td>Un bon de commande ; vous décidez ce que le camion livre vraiment (manquants, casse, erreur de référence).</td><td>Quantités acceptées, réserves émises.</td></tr>
+<tr><td>Commande client</td><td>Une commande à préparer.</td><td>Quantités prélevées, conformité.</td></tr>
+<tr><td>Expédition</td><td>Des commandes à expédier.</td><td>Contrôles, transporteur, document.</td></tr>
+<tr><td>Inventaire</td><td>Une anomalie de stock cachée.</td><td>Écart trouvé et justifié.</td></tr>
+<tr><td>Mission libre</td><td>Vos propres consignes.</td><td>Évaluation par le formateur.</td></tr>
+<tr><td>QCM</td><td>Un questionnaire.</td><td>Note sur 20 calculée.</td></tr>
+<tr><td>Formation de formateurs</td><td>Les consignes d’une journée de la formation de formateurs (onglet dédié, voir plus loin).</td><td>Évaluation par le formateur, grille de compétences propre.</td></tr></table>
+<p>Attribuez la mission à des apprenants ou à toute une classe, avec une échéance.</p>
+<h2>Sujet BAC PRO et QCM avec l’IA</h2>
+<h3>Sujet BAC PRO (IA)</h3>
+<ol class="steps"><li>Choisissez l’activité (réception, stockage, préparation, expédition, inventaire, gestion des stocks), la classe, la durée et la difficulté.</li>
+<li>L’assistant rédige un sujet complet à partir des vrais articles, emplacements, clients et prix de l’entrepôt : situation professionnelle, documents ressources, travail à faire et barème sur 20, avec son <b>corrigé</b>.</li>
+<li>Modifiez-le si besoin, téléchargez le sujet et le corrigé en PDF séparés, puis attribuez-le comme mission. Le corrigé reste réservé au formateur.</li></ol>
+<h3>QCM (IA)</h3>
+<p>Choisissez le thème et le nombre de questions (5 à 20). Retirez les questions qui ne conviennent pas, puis attribuez le QCM. L’apprenant répond en ligne ; la note sur 20 et la correction commentée s’affichent immédiatement.</p>
+<div class="box warn"><b class="t">Attention</b>L’assistant peut se tromper. Relisez toujours un sujet ou un QCM avant de le donner aux apprenants.</div>
+<h2>Évaluer</h2>
+<p>Cliquez sur une mission de la liste : le <b>suivi des apprenants</b> s’affiche (statut, date de rendu, vérification automatique, note).</p>
+<figure><img src="img/p-mission.jpg"><figcaption>Figure 28 — Le suivi d’une mission</figcaption></figure>
+<ol class="steps"><li>Quand un apprenant a rendu la mission, cliquez sur <span class="k">Évaluer</span> en face de son nom. La vérification automatique s’affiche (quantités, réserves, conformité, écarts trouvés).</li>
+<li>Donnez une note sur 20, positionnez chaque compétence (<b>acquis</b>, <b>en cours</b>, <b>non acquis</b>) et rédigez une appréciation.</li>
+<li>L’onglet <b>Résultats</b> donne les moyennes individuelles et collectives, l’acquisition des compétences et l’historique de chaque apprenant.</li></ol>
+<figure><img src="img/p-evaluer.jpg"><figcaption>Figure 29 — La fenêtre d’évaluation d’un apprenant</figcaption></figure>
+<p>Quand toutes les évaluations sont faites, ouvrez la mission et cliquez sur <span class="k">Clôturer la mission</span> : elle est archivée et disparaît de l’écran « Mes missions » des apprenants.</p>
+<figure><img src="img/p-resultats.jpg"><figcaption>Figure 30 — L’onglet Résultats</figcaption></figure>
+<h2>Côté apprenant</h2>
+<figure><img src="img/m-apprenant.jpg"><figcaption>Figure 31 — L’écran « Mes missions » de l’apprenant</figcaption></figure>
+<ol class="steps"><li>Connectez-vous : l’écran <b>Mes missions</b> s’ouvre directement.</li>
+<li>Lisez les consignes de la mission (et téléchargez le sujet en PDF si besoin).</li>
+<li>Cliquez sur <span class="k">Aller au module</span> et réalisez l’opération demandée.</li>
+<li>Revenez dans <b>Mes missions</b> et cliquez sur <span class="k">Rendre la mission</span>. Votre note et l’appréciation du formateur apparaîtront ici.</li></ol>
+<div class="box info"><b class="t">À savoir</b>L’apprenant travaille toujours sur la simulation. Il ne peut pas modifier l’entrepôt réel.</div>
+<h2>Former des formateurs (2 jours)</h2>
+<p>L’onglet <b>Formation de formateurs</b> du mode pédagogique contient un programme clé en main de <b>2 matinées de 08:00 à 12:00 (8 heures)</b> pour former les collègues formateurs et enseignants qui utiliseront l’application avec leurs apprenants. Le même programme existe en <b>fascicule de mise en pratique</b> (PDF et Word) à remettre aux stagiaires.</p>
+<figure><img src="img/p-fdf.jpg"><figcaption>Figure 32 — L’onglet Formation de formateurs : fascicule et enregistrement des missions</figcaption></figure>
+<table><tr><th style="width:12%">Jour</th><th style="width:30%">Partie</th><th>Séquences</th></tr>
+<tr><td><b>Jour 1</b><br>08:00–12:00</td><td>Pratiquer le circuit logistique complet</td><td>Connexion et profils · ressources et adresses de stockage · commande fournisseur et réception avec réserves · stockage et transferts · commande client, préparation et expédition · inventaire.</td></tr>
+<tr><td><b>Jour 2</b><br>08:00–12:00</td><td>Piloter et utiliser l’application pour former</td><td>Pilotage et traçabilité · simulation, comptes et sauvegarde · concevoir une mission · réaliser et évaluer · cours, activités et vidéos · micro-enseignement · QCM final.</td></tr></table>
+<p>Chaque séquence suit la méthode <b>je montre, ils font, on vérifie</b> : un but, des étapes numérotées à réaliser dans l’application, une liste « Je vérifie » à cocher et un conseil d’animation.</p>
+<figure><img src="img/p-fdf-jours.jpg"><figcaption>Figure 33 — Le planning des deux matinées et les consignes de chaque journée en PDF</figcaption></figure>
+<h3>Le fascicule</h3>
+<p>Les boutons <span class="k">Fascicule (PDF)</span> et <span class="k">Fascicule (Word)</span> téléchargent le document complet : présentation, objectifs, planning heure par heure, toutes les séquences pas à pas et sept annexes (comptes de démonstration, grille d’observation du micro-enseignement, auto-positionnement, QCM, corrigé, carnet de bord, feuille d’émargement). La version Word se modifie pour l’adapter à votre groupe. Le bouton <span class="k">Consignes du jour (PDF)</span> imprime la seule journée en cours.</p>
+<h3>Enregistrer les missions</h3>
+<ol class="steps"><li>Créez d’abord un compte au profil <b>Apprenant</b> pour chaque stagiaire (Gestion des utilisateurs).</li>
+<li>Dans l’onglet <b>Formation de formateurs</b>, cliquez sur <span class="k">Enregistrer les missions</span>.</li>
+<li>Choisissez la date du premier jour, cochez les stagiaires (ou toute une classe avec le bouton de la classe), puis cliquez sur <span class="k">Créer les 3 missions</span>.</li></ol>
+<figure><img src="img/p-fdf-modal.jpg"><figcaption>Figure 34 — Choix de la date et des stagiaires</figcaption></figure>
+<p>L’application crée trois missions : <b>Jour 1</b> et <b>Jour 2</b> (consignes complètes, échéance le jour même) et le <b>QCM final</b> de 15 questions (échéance le deuxième jour, corrigé automatiquement).</p>
+<figure><img src="img/p-fdf-missions.jpg"><figcaption>Figure 35 — Les missions créées dans la liste du formateur</figcaption></figure>
+<p>Le stagiaire les retrouve dans <b>Mes missions</b>, travaille en simulation et rend chaque journée le soir. Le formateur les évalue comme les autres missions, avec la grille propre à la formation de formateurs (utiliser les modules, expliquer le circuit, concevoir une mission, évaluer, animer une séance).</p>
+<figure><img src="img/p-fdf-apprenant.jpg"><figcaption>Figure 36 — La mission « Jour 1 » vue par le stagiaire</figcaption></figure>
+<div class="box info"><b class="t">À savoir</b>Si les missions existent déjà, l’onglet le signale avant d’en créer d’autres : vous pouvez enregistrer la formation pour un nouveau groupe sans toucher au précédent.</div>
+<h2>Cours et exercices</h2>
+<p>Le module <b>Cours et exercices</b> (menu Accueil, ouvert à tous les profils) réunit un manuel de logistique, 27 exercices corrigés automatiquement, un assistant IA et les documents partagés par les formateurs. Il a six onglets — dont <b>Activités guidées</b>, présenté plus loin — plus un septième, <b>Ajouter / supprimer</b>, réservé à l’administrateur, au formateur et au responsable de stock.</p>
+<figure><img src="img/c-cours.jpg"><figcaption>Figure 37 — Le module Cours et exercices : les neuf cours</figcaption></figure>
+<h3>Cours</h3>
+<p>Neuf cours de niveau BAC PRO Logistique : réception, stockage et adressage, gestion des stocks, analyse ABC, préparation de commandes, expédition et transport, inventaire, sécurité et PRAP, indicateurs de performance. Chaque cours contient les objectifs, les notions, les formules, un exemple chiffré en FDJ et un encadré « À retenir ».</p>
+<ol class="steps"><li>Cliquez sur la carte d’un cours pour l’ouvrir.</li>
+<li><span class="k">PDF</span> télécharge le cours pour l’imprimer ou le distribuer.</li>
+<li><span class="k">Pratiquer</span> ouvre le module de l’application qui correspond au cours (si votre profil y a accès).</li>
+<li><span class="k">Exercices</span> ouvre directement les exercices de ce cours.</li></ol>
+<figure><img src="img/c-lecon.jpg"><figcaption>Figure 38 — Un cours ouvert : la gestion des stocks</figcaption></figure>
+<div class="box info"><b class="t">À savoir</b>Les cours et les exercices fonctionnent sans internet, y compris dans la version hors ligne sur PC. Les cours ajoutés par un formateur portent la mention « Ajouté par … » sur leur carte.</div>
+<h3>Exercices corrigés</h3>
+<ol class="steps"><li>Choisissez un cours dans la liste, ou laissez « Tous les cours ».</li>
+<li>Répondez aux questions : un nombre (sans l’unité, virgule ou point acceptés) ou un choix dans un QCM.</li>
+<li>Cliquez sur <span class="k">Corriger</span> : chaque réponse est marquée <b>Juste</b> (vert) ou <b>À revoir</b> (rouge), avec la réponse attendue et le corrigé détaillé du calcul. La note sur 20 s’affiche.</li>
+<li>Avec internet, <span class="k">Aide de l’IA</span> donne un indice sur les réponses fausses, sans donner le résultat.</li></ol>
+<figure><img src="img/c-exo.jpg"><figcaption>Figure 39 — Un exercice corrigé : réponses justes en vert, à revoir en rouge</figcaption></figure>
+<p>Les notes sont gardées sur l’appareil de l’utilisateur, avec la moyenne générale. <span class="k">Effacer ma progression</span> remet les notes à zéro. Ces notes ne remplacent pas l’évaluation des missions par le formateur.</p>
+<h3>Assistant IA</h3>
+<ol class="steps"><li>Choisissez ce que vous voulez : cours complet, fiche de révision, exercices corrigés, QCM, étude de cas, sujet type BAC PRO, fiche de séance ou explication d’une notion. L’apprenant dispose de l’explication, de la fiche, des exercices, du QCM et de l’étude de cas.</li>
+<li>Choisissez le thème, le niveau (du CAP à la formation adulte) et la durée. Ajoutez des précisions si besoin.</li>
+<li>Laissez cochée la case <b>Utiliser les articles, prix et emplacements</b> pour que les exemples reprennent les données de l’entrepôt.</li>
+<li>Cliquez sur <span class="k">Rédiger</span> : le texte s’écrit en direct (<span class="k">Arrêter</span> l’interrompt).</li>
+<li>Utilisez <span class="k">Copier</span>, <span class="k">PDF</span>, <span class="k">Corrigé (PDF)</span> ou <span class="k">Enregistrer</span>. Le formateur dispose aussi de <span class="k">Partager avec la classe</span> (voir plus bas).</li></ol>
+<figure><img src="img/c-ia.jpg"><figcaption>Figure 40 — L’assistant IA : une fiche de révision sur le point de commande</figcaption></figure>
+<div class="box warn"><b class="t">Attention</b>L’assistant IA demande internet et peut se tromper. Relisez et vérifiez les calculs avant de distribuer un document.</div>
+<h3>Documents de la classe</h3>
+<p>Le formateur peut mettre un document rédigé par l’assistant à la disposition de ses apprenants.</p>
+<ol class="steps"><li>Sous le document, cliquez sur <span class="k">Partager avec la classe</span>.</li>
+<li>Choisissez les <b>destinataires</b> : tous les apprenants, ou un seul groupe (le groupe est celui indiqué dans la fiche de chaque utilisateur).</li>
+<li>Si le document contient un corrigé, cochez ou non <b>Montrer le corrigé aux apprenants</b>. Pour un sujet type BAC PRO ou une étude de cas, la case est décochée par défaut : le corrigé reste réservé aux formateurs.</li>
+<li>Cliquez sur <span class="k">Partager</span>.</li></ol>
+<figure><img src="img/c-partager.jpg"><figcaption>Figure 41 — Partager un document avec un groupe d’apprenants</figcaption></figure>
+<p>L’onglet <b>Documents de la classe</b> liste les documents partagés. L’apprenant n’y voit que ceux de son groupe et ceux destinés à tous ; il peut les lire, les télécharger en PDF ou les enregistrer dans sa bibliothèque. Le formateur voit en plus le groupe destinataire et si le corrigé est visible. L’auteur du document ou l’administrateur peut le <span class="k">Retirer</span>.</p>
+<figure><img src="img/c-classe.jpg"><figcaption>Figure 42 — Un document partagé, vu par une apprenante</figcaption></figure>
+<div class="box warn"><b class="t">Attention</b>Un corrigé « réservé aux formateurs » est masqué dans l’écran des apprenants, mais il reste enregistré dans la base partagée. Pour une évaluation importante, ne partagez pas le sujet avec son corrigé : distribuez le corrigé à part, en PDF.</div>
+<h3>Ajouter / supprimer</h3>
+<p>Cet onglet permet au formateur d’enrichir le manuel avec ses propres cours et exercices, et de retirer ce qui ne convient pas à sa classe. Le contenu ajouté est visible par tous les utilisateurs dans les onglets <b>Cours</b> et <b>Exercices corrigés</b>.</p>
+<figure><img src="img/c-gerer.jpg"><figcaption>Figure 43 — L’onglet Ajouter / supprimer : un cours intégré retiré</figcaption></figure>
+<p><b>Ajouter un cours à la main</b></p>
+<ol class="steps"><li>Cliquez sur <span class="k">Ajouter un cours</span>.</li>
+<li>Saisissez le <b>titre</b> et, si vous le souhaitez, le <b>module lié</b> : le bouton <span class="k">Pratiquer</span> du cours ouvrira ce module.</li>
+<li>Écrivez le <b>contenu</b>. Mise en forme : <b>## Titre</b> pour une partie, <b>-</b> en début de ligne pour une liste, <b>**mot**</b> pour le gras, <b>| a | b |</b> pour un tableau. Ouvrez <b>Aperçu</b> pour voir le rendu.</li>
+<li>Vous pouvez aussi partir d’un document de <b>Ma bibliothèque</b> (par exemple un cours rédigé par l’assistant IA).</li>
+<li>Cliquez sur <span class="k">Enregistrer</span>.</li></ol>
+<p><b>Ajouter un exercice à la main</b></p>
+<ol class="steps"><li>Cliquez sur <span class="k">Ajouter un exercice</span>, choisissez le cours, puis saisissez un titre (unique) et l’énoncé.</li>
+<li>Pour chaque question, choisissez le type : <b>Calcul</b> (réponse juste, unité, tolérance facultative) ou <b>QCM</b> (un choix par ligne et le numéro du bon choix). Écrivez le corrigé détaillé.</li>
+<li><span class="k">Ajouter une question</span> en ajoute une autre ; <span class="k">Retirer</span> en supprime une.</li>
+<li>Cliquez sur <span class="k">Enregistrer</span> : l’exercice est corrigé automatiquement comme les 27 exercices du manuel.</li></ol>
+<p><b>Importer depuis mon ordinateur</b></p>
+<p>Le bouton <span class="k">Importer depuis mon ordinateur</span> reprend un fichier déjà préparé. Cliquez dans la zone pour choisir le fichier, ou faites-le glisser dedans. Le fichier est lu dans le navigateur : il n’est envoyé nulle part, et l’import fonctionne aussi sans internet.</p>
+<table><tr><th style="width:24%">Format</th><th>Ce qui est repris</th></tr>
+<tr><td>Word (.docx)</td><td>Titre, parties (styles Titre 1, Titre 2…), listes, gras et tableaux.</td></tr>
+<tr><td>LibreOffice (.odt)</td><td>Titre, parties, listes, gras et tableaux.</td></tr>
+<tr><td>Page web (.html)</td><td>Titre, parties, listes, gras et tableaux.</td></tr>
+<tr><td>PDF</td><td>Le texte, les parties et les listes. Les tableaux et le gras ne sont pas conservés ; un PDF scanné (image) ne peut pas être lu.</td></tr>
+<tr><td>Texte (.txt, .md)</td><td>Le texte tel quel.</td></tr></table>
+<ol class="steps"><li><b>Un cours</b> : choisissez « Un cours », puis le fichier. Le formulaire <b>Ajouter un cours</b> s’ouvre déjà rempli : relisez, corrigez si besoin, choisissez le module lié et cliquez sur <span class="k">Enregistrer</span>.</li></ol>
+<figure><img src="img/c-ajcours.jpg"><figcaption>Figure 44 — Un cours importé depuis un fichier Word, prêt à être relu</figcaption></figure>
+<ol class="steps" style="counter-reset:s 1"><li><b>Des exercices</b> : choisissez « Des exercices » et téléchargez le <span class="k">Modèle Word (.docx)</span>. Remplissez-le dans Word en gardant les mots-clés en début de ligne. Un même fichier peut contenir plusieurs exercices.</li>
+<li>Importez le fichier. L’application affiche chaque exercice trouvé, avec <b>Prêt</b> ou <b>À corriger</b> et la raison (par exemple « RÉPONSE manquante »).</li>
+<li>Cliquez sur <span class="k">Enregistrer</span> : seuls les exercices prêts sont ajoutés. Corrigez les autres dans le fichier et importez-le de nouveau.</li></ol>
+<table><tr><th style="width:24%">Mot-clé</th><th>Rôle</th></tr>
+<tr><td>EXERCICE :</td><td>Titre de l’exercice ; commence un nouvel exercice.</td></tr>
+<tr><td>COURS :</td><td>Titre du cours de l’application (sinon, le « cours par défaut » choisi à l’import).</td></tr>
+<tr><td>ÉNONCÉ :</td><td>Situation et données.</td></tr>
+<tr><td>QUESTION :</td><td>Commence une question.</td></tr>
+<tr><td>RÉPONSE :</td><td>Pour un calcul : le nombre puis l’unité (ex. <i>56 cartons</i>, <i>93,3 %</i>).</td></tr>
+<tr><td>TOLÉRANCE :</td><td>Facultatif : écart accepté (ex. <i>0,1</i>).</td></tr>
+<tr><td>- choix (juste)</td><td>Pour un QCM : une ligne par choix ; ajoutez <b>(juste)</b> à la fin du bon choix.</td></tr>
+<tr><td>CORRIGÉ :</td><td>Corrigé détaillé de la question.</td></tr></table>
+<figure><img src="img/c-impexos.jpg"><figcaption>Figure 45 — Import d’un fichier Word : deux exercices prêts, un à corriger</figcaption></figure>
+<p><b>Modifier, supprimer, retirer</b></p>
+<ul><li>Pour un cours ou un exercice <b>ajouté</b>, <span class="k">Modifier</span> et <span class="k">Supprimer</span> sont réservés à son auteur et à l’administrateur. Supprimer un cours supprime aussi les exercices ajoutés à ce cours.</li>
+<li>Le contenu <b>intégré</b> (9 cours, 27 exercices) n’est jamais effacé : <span class="k">Retirer</span> le cache à tous les utilisateurs, <span class="k">Rétablir</span> le remet. Retirer un cours cache aussi ses exercices.</li>
+<li>Chaque action demande une confirmation et est inscrite dans l’historique des opérations.</li></ul>
+<div class="box info"><b class="t">À savoir</b>Les notes des apprenants sont enregistrées sous le titre de l’exercice. Si vous changez le titre d’un exercice déjà travaillé, les anciennes notes ne s’affichent plus.</div>
+<h3>Ma bibliothèque</h3>
+<p>Les documents enregistrés depuis l’assistant apparaissent dans cet onglet (40 au maximum). Cliquez sur une ligne pour le rouvrir, même sans internet ; <span class="k">Supprimer</span> le retire. La bibliothèque est propre à chaque utilisateur et à chaque appareil : pour la rendre visible aux apprenants, utilisez <span class="k">Partager avec la classe</span>.</p>
+<h2>Les activités guidées</h2>
+<p>Les <b>activités guidées</b> se trouvent dans <b>Cours et exercices</b>, onglet <b>Activités guidées</b> (ouvert à tous les profils). Elles proposent des travaux pratiques à réaliser <b>du début à la fin dans l’application</b>. Chaque activité part d’une situation professionnelle au CSFOP-TL, à Balbala. Un panneau de guidage accompagne l’utilisateur étape par étape, et l’application vérifie elle-même que chaque étape est faite.</p>
+<figure><img src="img/a-liste.jpg"><figcaption>Figure 46 — L’onglet Activités guidées de Cours et exercices : au niveau 1, « Premiers pas » est terminée ; le bouton orange en bas rappelle l’activité en cours</figcaption></figure>
+<table><tr><th style="width:15%">Niveau</th><th style="width:27%">Activité</th><th style="width:20%">Public, durée</th><th>Ce que l’on fait</th></tr>
+<tr><td rowspan="2"><b>1 · Découverte</b><br>Je me repère</td><td>Premiers pas dans le WMS</td><td>Apprenant, 2nde / 1re — 20 min</td><td>Se repérer : tableau de bord, fiche article, fournisseur, zones de l’entrepôt, stock. Une question à chaque écran.</td></tr>
+<tr><td>Rentrée : ouvrir les comptes de la classe</td><td>Administrateur — 25 min</td><td>Créer le compte d’une apprenante dans sa classe, vérifier les droits d’accès et les paramètres, contrôler l’historique.</td></tr>
+<tr><td rowspan="3"><b>2 · Application</b><br>J’applique une procédure</td><td>Commande urgente de la Clinique Les Palmiers</td><td>Apprenant, 1re / Terminale — 40 min</td><td>Commande de gants et de gilets, préparation en méthode unitaire, expédition le jour même.</td></tr>
+<tr><td>Inventaire tournant</td><td>Apprenant, 1re / Terminale — 45 min</td><td>Créer l’inventaire, compter, justifier les écarts, calculer un écart. La validation reste au responsable.</td></tr>
+<tr><td>Préparer et suivre une séance de simulation</td><td>Administrateur et formateur — 30 min</td><td>Passer en simulation, créer une mission pour la classe, suivre les activités guidées et les résultats.</td></tr>
+<tr><td rowspan="2"><b>3 · Maîtrise</b><br>Je gère un processus complet</td><td>Le circuit complet de la marchandise</td><td>Apprenant, Terminale — 1 h 30</td><td>Bon de commande à Ethio-Djib Agro Trading, réception de 40 sacs de riz dont 2 déchirés (réserve), rangement, commande de la Supérette Al-Nour Balbala, préparation, expédition avec Trans-Horn Logistique, bon de livraison, tableau de bord.</td></tr>
+<tr><td>Sécuriser les données de l’entrepôt</td><td>Administrateur — 15 min</td><td>Sauvegarde manuelle, export complet, procédure de restauration.</td></tr></table>
+<p>L’apprenant voit les quatre activités du parcours apprenant. L’administrateur voit les deux parcours ; le formateur et le responsable de stock voient le parcours apprenant et la séance de simulation.</p>
+<h3>Les trois niveaux et les fiches à télécharger</h3>
+<p>Les activités sont rangées en <b>trois niveaux de progression</b> : <b>1 · Découverte</b> (se repérer dans le logiciel), <b>2 · Application</b> (appliquer une procédure) et <b>3 · Maîtrise</b> (conduire seul un processus complet). Chaque niveau a sa couleur : vert, bleu, orange. Faites les niveaux dans l’ordre : chacun suppose le précédent.</p>
+<p>Sous le titre de chaque niveau, trois boutons téléchargent les <b>fiches du niveau</b> :</p>
+<figure><img src="img/a-niveaux.jpg"><figcaption>Figure 47 — Un niveau et ses boutons de téléchargement Word, PDF et PowerPoint (vue administrateur, avec le corrigé)</figcaption></figure>
+<table><tr><th style="width:18%">Format</th><th style="width:32%">Pour quoi faire</th><th>Contenu</th></tr>
+<tr><td><span class="k">Word</span></td><td>Modifier les fiches avant de les distribuer (classe, date, consignes).</td><td rowspan="2">Couverture, présentation du niveau (intention, public, prérequis, durée), mode d’emploi dans l’application, barème. Puis une fiche par activité : situation professionnelle, objectifs, compétences, tableau des étapes avec case « Fait », questions à cocher, cadre « Mon résultat » avec visa du formateur. Pour finir, trois travaux « Pour aller plus loin ».</td></tr>
+<tr><td><span class="k">PDF</span></td><td>Imprimer et distribuer tel quel (8 à 9 pages par niveau).</td></tr>
+<tr><td><span class="k">PowerPoint</span></td><td>Présenter le niveau en classe au vidéoprojecteur.</td><td>16 à 18 diapositives : le niveau en bref, les activités, le mode d’emploi, puis pour chaque activité la situation, le déroulement et les questions ; le barème et « Pour aller plus loin ». Les aides des étapes et les bonnes réponses sont dans les <b>notes de l’orateur</b>, jamais sur la diapositive.</td></tr></table>
+<figure><img src="img/a-docs.jpg"><figcaption>Figure 48 — À gauche, une fiche PDF du niveau 3 ; à droite, deux diapositives du niveau 2</figcaption></figure>
+<p>L’administrateur, le formateur et le responsable de stock ont en plus le bouton <span class="k">Corrigé des 3 niveaux (formateur, PDF)</span> : toutes les questions des trois niveaux avec la bonne réponse. Les apprenants ne voient pas ce bouton.</p>
+<div class="box info"><b class="t">À savoir</b>Les lettres A, B, C des fiches papier ne suivent pas toujours l’ordre affiché dans l’application, qui mélange les réponses : la bonne réponse est la même, seule sa lettre change. Utilisez le corrigé pour les fiches papier, et la note de l’application pour le travail fait à l’écran. Les fiches sont aussi dans la version hors ligne.</div>
+<div class="box warn"><b class="t">Attention</b>La version en ligne est publique : le bouton du corrigé est caché aux apprenants, mais une personne qui connaît l’adresse du fichier peut l’ouvrir. Pour une évaluation notée, distribuez plutôt le corrigé sur papier après l’épreuve.</div>
+<h3>Démarrer une activité</h3>
+<ol class="steps"><li>Ouvrez <b>Cours et exercices</b> → onglet <b>Activités guidées</b> et cliquez sur <span class="k">Fiche activité</span> : situation professionnelle, objectifs, compétences mobilisées et liste des étapes.</li>
+<li>Cliquez sur <span class="k">Démarrer l’activité</span>. L’application ouvre le premier module et affiche le panneau de guidage.</li>
+<li>Une activité en cours se reprend à tout moment avec <span class="k">Reprendre</span>, même après une déconnexion.</li></ol>
+<figure><img src="img/a-fiche.jpg"><figcaption>Figure 49 — La fiche activité : situation, objectifs, compétences et déroulement</figcaption></figure>
+<h3>Le panneau de guidage</h3>
+<p>Le panneau reste affiché en bas de l’écran pendant toute l’activité, quel que soit le module ouvert. Il donne l’étape en cours, la consigne et entoure en orange le bouton à utiliser.</p>
+<figure><img src="img/a-panneau.jpg"><figcaption>Figure 50 — Le panneau de guidage : la consigne de l’étape 2, le bouton « Nouvelle réception » entouré</figcaption></figure>
+<table><tr><th style="width:28%">Bouton</th><th>Rôle</th></tr>
+<tr><td><span class="k">Ouvrir le module</span></td><td>Ouvre l’écran où se fait l’étape.</td></tr>
+<tr><td><span class="k">Vérifier</span></td><td>Contrôle tout de suite l’étape. La vérification se fait aussi toute seule toutes les deux secondes.</td></tr>
+<tr><td><span class="k">Indice</span></td><td>Affiche une aide. Chaque indice retire 0,5 point.</td></tr>
+<tr><td><span class="k">–</span> et <span class="k">✕</span></td><td>Réduire le panneau en une pastille (on le rouvre d’un clic) ; abandonner l’activité.</td></tr></table>
+<p>L’application contrôle ce qui a réellement été enregistré : le bon de commande émis, la réception validée et liée à ce bon, le transfert, la commande client, la préparation et l’expédition validées, le compte créé, l’action inscrite dans l’historique… Quand l’étape est faite, le panneau passe au vert et indique le numéro du document produit. Cliquez sur <span class="k">Étape suivante</span>.</p>
+<figure><img src="img/a-reussi.jpg"><figcaption>Figure 51 — Étape réussie : le bon de commande BC-S2026-0010 est émis</figcaption></figure>
+<p>Certaines étapes se terminent par une question à choix multiple sur l’écran ouvert : choisissez la réponse, puis <span class="k">Vérifier</span>. Une mauvaise réponse compte comme un indice.</p>
+<div class="box info"><b class="t">À savoir</b>Quand un formulaire est ouvert, le panneau passe derrière lui pour ne rien cacher : la vérification continue, et le bouton <span class="k">Étape suivante</span> redevient cliquable dès que vous fermez la fenêtre. Sur téléphone, le panneau se réduit en pastille quand vous ouvrez le module et se rouvre quand l’étape est réussie.</div>
+<div class="box warn"><b class="t">Attention</b>Les activités logistiques se font sur les <b>données de simulation</b>. Si l’administrateur ou le formateur est sur l’entrepôt réel, le panneau affiche <span class="k">Passer en simulation</span> et la vérification attend.</div>
+<h3>Le bilan et la note</h3>
+<p>Après la dernière étape, <span class="k">Passer au bilan</span> ouvre deux à quatre questions de réflexion. La note sur 20 se calcule ainsi :</p>
+<ul><li><b>12 points</b> pour les étapes réalisées. Une étape faite sans respecter la consigne (par exemple une réception validée sans réserve alors que 2 sacs étaient déchirés) est validée pour ne pas bloquer l’apprenant, mais compte un demi-point de moins et apparaît dans « Points à améliorer » ;</li>
+<li><b>8 points</b> pour les questions de bilan ;</li>
+<li><b>moins 0,5 point</b> par indice ou mauvaise réponse, 4 points au maximum.</li></ul>
+<figure><img src="img/a-resultat.jpg"><figcaption>Figure 52 — Le résultat d’une activité : note, bilan et indices</figcaption></figure>
+<h3>Suivi de la classe</h3>
+<p>L’administrateur, le formateur et le responsable de stock disposent de l’onglet <b>Suivi de la classe</b> : activités en cours et terminées, note moyenne, et pour chaque personne l’activité, l’avancement, les indices utilisés, la note et l’heure de la dernière action. Le filtre <b>Groupe / classe</b> limite la liste à une classe.</p>
+<figure><img src="img/a-suivi.jpg"><figcaption>Figure 53 — Le suivi de la classe</figcaption></figure>
+<div class="box tip"><b class="t">Conseil au formateur</b>Suivez les niveaux : le niveau 1 en début d’année, le niveau 2 au fil des séquences, puis le niveau 3 (« Le circuit complet ») sur une séance de deux heures. Distribuez la fiche PDF du niveau au début de la séance : l’apprenant coche les étapes et note son résultat. Projetez le suivi de la classe pendant la séance : vous voyez qui bloque et à quelle étape.</div>
+<h2>Les vidéos pédagogiques</h2>
+<p>Le module <b>Vidéos pédagogiques</b> (menu D. Administration, ouvert à tous les profils) est organisé en trois onglets : <b>Capsules</b> (16 capsules courtes, environ 30 minutes au total, avec voix off en français, sous-titres et vrais écrans de l’application), <b>Agent IA — créer une vidéo</b> et <b>Mes scripts vidéo</b>.</p>
+<figure><img src="img/m-videos.jpg"><figcaption>Figure 54 — Le module Vidéos pédagogiques</figcaption></figure>
+<table><tr><th style="width:16%">Capsules</th><th style="width:30%">Thème</th><th>Contenu</th></tr>
+<tr><td>A</td><td>Qui commence ? Quel document ?</td><td>L’administrateur prépare l’application, puis chaque partie prenante intervient avec son document (BC, BR, FC, FR, CC, BP, BL, inventaire).</td></tr>
+<tr><td>B à F</td><td>Un métier par capsule</td><td>Responsable de stock, agent de réception, cariste et manutentionnaire, préparateur, agent d’expédition : <i>je reçois, je fais, je produis, je transmets</i>.</td></tr>
+<tr><td>0 à 9</td><td>Le parcours complet</td><td>Le circuit logistique, démarrer la journée, piloter et commander, réceptionner, stocker, préparer, expédier, inventorier, apprendre avec l’application, synthèse.</td></tr></table>
+<ol class="steps"><li>Cliquez sur une capsule dans la liste : elle démarre dans le lecteur.</li>
+<li>Utilisez <span class="k">‹ Précédente</span> et <span class="k">Suivante ›</span>, ou laissez la lecture enchaîner automatiquement.</li>
+<li><span class="k">Télécharger</span> enregistre la capsule sur l’ordinateur, pour une projection en classe sans connexion.</li></ol>
+<div class="box tip"><b class="t">Conseil au formateur</b>Arrêtez la vidéo sur l’écran <b>PAUSE RÉFLEXION</b> pour faire débattre le groupe, puis reprenez la lecture pour la correction.</div>
+<h2>Créer une vidéo avec l’agent IA</h2>
+<p>L’onglet <b>Agent IA — créer une vidéo</b> est un studio : l’agent transforme un sujet ou votre propre script en vidéo pédagogique, scène par scène. Lorsque l’application est ouverte dans Claude avec internet, c’est l’IA Claude qui rédige. Sans internet, un <b>modèle local</b> rédige le script à partir des fiches métier de l’application ; le badge en haut de l’onglet indique lequel est actif.</p>
+<figure><img src="img/m-studio.jpg"><figcaption>Figure 55 — L’agent IA vidéo : l’agent écrit le script</figcaption></figure>
+<p><b>Étape 1 — Le script.</b> Choisissez votre point de départ :</p>
+<ul><li><b>L’agent écrit le script</b> : choisissez le sujet (circuit logistique, commande fournisseur, réception, stockage, préparation, expédition, inventaire, sécurité du cariste, ou sujet libre), le format (situation professionnelle à Djibouti, tutoriel de l’application, portrait métier, révision express), la partie prenante à mettre en avant, le public et la durée (1 à 5 minutes). Ajoutez des précisions si besoin, puis <span class="k">Créer le script vidéo</span>.</li>
+<li><b>J’ai déjà mon script</b> : collez votre texte ou importez un fichier .txt ou .md, puis <span class="k">Découper en scènes</span>. Les repères « Scène 1 : … », « ÉCRAN : … » et « VOIX OFF : … » sont reconnus.</li></ul>
+<figure><img src="img/m-studio-script.jpg"><figcaption>Figure 56 — Partir de son propre script</figcaption></figure>
+<p><b>Étape 2 — Le storyboard.</b> Le script apparaît sous forme de scènes. Chaque scène a un type, un titre, le texte à l’écran, la voix off et une durée (calculée automatiquement si la case est vide). L’aperçu à droite se met à jour à chaque modification.</p>
+<figure><img src="img/m-studio-editeur.jpg"><figcaption>Figure 57 — Le storyboard et l’aperçu de la scène « Dans l’application »</figcaption></figure>
+<table><tr><th style="width:28%">Type de scène</th><th>Ce qui s’affiche</th></tr>
+<tr><td>Titre / Fin</td><td>Écran bleu marine avec le logo, le titre et le public.</td></tr>
+<tr><td>Explication, Étapes</td><td>Points numérotés qui apparaissent un à un.</td></tr>
+<tr><td>Dans l’application</td><td>Maquette de CSFOP-TL STOCK : le module et les clics successifs, avec le curseur.</td></tr>
+<tr><td>Chiffres clés</td><td>Grandes valeurs (une ligne « valeur | libellé » par chiffre).</td></tr>
+<tr><td>Pause réflexion</td><td>Écran orange avec la question à débattre.</td></tr>
+<tr><td>Question (QCM)</td><td>Trois propositions ; la bonne réponse s’affiche en vert à la fin de la scène.</td></tr>
+<tr><td>À retenir</td><td>Liste cochée des idées essentielles.</td></tr></table>
+<figure><img src="img/m-studio-scenes.jpg"><figcaption>Figure 58 — Six scènes produites par l’agent : titre, méthode, application, chiffres, pause, QCM</figcaption></figure>
+<p>Les boutons ↑ ↓ déplacent une scène ; les autres la dupliquent ou la suppriment ; <span class="k">+ Ajouter une scène</span> en insère une nouvelle. Avec l’IA connectée, la zone <b>Demander une modification à l’agent</b> accepte des consignes comme « ajoute un QCM », « simplifie pour des CAP » ou « raccourcis à 1 minute ».</p>
+<p><b>Étape 3 — La vidéo.</b></p>
+<ol class="steps"><li><span class="k">Aperçu commenté</span> joue la vidéo avec une voix de synthèse française ; <span class="k">Arrêter</span> l’interrompt.</li>
+<li>Choisissez le son : <b>Sans voix</b> (sous-titres incrustés) ou <b>Ma voix au micro</b> : un prompteur affiche sous l’aperçu le texte de chaque scène à lire.</li>
+<li><span class="k">Créer la vidéo</span> : après un compte à rebours, la vidéo est filmée en temps réel (format 1280 × 720, MP4 ou WebM selon le navigateur), puis proposée au téléchargement.</li>
+<li><span class="k">Script PDF</span> produit le tableau minuté des scènes pour le tournage ; <span class="k">Sous-titres (.vtt)</span> le fichier de sous-titres à joindre à la vidéo.</li>
+<li><span class="k">Enregistrer le script</span> le range dans l’onglet <b>Mes scripts vidéo</b>, d’où il peut être rouvert et modifié.</li></ol>
+<div class="box tip"><b class="t">Conseil au formateur</b>Relisez toujours le script de l’agent avant de tourner. Pendant l’enregistrement, gardez l’onglet ouvert au premier plan : la vidéo dure exactement le temps affiché. La voix de synthèse ne sert qu’à l’aperçu ; pour une vidéo parlée, choisissez « Ma voix au micro ».</div>
+
+<!-- ============ 9 ============ -->
+<h1 class="ch" data-toc="9" data-sub="Gérer les utilisateurs;Changer un mot de passe;Chronométrage et point actif;Droits d’accès;Paramètres;Historique des opérations;Sauvegarde et restauration;Avec ou sans internet"><span class="n">Chapitre 9</span>Administration</h1>
+<p class="intro">Ce chapitre s’adresse à l’administrateur. Il décrit les comptes, les droits, les paramètres, le journal et les sauvegardes.</p>
+<h2>Gérer les utilisateurs</h2>
+<figure><img src="img/m-utilisateurs.jpg"><figcaption>Figure 59 — La gestion des utilisateurs</figcaption></figure>
+<ol class="steps"><li>Cliquez sur <span class="k">+ Nouvel utilisateur</span>.</li>
+<li>Saisissez l’identifiant, le nom, le profil et, pour un apprenant, sa classe (exemple : « 1re BAC PRO Logistique A »).</li>
+<li>Saisissez un mot de passe ou cliquez sur <span class="k">Générer</span>, puis <span class="k">Enregistrer</span>. Le mot de passe s’affiche une dernière fois : remettez-le en main propre. Il est définitif jusqu’à ce que vous le changiez.</li></ol>
+<p>Pour désactiver un compte (départ, fin de formation), ouvrez la fiche et décochez <b>Actif</b>. Le compte et son historique sont conservés.</p>
+<h3>Supprimer un utilisateur</h3>
+<figure><img src="img/10-supprimer.jpg"><figcaption>Figure 60 — Suppression d’un utilisateur, avec confirmation</figcaption></figure>
+<ol class="steps"><li>Cliquez sur le bouton rouge <span class="k">Supprimer</span> au bout de la ligne de l’utilisateur (ou dans sa fiche).</li>
+<li>Lisez le message de confirmation, puis cliquez sur <span class="k">Supprimer</span>.</li></ol>
+<div class="box rule"><b class="t">Règle de gestion</b>La suppression est définitive : la personne ne peut plus se connecter. L’historique de ses opérations est conservé. Vous ne pouvez supprimer ni votre propre compte, ni le dernier administrateur actif. Pour une absence temporaire, préférez décocher <b>Actif</b>.</div>
+<h2>Changer un mot de passe</h2>
+<p>L’administrateur est <b>le seul</b> à pouvoir changer les mots de passe : les autres utilisateurs n’ont plus de bouton pour modifier le leur, et aucun changement ne leur est demandé à la connexion. Chaque ligne de la liste des utilisateurs a un bouton <span class="k">Mot de passe</span> ; la colonne <b>Mot de passe changé</b> indique la date du dernier changement.</p>
+<figure><img src="img/m-mdp.jpg"><figcaption>Figure 61 — Changer le mot de passe d’un utilisateur</figcaption></figure>
+<ol class="steps"><li>Cliquez sur <span class="k">Mot de passe</span> au bout de la ligne (ou sur <span class="k">Changer le mot de passe</span> dans la fiche de l’utilisateur).</li>
+<li>Saisissez le nouveau mot de passe et sa confirmation (6 caractères minimum), ou cliquez sur <span class="k">Générer un mot de passe</span> pour en obtenir un du type <code>Abcd-1234-Ef5</code>.</li>
+<li>Cliquez sur <span class="k">Enregistrer le mot de passe</span>. Il s’affiche une dernière fois, avec un bouton <span class="k">Copier</span> : remettez-le en main propre. L’ancien mot de passe ne fonctionne plus.</li></ol>
+<p>Les demandes « Mot de passe oublié » apparaissent dans les alertes et en haut de <b>Gestion des utilisateurs</b>. Après avoir vérifié l’identité de la personne, cliquez sur <span class="k">Changer le mot de passe</span> sur la ligne de la demande : la même fenêtre s’ouvre, et la demande est classée « traitée » une fois le mot de passe enregistré.</p>
+<div class="box rule"><b class="t">Règle de gestion</b>Chaque changement est inscrit dans l’Historique des opérations (« Changement de mot de passe par l’administrateur »), avec l’identifiant concerné.</div>
+<div class="box warn"><b class="t">Attention</b>Ne communiquez jamais un mot de passe par un canal public. Les mots de passe sont chiffrés : même l’administrateur ne peut pas lire un mot de passe existant, il ne peut qu’en attribuer un nouveau.</div>
+<h2>Chronométrage et point actif</h2>
+<p>Le chronométrage et le point actif se trouvent dans <b>Gestion des utilisateurs</b> (menu <i>D. Administration</i>), <b>réservé à l’administrateur</b>. La page a quatre onglets : <b>Utilisateurs</b>, <b>Point actif des utilisateurs</b>, <b>Opérations chronométrées</b> et <b>Temps moyens</b>. Les opérations de tous les utilisateurs sont chronométrées automatiquement, quel que soit leur profil ; seul l’administrateur consulte les résultats.</p>
+<h3>Le chronométrage automatique</h3>
+<p>Dès qu’un formulaire d’opération s’ouvre, un compteur bleu apparaît en haut à droite de la fenêtre. Il s’arrête tout seul quand l’opération est enregistrée, validée, refusée ou annulée. La durée est alors notée au nom de l’utilisateur, et un message confirme le temps mesuré.</p>
+<figure><img src="img/c-form.jpg"><figcaption>Figure 62 — Le compteur automatique en haut d’une fenêtre de réception</figcaption></figure>
+<table style="break-inside:avoid"><tr><th style="width:34%">Opération chronométrée</th><th>Début → fin du chronomètre</th></tr>
+<tr><td>Réception des marchandises</td><td>Ouverture de la réception → enregistrement, validation ou refus de la livraison.</td></tr>
+<tr><td>Rangement / transfert</td><td>Ouverture du formulaire de transfert → transfert enregistré.</td></tr>
+<tr><td>Bon de commande fournisseur</td><td>Ouverture du bon → enregistrement ou envoi.</td></tr>
+<tr><td>Saisie de commande client</td><td>Ouverture de la commande → commande enregistrée.</td></tr>
+<tr><td>Lancement et préparation de commandes</td><td>Choix de la méthode → liste de préparation créée, puis prélèvement → validation de la préparation.</td></tr>
+<tr><td>Expédition</td><td>Ouverture de l’expédition → départ validé (bon de livraison).</td></tr>
+<tr><td>Inventaire</td><td>Ouverture de l’inventaire → création, puis comptage → validation.</td></tr>
+<tr><td>Fiche de réserves</td><td>Ouverture de la fiche → fiche enregistrée.</td></tr></table>
+<p>Chaque mesure reçoit une <b>issue</b> : <i>validée</i>, <i>enregistrée</i>, <i>refusée</i>, <i>annulée</i> ou <i>interrompue</i> (fenêtre fermée sans enregistrer). Une fenêtre ouverte moins de 5 secondes n’est pas comptée : c’est une simple consultation. Quand une opération se fait en plusieurs fois (une réception enregistrée « en attente » puis validée plus tard), les durées s’additionnent : la colonne <b>Durée</b> des listes de réceptions, préparations, expéditions et inventaires affiche le temps total passé sur le document.</p>
+<h3>Le point actif des utilisateurs</h3>
+<figure><img src="img/c-point.jpg"><figcaption>Figure 63 — L’onglet Point actif des utilisateurs, dans Gestion des utilisateurs : une fiche par utilisateur, avec l’opération en cours</figcaption></figure>
+<p>En haut, quatre chiffres résument la journée : utilisateurs en ligne, utilisateurs en opération, opérations chronométrées et temps de travail mesuré. Dessous, chaque utilisateur a sa fiche : son statut, l’opération en cours avec son compteur qui tourne, le nombre d’opérations du jour, le temps mesuré, la durée moyenne, la durée de connexion et la dernière opération. L’écran s’actualise seul toutes les 15 secondes.</p>
+<table><tr><th style="width:24%">Statut</th><th>Signification</th></tr>
+<tr><td>En opération (bleu)</td><td>L’utilisateur a une fenêtre d’opération ouverte : l’opération et son compteur s’affichent.</td></tr>
+<tr><td>En ligne (vert)</td><td>Connecté et actif dans les 3 dernières minutes.</td></tr>
+<tr><td>Inactif (orange)</td><td>Connecté, mais sans activité depuis plus de 3 minutes.</td></tr>
+<tr><td>Hors ligne (gris)</td><td>Déconnecté ou sans signe de vie depuis 15 minutes ; la fiche indique depuis quand.</td></tr></table>
+<p>Cliquez sur une fiche pour ouvrir le <b>point détaillé</b> de l’utilisateur : chiffres du jour et des 7 derniers jours, temps par opération (moyenne, plus rapide, plus lente) et dernières opérations. Le bouton <span class="k">Point d’activité (PDF)</span> télécharge ce bilan, prêt à imprimer ou à joindre à une évaluation.</p>
+<figure><img src="img/c-fiche.jpg"><figcaption>Figure 64 — Le point détaillé d’un préparateur et son export PDF</figcaption></figure>
+<h3>Opérations chronométrées et temps moyens</h3>
+<p>L’onglet <b>Opérations chronométrées</b> liste toutes les mesures (début, fin, utilisateur, opération, référence, durée, issue), avec des filtres par période, utilisateur et opération. L’onglet <b>Temps moyens</b> trace une barre par opération et un tableau nombre / moyenne / plus rapide / plus lente / total, puis compare les utilisateurs entre eux. Le bouton <span class="k">Exporter (CSV)</span> ouvre les données dans Excel.</p>
+<figure><img src="img/c-stats.jpg"><figcaption>Figure 65 — Les temps moyens par opération</figcaption></figure>
+<div class="box info"><b class="t">Réel et simulation séparés</b>Les mesures faites en <b>Simulation</b> sont gardées à part de celles de l’<b>entrepôt réel</b> : basculez de mode pour voir les temps des apprenants. Le statut en ligne, lui, est commun aux deux modes.</div>
+<div class="box tip"><b class="t">Exploitation pédagogique</b>Faites réaliser la même réception par plusieurs apprenants, puis comparez leurs temps dans <b>Temps moyens</b>. Calculez la productivité (lignes traitées par heure), discutez des écarts avec la moyenne du groupe et fixez un temps de référence. Le PDF du point d’activité sert de trace pour l’évaluation : le formateur le demande à l’administrateur, qui peut aussi lui transmettre l’export CSV.</div>
+<div class="box warn"><b class="t">À savoir</b>Le chronomètre mesure le temps passé dans l’application, pas le travail physique hors écran (déchargement, déplacement du chariot). Les statuts en ligne ont besoin d’internet : en cas de coupure, l’utilisateur apparaît « Hors ligne » jusqu’au retour de la connexion.</div>
+<h2>Droits d’accès</h2>
+<figure><img src="img/m-droits.jpg"><figcaption>Figure 66 — Le tableau des droits d’accès par profil</figcaption></figure>
+<p>Cochez les modules accessibles à chaque profil, puis <span class="k">Enregistrer</span>. <span class="k">Rétablir les droits par défaut</span> revient au réglage d’origine. L’administrateur garde toujours accès à tout.</p>
+<h2>Paramètres</h2>
+<figure><img src="img/m-parametres.jpg"><figcaption>Figure 67 — Les paramètres de l’application</figcaption></figure>
+<p>Les paramètres contiennent l’identité du centre reprise sur tous les documents (nom, sigle, adresse, téléphone, courriel, responsable de stock), le délai d’alerte « commande non préparée », le délai d’approvisionnement fournisseur, le nombre de sauvegardes automatiques conservées et l’affichage des comptes de démonstration sur la page de connexion.</p>
+<div class="box warn"><b class="t">Attention</b>En utilisation réelle, laissez décochée l’option « Afficher les comptes de démonstration sur la page de connexion ». La démonstration reste accessible par le bouton « Ouvrir la démonstration », sans risque pour la base réelle.</div>
+<h2>Historique des opérations</h2>
+<figure><img src="img/m-historique.jpg"><figcaption>Figure 68 — L’historique des opérations</figcaption></figure>
+<p>Toutes les actions sont enregistrées : date, utilisateur, profil, module, action et détail. Filtrez par utilisateur, module ou période, puis exportez avec <span class="k">Exporter (CSV)</span>.</p>
+<h2>Sauvegarde et restauration</h2>
+<figure><img src="img/m-sauvegarde.jpg"><figcaption>Figure 69 — Le module Sauvegarde et restauration</figcaption></figure>
+<ul><li><b>Sauvegarde automatique</b> : une copie par jour, à la première connexion d’un administrateur (les 5 dernières sont gardées).</li>
+<li><b>Export complet</b> : <span class="k">Télécharger la sauvegarde</span> crée un fichier à conserver sur une clé USB ou un disque.</li>
+<li><b>Restauration</b> : choisissez un fichier ou une sauvegarde automatique, puis les parties à restaurer (entrepôt réel, simulation, utilisateurs).</li></ul>
+<div class="box tip"><b class="t">Bonne pratique</b>Téléchargez une sauvegarde complète chaque semaine et avant chaque inventaire général.</div>
+<h2>Avec ou sans internet</h2>
+<p>CSFOP-TL STOCK fonctionne de deux façons : <b>en ligne</b>, avec la base partagée du centre, et <b>hors ligne</b>, sur un PC sans connexion. Les deux versions s’échangent leurs données par un fichier de synchronisation.</p>
+<h3>Le voyant de connexion</h3>
+<figure><img src="img/11-voyants.jpg"><figcaption>Figure 70 — Les trois états du voyant, en haut de l’écran</figcaption></figure>
+<h3>Pendant une coupure d’internet</h3>
+<ul><li>Continuez à travailler normalement : réceptions, rangements, préparations, expéditions, inventaires.</li>
+<li>Chaque saisie est gardée sur l’appareil. Le voyant indique le nombre de saisies en attente (exemple : <b>Hors ligne · 2</b>).</li>
+<li>Au retour d’internet, les saisies sont envoyées automatiquement, dans l’ordre, à la base du centre. Un message confirme l’envoi. Un clic sur le voyant force l’envoi.</li></ul>
+<div class="box warn"><b class="t">Attention</b>Ne fermez pas l’application et ne videz pas l’historique du navigateur tant que des saisies sont en attente. La page doit avoir été ouverte au moins une fois avec internet sur cet appareil.</div>
+<h3>La version hors ligne sur un PC</h3>
+<p>Pour un PC qui n’a jamais internet (magasin, salle de formation), utilisez la version hors ligne.</p>
+<ol class="steps"><li>Avec internet, connectez-vous en administrateur et ouvrez <b>Sauvegarde et restauration</b>.</li>
+<li>Dans la carte <b>Avec ou sans internet</b>, cliquez sur <span class="k">Télécharger la version hors ligne</span>. Laissez cochée la case <b>Inclure les données actuelles du centre</b> pour retrouver les comptes et le stock.</li>
+<li>Copiez le fichier <code>.zip</code> sur le PC (clé USB), faites un clic droit puis <b>Extraire tout</b>.</li>
+<li>Ouvrez le fichier <b>index.html</b> avec Google Chrome, Microsoft Edge ou Firefox, puis connectez-vous avec votre identifiant habituel.</li></ol>
+<figure><img src="img/13-hl-premier.jpg"><figcaption>Figure 71 — Premier lancement d’une version hors ligne sans données : importer le fichier du centre</figcaption></figure>
+<p>Si la version hors ligne a été préparée sans données, le premier écran propose d’importer le fichier <b>Exporter pour synchronisation</b> de la version en ligne (encadré « Vous avez un fichier du centre ? »).</p>
+<div class="box info"><b class="t">À savoir</b>Les données de la version hors ligne sont enregistrées dans le navigateur de ce PC : utilisez toujours le même PC et le même navigateur. L’assistant IA ne fonctionne pas sans internet ; tous les autres modules, les documents PDF et les vidéos (version complète) fonctionnent.</div>
+<h3>Synchroniser les deux versions</h3>
+<figure><img src="img/12-hl-carte.jpg"><figcaption>Figure 72 — La carte « Avec ou sans internet » du module Sauvegarde</figcaption></figure>
+<ol class="steps"><li>Dans la version où vous avez travaillé, cliquez sur <span class="k">Exporter pour synchronisation</span> : un fichier <code>.json</code> est créé.</li>
+<li>Dans l’autre version, choisissez ce fichier, cochez les parties à fusionner (entrepôt réel, simulation, utilisateurs et paramètres), puis cliquez sur <span class="k">Fusionner</span>.</li>
+<li>Un message indique le nombre de fiches ajoutées, mises à jour et supprimées.</li></ol>
+<div class="box rule"><b class="t">Règle de gestion</b>Pour chaque fiche, la version la plus récente l’emporte. Rien n’est effacé, sauf les suppressions faites de l’autre côté. Si un même article a été manipulé dans les deux versions pendant la coupure, faites un inventaire de cet article après la fusion.</div>
+<div class="box warn"><b class="t">Confidentialité</b>La version hors ligne et le fichier de synchronisation contiennent les données du centre et les comptes (mots de passe chiffrés). Gardez la clé USB en lieu sûr et supprimez les anciens fichiers.</div>
+
+<!-- ============ 10 ============ -->
+<h1 class="ch" data-toc="10" data-sub="Les règles du stock;Les règles des documents"><span class="n">Chapitre 10</span>Les règles de gestion</h1>
+<p class="intro">L’application applique automatiquement les règles suivantes. Elles garantissent un stock juste et une traçabilité complète.</p>
+<h2>Les règles du stock</h2>
+<table><tr><th style="width:30%">Opération</th><th>Effet</th></tr>
+<tr><td>Réception validée</td><td>Le stock physique et disponible augmente de la quantité acceptée.</td></tr>
+<tr><td>Transfert</td><td>Le stock change d’emplacement ; le stock global ne change pas.</td></tr>
+<tr><td>Préparation validée</td><td>Les quantités sont réservées : disponible = physique − réservé.</td></tr>
+<tr><td>Expédition validée</td><td>Le stock physique diminue et la réservation est levée. Refusée si le stock est insuffisant.</td></tr>
+<tr><td>Inventaire validé</td><td>Le stock théorique est remplacé par le stock compté ; chaque écart a un motif.</td></tr></table>
+<h2>Les règles des documents</h2>
+<ul><li>Chaque document a un numéro unique, attribué automatiquement et jamais réutilisé.</li>
+<li>Un document validé ne se supprime pas : il s’annule avec un motif.</li>
+<li>Tous les mouvements de stock sont historisés avec l’utilisateur, la date et l’heure.</li>
+<li>Les documents de la simulation portent la mention « SIMULATION ».</li>
+<li>Les saisies faites pendant une coupure d’internet sont envoyées dans leur ordre d’origine au retour de la connexion.</li>
+<li>Lors d’une synchronisation entre versions, la fiche modifiée le plus récemment est conservée.</li></ul>
+<h3>Formules utiles</h3>
+<table><tr><th style="width:36%">Indicateur</th><th>Formule</th></tr>
+<tr><td>Stock disponible</td><td>Stock physique − stock réservé</td></tr>
+<tr><td>Valeur du stock</td><td>Σ (quantité × prix unitaire) en FDJ</td></tr>
+<tr><td>Taux de conformité réception</td><td>Lignes conformes ÷ lignes reçues × 100</td></tr>
+<tr><td>Taux de fiabilité inventaire</td><td>Lignes sans écart ÷ lignes comptées × 100</td></tr>
+<tr><td>Rotation</td><td>Sorties de la période ÷ stock moyen</td></tr>
+<tr><td>Couverture (jours)</td><td>Stock ÷ consommation moyenne par jour</td></tr>
+<tr><td>Point de commande</td><td>Consommation par jour × délai d’approvisionnement + stock minimum</td></tr></table>
+
+<!-- ============ 11 ============ -->
+<h1 class="ch" data-toc="11" data-sub="Une fiche par profil"><span class="n">Chapitre 11</span>Fiches mémo par profil</h1>
+<p class="intro">Une fiche courte par poste de travail, à imprimer et à afficher.</p>
+<div class="memo"><h3><span>Agent de réception</span> Réceptionner une livraison</h3>
+<ol><li>Réception → onglet « À réceptionner » → <b>Réceptionner</b> le bon attendu.</li><li>Compter : quantité livrée, quantité acceptée, état, emplacement.</li><li>Cocher les contrôles ; écrire les réserves (et sur le document du transporteur).</li><li><b>Valider</b> → BR, FC et FR générés. Imprimer et faire signer.</li></ol></div>
+<div class="memo"><h3><span>Cariste</span> Ranger et transférer</h3>
+<ol><li>Stockage → « Plan de l’entrepôt » pour voir la place libre.</li><li><b>+ Nouveau transfert</b> : article, départ, arrivée, quantité.</li><li>Déplacer physiquement la palette, puis valider.</li><li>Inventaire : compter et saisir la quantité physique.</li></ol></div>
+<div class="memo"><h3><span>Préparateur</span> Préparer une commande</h3>
+<ol><li>Préparation → onglet « Préparations » → ouvrir le bon qui vous est affecté.</li><li>Suivre l’ordre des emplacements de la liste.</li><li>Saisir les quantités prélevées et signaler toute anomalie.</li><li>Déposer au quai indiqué → <b>Contrôler et valider</b>.</li></ol></div>
+<div class="memo"><h3><span>Agent d’expédition</span> Expédier</h3>
+<ol><li>Expédition → « Commandes préparées » → cocher les commandes d’un même client.</li><li><b>Expédier la sélection</b> ; cocher les contrôles, colis, palettes, poids.</li><li>Transporteur, immatriculation, chauffeur, heure de départ.</li><li>Confirmer → imprimer le BL en 3 exemplaires et le faire signer.</li></ol></div>
+<div class="memo"><h3><span>Manutentionnaire</span> Aider aux opérations</h3>
+<ol><li>Décharger, compter et signaler toute casse à l’agent de réception.</li><li>Aider au rangement et à la préparation sur les instructions reçues.</li><li>Participer aux comptages d’inventaire.</li></ol></div>
+<div class="memo"><h3><span>Responsable de stock</span> Piloter</h3>
+<ol><li>Chaque matin : cloche des alertes et tableau de bord.</li><li>Temps de l’équipe : demander à l’administrateur le point actif et les temps moyens (PDF ou CSV).</li><li>Émettre les bons de commande des articles « à commander » (analyse ABC).</li><li>Valider les inventaires et justifier les écarts ; annuler un document avec motif si besoin.</li></ol></div>
+<div class="memo"><h3><span>Formateur</span> Conduire une séance</h3>
+<ol><li>Basculer en Simulation ; recharger la démo si besoin.</li><li>Mode pédagogique → Créer un exercice (ou Sujet BAC PRO / QCM IA) → attribuer à la classe.</li><li>Cours et exercices → Assistant IA : cours, fiche de séance ou exercices sur mesure → <b>Partager avec la classe</b> ; ou <b>Ajouter / supprimer</b> → importer ses cours et exercices depuis Word.</li><li>Suivre les rendus → <b>Évaluer</b> : note, compétences, appréciation.</li><li>Cours et exercices → Activités guidées → fiches du niveau en <b>Word, PDF ou PowerPoint</b> et corrigé ; <b>Suivi de la classe</b> : qui avance, qui bloque, notes.</li><li>Temps des apprenants (en Simulation) : demander à l’administrateur leur point d’activité en PDF pour comparer les temps.</li></ol></div>
+<div class="memo"><h3><span>Formateur</span> Créer une vidéo avec l’agent IA</h3>
+<ol><li>Vidéos pédagogiques → onglet <b>Agent IA — créer une vidéo</b>.</li><li>Choisir sujet, format, public et durée (ou coller son script) → <b>Créer le script vidéo</b>.</li><li>Relire et corriger les scènes ; lancer l’<b>Aperçu commenté</b>.</li><li><b>Créer la vidéo</b> (sans voix ou voix au micro) → télécharger, avec le <b>Script PDF</b> et les sous-titres.</li></ol></div>
+<div class="memo"><h3><span>Apprenant</span> Réaliser une mission</h3>
+<ol><li>Mes missions → lire les consignes.</li><li>Réaliser l’opération dans le module indiqué.</li><li>Revenir dans Mes missions → <b>Rendre la mission</b>.</li><li>S’entraîner : Cours et exercices → Activités guidées → niveau 1, puis 2, puis 3 → <b>Commencer</b>, suivre le panneau de guidage jusqu’au bilan ; télécharger la fiche PDF du niveau.</li><li>Réviser : Cours et exercices → lire le cours, faire les exercices, ouvrir les <b>Documents de la classe</b>.</li></ol></div>
+<div class="memo"><h3><span>Administrateur</span> Tenir l’application</h3>
+<ol><li>Créer les comptes en début d’année et désactiver les sortants.</li><li>Traiter les demandes de mot de passe oublié et changer les mots de passe (vous seul pouvez le faire).</li><li>Suivre l’équipe : Gestion des utilisateurs → Point actif, Opérations chronométrées, Temps moyens.</li><li>Télécharger une sauvegarde chaque semaine.</li><li>Prise en main : faire les trois activités guidées du parcours administrateur.</li></ol></div>
+
+<!-- ============ 12 ============ -->
+<h1 class="ch" data-toc="12" data-sub="Questions fréquentes;Glossaire logistique"><span class="n">Chapitre 12</span>Questions fréquentes et glossaire</h1>
+<h2>Questions fréquentes</h2>
+<table><tr><th style="width:38%">Problème</th><th>Solution</th></tr>
+<tr><td>Un utilisateur veut changer son mot de passe.</td><td>Il ne peut pas le faire lui-même : l’administrateur le change dans Gestion des utilisateurs → bouton <b>Mot de passe</b>, puis le lui remet en main propre.</td></tr>
+<tr><td>« Identifiant ou mot de passe incorrect. »</td><td>Vérifiez les majuscules et la langue du clavier. Sinon, utilisez « Mot de passe oublié ? ».</td></tr>
+<tr><td>« Ce compte est désactivé. »</td><td>Contactez l’administrateur.</td></tr>
+<tr><td>Je ne vois pas un module.</td><td>Votre profil n’y a pas accès. L’administrateur peut modifier les droits.</td></tr>
+<tr><td>Je ne vois pas la saisie d’un collègue.</td><td>Cliquez sur <span class="k">⟳</span> Actualiser. Vérifiez aussi que vous êtes sur le même entrepôt (réel ou simulation).</td></tr>
+<tr><td>L’expédition est refusée.</td><td>Le stock est insuffisant. Vérifiez qu’une réception n’attend pas sa validation.</td></tr>
+<tr><td>Je veux former des collègues formateurs à l’application.</td><td>Mode pédagogique → onglet <b>Formation de formateurs</b> → téléchargez le fascicule (PDF ou Word) puis <b>Enregistrer les missions</b> pour créer les 3 missions des 2 jours (Jour 1, Jour 2, QCM final).</td></tr>
+<tr><td>Je veux ajouter la photo d’un cariste ou d’un fournisseur.</td><td>Module Caristes (ou Fournisseurs…) → cliquez sur la ligne → <b>Modifier</b> → <b>Importer une photo</b> → Enregistrer.</td></tr>
+<tr><td>Comment lire une adresse comme STK-B-03-2-01 ?</td><td>Zone stockage, allée B, travée 03, niveau 2, emplacement 01. Le niveau 0 est le sol.</td></tr>
+<tr><td>Le bouton « Créer la vidéo » ne fonctionne pas.</td><td>Utilisez un navigateur récent (Chrome, Edge ou Firefox) et gardez l’onglet ouvert pendant l’enregistrement. Pour la voix au micro, autorisez l’accès au micro.</td></tr>
+<tr><td>L’agent IA vidéo indique « Modèle local ».</td><td>L’IA n’est pas joignable (pas d’internet, ou application ouverte hors de Claude). Le modèle local rédige quand même un script complet, modifiable.</td></tr>
+<tr><td>Le stock disponible est inférieur au stock physique.</td><td>C’est normal : une partie est réservée par des préparations validées non encore expédiées.</td></tr>
+<tr><td>J’ai validé un document par erreur.</td><td>Le responsable de stock l’annule avec un motif, puis on saisit le bon document.</td></tr>
+<tr><td>Un bandeau orange ou marron est en haut de l’écran.</td><td>Orange : mode simulation. Marron : démonstration ou données locales au navigateur.</td></tr>
+<tr><td>Le voyant indique « Hors ligne ».</td><td>Internet est coupé. Continuez à travailler : les saisies seront envoyées automatiquement au retour de la connexion. Ne fermez pas l’application.</td></tr>
+<tr><td>« Pas de connexion internet » à l’ouverture.</td><td>La première ouverture sur un appareil demande internet. Sur un PC sans connexion, utilisez la version hors ligne (chapitre 9).</td></tr>
+<tr><td>Je ne retrouve pas mes saisies faites sur le PC hors ligne.</td><td>Exportez-les avec <span class="k">Exporter pour synchronisation</span> sur le PC, puis fusionnez le fichier dans la version en ligne.</td></tr>
+<tr><td>L’onglet Assistant IA indique « indisponible ».</td><td>L’assistant demande internet et l’application ouverte dans Claude. Les cours et les exercices restent utilisables.</td></tr>
+<tr><td>Mes notes d’exercices ont disparu.</td><td>Elles sont gardées sur l’appareil : sur un autre téléphone ou PC, la progression repart de zéro.</td></tr>
+<tr><td>L’étape d’une activité guidée ne se valide pas.</td><td>Relisez la consigne : le document doit être <b>validé</b> (pas en brouillon ni « en attente ») et lié au bon document de l’étape précédente. Vérifiez que vous êtes en simulation. Fermez la fenêtre ouverte, puis cliquez sur <span class="k">Vérifier</span>.</td></tr>
+<tr><td>Ma progression dans une activité guidée a disparu.</td><td>L’activité en cours est gardée sur l’appareil : reprenez-la sur le même ordinateur ou téléphone. Les activités terminées restent visibles dans le suivi de la classe.</td></tr>
+<tr><td>Le point actif affiche un collègue « Hors ligne » alors qu’il travaille.</td><td>Son statut se met à jour chaque minute et seulement avec internet. Demandez-lui d’actualiser la page ; si sa connexion est coupée, il réapparaît dès son retour en ligne.</td></tr>
+<tr><td>Une opération n’apparaît pas dans le chronométrage.</td><td>Vérifiez le mode (Entrepôt réel ou Simulation) et la période choisie. Une fenêtre fermée en moins de 5 secondes n’est pas comptée.</td></tr>
+<tr><td>Le bouton Word ou PowerPoint d’un niveau ne télécharge rien.</td><td>Vérifiez la connexion, puis réessayez. Dans la version hors ligne, le fichier s’ouvre dans un nouvel onglet : enregistrez-le depuis le navigateur. Les fiches sont aussi dans le dossier <b>activites</b> de la version hors ligne.</td></tr>
+<tr><td>Un fichier ne s’importe pas.</td><td>Ancien Word (.doc) : enregistrez-le en .docx. PDF scanné : il ne contient pas de texte. Pour des exercices, partez du modèle Word et gardez les mots-clés (EXERCICE, QUESTION, RÉPONSE, CORRIGÉ) en début de ligne.</td></tr>
+<tr><td>L’apprenant ne voit pas un document partagé.</td><td>Vérifiez le groupe choisi au partage et le groupe inscrit dans sa fiche utilisateur. Demandez-lui de cliquer sur ⟳ Actualiser.</td></tr>
+<tr><td>Le PDF ne s’ouvre pas.</td><td>Regardez dans le dossier Téléchargements de l’ordinateur ou du téléphone.</td></tr></table>
+<h2>Glossaire logistique</h2>
+<table><tr><th style="width:28%">Terme</th><th>Définition</th></tr>
+<tr><td>ABC (méthode)</td><td>Classement des articles par importance (valeur des sorties) : A 80 %, B 15 %, C 5 %.</td></tr>
+<tr><td>Bon de livraison (BL)</td><td>Document qui accompagne la marchandise expédiée et que le client signe à réception.</td></tr>
+<tr><td>Code EAN</td><td>Code-barres international à 13 chiffres qui identifie un article.</td></tr>
+<tr><td>Couverture</td><td>Nombre de jours pendant lesquels le stock permet de répondre à la demande.</td></tr>
+<tr><td>Emplacement</td><td>Adresse précise de stockage, au format Zone-Allée-Travée-Niveau-Emplacement (ex. STK-A-02-1-01).</td></tr>
+<tr><td>Hors ligne</td><td>Fonctionnement sans connexion internet : les saisies sont gardées sur l’appareil, puis envoyées ou synchronisées.</td></tr>
+<tr><td>Inventaire tournant</td><td>Comptage d’une partie du stock à intervalles réguliers, sans arrêter l’activité.</td></tr>
+<tr><td>Picking</td><td>Prélèvement des articles pour préparer une commande.</td></tr>
+<tr><td>Point de commande</td><td>Niveau de stock qui déclenche une nouvelle commande au fournisseur.</td></tr>
+<tr><td>Quai</td><td>Zone où les camions sont chargés ou déchargés.</td></tr>
+<tr><td>Réserve</td><td>Remarque écrite sur une livraison non conforme (manquant, casse…), pour garder un recours contre le transporteur ou le fournisseur.</td></tr>
+<tr><td>Rotation</td><td>Nombre de fois où le stock est renouvelé sur une période.</td></tr>
+<tr><td>Stock disponible</td><td>Stock physique moins les quantités déjà réservées.</td></tr>
+<tr><td>Stock minimum (sécurité)</td><td>Quantité en dessous de laquelle on risque la rupture.</td></tr>
+<tr><td>Synchronisation</td><td>Échange de données entre la version en ligne et la version hors ligne, par un fichier ; la fiche la plus récente l’emporte.</td></tr>
+<tr><td>Traçabilité</td><td>Possibilité de retrouver l’historique de chaque mouvement : qui, quoi, quand, où.</td></tr>
+<tr><td>WMS</td><td>Warehouse Management System : logiciel de gestion d’entrepôt.</td></tr></table>
+
+<section class="back"><img src="../img/logo.png" alt=""><h2 style="border:0;margin-top:6mm">CSFOP-TL STOCK</h2>
+<p>La gestion intelligente des stocks, au service de la formation professionnelle.</p>
+<p style="margin-top:10mm">Centre sectoriel de formation professionnelle aux métiers du transport et de la logistique<br>Balbala, Djibouti — +253 21 36 70 18</p></section>
+
+<script>
+// sommaire généré à partir des chapitres ; les numéros de page sont injectés par le script de rendu
+const P = window.TOC_PAGES || {};
+document.getElementById('tocList').innerHTML = [...document.querySelectorAll('h1.ch')].map(h => {
+  const n = h.dataset.toc, t = h.childNodes[1].textContent;
+  return `<div class="l"><b>${n}</b><span class="t">${t}</span><span class="p">${P[n] || ''}</span></div><div class="s">${h.dataset.sub.split(';').join(' · ')}</div>`;
+}).join('');
+</script>
+</body></html>
